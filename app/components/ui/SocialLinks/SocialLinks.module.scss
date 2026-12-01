@@ -1,0 +1,43 @@
+@use "abstracts" as *;
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  &[data-variant="labeled"] {
+    gap: var(--space-2) var(--space-6);
+  }
+}
+
+.link {
+  @include hit-target;
+
+  gap: var(--space-2);
+  color: var(--color-text-soft);
+  text-decoration: none;
+
+  // Icon buttons: a round tile that fills with the accent on hover.
+  .list[data-variant="icon"] & {
+    @include hover-icon;
+
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+  }
+
+  // Labeled links: text with an underline that grows from the left.
+  .list[data-variant="labeled"] & {
+    @include type(ui);
+    @include link-underline;
+  }
+}
+
+.text {
+  white-space: nowrap;
+}

@@ -6,6 +6,8 @@
 }
 
 .trigger {
+  @include hit-target;
+
   padding: 0;
   font: inherit;
   color: inherit;
@@ -16,6 +18,12 @@
 }
 
 .panel {
+  a {
+    @include link-underline;
+
+    text-decoration: none;
+  }
+
   @include type(ui);
 
   position: absolute;

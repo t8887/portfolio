@@ -57,7 +57,7 @@ Never copy its text, mascot/brand, code or assets.
 *                    404
 ```
 
-Top nav: `Onkar▍` wordmark · Work (dropdown → home sections) · Projects · Notes · `⌘K` search · **Résumé** (lime pill)
+Top nav: `Onkar▍` wordmark · Work (dropdown → home sections) · Projects · Notes · `⌘K` search · **Resume** (lime pill)
 
 ---
 
@@ -147,9 +147,9 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
   - A: "Hey, I'm Onkar. I design serverless backends that hold up at scale."
   - B: "Hey, I'm Onkar. I build the backend: the APIs, the pipelines, the parts that can't go down."
 - **Role line:** "Senior Software Engineer — Node.js, TypeScript & AWS serverless"
-- **Credibility line** (muted): `~6 yrs · Reapmind · iProgrammer` ← TODO(onkar): add client names only if allowed
+- **Credibility line** (muted): `~5 yrs · Reapmind · iProgrammer` ← TODO(onkar): add client names only if allowed
 - **Origin paragraph** (serif lead, 2–3 lines) ← TODO(onkar)
-- **CTAs:** `[Download résumé ↓]` (primary) · `[Let's talk]` (ghost → `#contact`) · LinkedIn / GitHub / email icons
+- **CTAs:** `[Resume (eye icon)]` (primary, opens the résumé link in a new tab) · `[Let's talk]` (ghost → `#contact`) · LinkedIn / GitHub / email icons
 - **Bottom strip** (hairline above): left "Hiring? See what your team gets ↓", right `email · Pune, India`
 - **Right side:** left empty on purpose (the dot grid shows through). `HeroAside` renders only when `features.heroCard` is true
 
@@ -203,14 +203,14 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 #### 05 Let's talk (`#contact`)
 
 - One line: "Open to full-time senior backend roles. Immediate joiner."
-- **Left:** email in large type with a copy button (toast "Copied"), plus LinkedIn, GitHub and Résumé links
+- **Left:** email in large type with a copy button (toast "Copied"), plus LinkedIn, GitHub and Resume links
 - **Right:** "Book a call" card, rendered **only if** `site.links.booking` is set (Cal.com link)
 - No form in v1
 
 #### Footer
 
 - Wordmark · `© 2026 Onkar Sawant` · `Last updated <build date>` (injected at build time)
-- Columns: Site (Home, Projects, Notes) · Elsewhere (GitHub, LinkedIn, Email) · Résumé
+- Columns: Site (Home, Projects, Notes) · Elsewhere (GitHub, LinkedIn, Email) · Resume
 - Own tagline ← TODO(onkar)
 
 ### 5.2 Projects index (`/projects`)
@@ -274,7 +274,7 @@ Built with `cmdk`. Fully client-side.
 - **Navigate:** each home section, Projects, Notes
 - **Projects:** every project (opens its detail page)
 - **Notes:** every note
-- **Actions:** Copy email · Download résumé · Open LinkedIn · Open GitHub
+- **Actions:** Copy email · View résumé · Open LinkedIn · Open GitHub
 - Also opened from the nav search button. Esc closes it. Focus is trapped while open
 
 ---
@@ -475,6 +475,32 @@ portfolio/
   - [x] Page transitions: cross-fade with a slight rise via React Router `viewTransition` + `::view-transition` CSS
   - [x] Nav links: colour transition on hover, underline slides to the active link
   - [x] Interactive hero dot grid: dots within ~120px of the cursor brighten (`components/ui/InteractiveDotGrid`, canvas; static grid kept for touch and reduced motion)
+- [ ] 11c. Resume, alignment & navbar (CLAUDE.md rules: CSS-first, `motion-safe`, tokens only, reusable components, copy in `app/content`) **Blocked on one file:** `npm run check` stays red until `public/resume/Onkar-Sawant-Senior-Software-Engineer.pdf` exists.
+  - [x] Resume: `site.links.resume` points at `public/resume/Onkar-Sawant-Senior-Software-Engineer.pdf`; every résumé link reads it; download buttons use `download`, plus a "View" link in a new tab
+  - [x] `npm run check` fails if the file in `site.links.resume` is missing from `public/`
+  - [x] Roles grid columns follow the number of cards
+  - [x] "Right now" rows: pills aligned right on one line, text wraps
+  - [x] Notes list: date on one line, read time below, no mid-phrase breaks
+  - [x] Project detail metric tiles: fixed ~220px tiles, left-aligned
+  - [x] Projects grid: equal-height cards per row
+  - [x] Let's talk: Resume card in the right column; booking card stacks below it
+  - [x] Below md: Back-to-top bottom-right, with bottom padding so it never covers content
+  - [x] Hit targets: every link/button ≥ 24px tall; primary nav ≥ 44px on touch
+  - [x] Navbar: hides on scroll down / returns on scroll up (visible at top and while the menu is open)
+  - [x] Navbar: hover pill; one active indicator slides between links
+  - [x] Navbar: "Work" dropdown (aria-expanded, Esc, keyboard) with icon tiles and descriptions from content
+  - [x] Navbar: pulsing "Open to work" dot + lime Resume pill with download icon
+  - [x] Navbar: below md, a menu button opens a full-width sheet with the same items
+  - [x] Navbar: a slot for the search button (step 12 fills it)
+- [x] 11d. Resume view, buttons, social icons, side-nav fix (CLAUDE.md rules: tokens only, `motion-safe`, reusable components, copy in `app/content`)
+  - [x] Resume is view-only: `site.links.resume` is the Google Drive link; every "Download" is replaced by a "Resume" button with an Eye icon that opens in a new tab; the 11c file check becomes "must be an https URL"
+  - [x] One hover system for every button and link, built on theme tokens (`--color-accent-hover`, `--color-accent-glow`); focus-visible matches hover
+  - [x] `react-icons` installed (logged in `docs/ARCHITECTURE.md` §6); reusable `SocialLinks` (icon / labeled) in hero, contact, footer and mobile menu
+  - [x] Experience is ~5 years everywhere
+  - [x] SideDots: click sets the section active at once, smooth-scrolls, uses `replaceState` (no history entries), cancels and redirects on a newer click
+  - [x] Scroll spy ignores updates during a dot-initiated scroll (release on `scrollend` / 150ms idle / wheel, touch or key input)
+  - [x] One IntersectionObserver with a middle-of-screen band; last section forced at the page bottom; state changes only when the active id changes
+  - [x] The navbar hide/show state does not change during a dot-initiated scroll
 - [ ] 12. Command palette
 - [ ] 13. SEO (meta, OG, JSON-LD, sitemap), 404, accessibility + performance + mobile pass
 
@@ -501,7 +527,7 @@ portfolio/
 - [ ] Roles: company, title, start/end, location, 3-line summary
 - [ ] Case study write-ups: start with UTEC and EY Risk.ai
 - [ ] 2 seed notes from Interview-Practice
-- [ ] Final backend-only résumé PDF → `public/resume/`
+- [ ] Final backend-only résumé → shared Drive link in `site.links.resume`
 - [ ] Edit the principles and don'ts drafts
 - [ ] Footer tagline
 - [ ] Booking link (optional)

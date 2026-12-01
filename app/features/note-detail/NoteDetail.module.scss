@@ -21,7 +21,11 @@
   }
 
   a {
+    @include hit-target;
+    @include link-underline;
+
     color: inherit;
+    text-decoration: none;
   }
 
   [aria-current="page"] {

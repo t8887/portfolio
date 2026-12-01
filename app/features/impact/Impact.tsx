@@ -3,7 +3,7 @@ import { useState, type KeyboardEvent } from "react";
 import { Link } from "react-router";
 import { Reveal } from "~/components/motion/Reveal/Reveal";
 import { Section } from "~/components/layout/Section/Section";
-import { ButtonLink } from "~/components/ui/Button/ButtonLink";
+import { ResumeButton } from "~/components/ui/ResumeButton/ResumeButton";
 import { Card } from "~/components/ui/Card/Card";
 import { MonoLabel } from "~/components/ui/MonoLabel/MonoLabel";
 import { SectionHeading } from "~/components/ui/SectionHeading/SectionHeading";
@@ -13,7 +13,7 @@ import styles from "./Impact.module.scss";
 export interface ImpactProps {
   section: ImpactSection;
   items: ImpactItem[];
-  resumeHref: string;
+  resume: { href: string; label: string; ariaLabel: string };
 }
 
 const NEXT_KEYS = ["ArrowDown", "ArrowRight"];
@@ -21,7 +21,7 @@ const PREV_KEYS = ["ArrowUp", "ArrowLeft"];
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** "What your team gets": pick a problem, see the proof. Desktop is a list + panel; mobile is swipe cards. */
-export function Impact({ section, items, resumeHref }: ImpactProps) {
+export function Impact({ section, items, resume }: ImpactProps) {
   const [active, setActive] = useState(0);
 
   // Arrow keys switch items on desktop only. On mobile the row scrolls natively.
@@ -87,9 +87,7 @@ export function Impact({ section, items, resumeHref }: ImpactProps) {
 
       <Reveal className={styles.strip}>
         <p className={styles.closing}>{section.closing}</p>
-        <ButtonLink href={resumeHref} size="sm">
-          {section.resumeLabel}
-        </ButtonLink>
+        <ResumeButton href={resume.href} label={resume.label} ariaLabel={resume.ariaLabel} size="sm" />
       </Reveal>
     </Section>
   );

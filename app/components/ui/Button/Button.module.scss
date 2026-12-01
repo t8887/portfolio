@@ -18,6 +18,7 @@
   color: var(--button-fg);
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   background: var(--button-bg);
   border: 1px solid var(--button-border);
   border-radius: var(--radius-control);
@@ -25,16 +26,40 @@
   @include motion-safe {
     transition:
       background-color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out);
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      translate var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
   }
 
+  // Primary: brighter, lifted 1px, with a soft glow. Pressing settles it back down.
+  &:hover,
+  &:focus-visible {
+    --button-bg: var(--color-accent-hover);
+
+    box-shadow: 0 6px 20px var(--color-accent-glow);
+    translate: 0 -1px;
+  }
+
+  &:active {
+    box-shadow: none;
+    translate: 0 0;
+  }
+
+  // Ghost: border and text turn accent, with a faint tint.
   &[data-variant="ghost"] {
     --button-bg: transparent;
     --button-fg: var(--color-text);
     --button-border: var(--color-border);
 
-    &:hover {
-      --button-border: var(--color-border-strong);
+    &:hover,
+    &:focus-visible {
+      --button-bg: var(--color-accent-tint);
+      --button-fg: var(--color-accent);
+      --button-border: var(--color-accent);
+
+      box-shadow: none;
+      translate: 0 0;
     }
   }
 
@@ -47,10 +72,12 @@
 .icon {
   display: inline-flex;
 
+  // The icon nudges right when the button is hovered or focused.
   @include motion-safe {
     transition: translate var(--duration-fast) var(--ease-out);
 
-    .button:hover & {
+    .button:hover &,
+    .button:focus-visible & {
       translate: 2px 0;
     }
   }

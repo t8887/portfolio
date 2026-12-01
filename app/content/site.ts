@@ -1,16 +1,18 @@
-import type { Site } from "./types";
+import type { Site, SocialLink } from "./types";
 
 const email = "onkarsawant87@gmail.com";
 const links = {
   linkedin: "https://www.linkedin.com/in/os87",
   github: "https://github.com/t8887",
-  resume: "/resume/Onkar-Sawant-Resume.pdf",
+  email: `mailto:${email}`,
+  // Shared Google Drive link. The résumé is view-only: it opens in a new tab.
+  resume: "https://drive.google.com/file/d/1a9bF5ICI2abPf5sgjJNlfiyesraMXFYU/view",
 };
 
-const socials = [
-  { label: "LinkedIn", href: links.linkedin },
-  { label: "GitHub", href: links.github },
-  { label: "Email", href: `mailto:${email}` },
+const socials: SocialLink[] = [
+  { kind: "linkedin", label: "LinkedIn", href: links.linkedin },
+  { kind: "github", label: "GitHub", href: links.github },
+  { kind: "email", label: "Email", href: links.email },
 ];
 
 export const site: Site = {
@@ -23,23 +25,43 @@ export const site: Site = {
   links,
   hero: {
     headline: "Hey, I'm Onkar. I design serverless backends that hold up at scale.",
-    credibility: "~6 yrs · Reapmind · iProgrammer",
+    credibility: "~5 yrs · Reapmind · iProgrammer",
     story: "TODO(onkar): 2–3 line origin story.",
-    resumeLabel: "Download résumé",
     talkLabel: "Let's talk",
     scrollPrompt: "Hiring? See what your team gets",
   },
   socials,
+  // TODO(onkar): set `updated` (ISO date, e.g. "2026-12-01") to when the PDF was last revised.
+  resume: { updated: "TODO(onkar)" },
   sections: [
     { id: "hero", label: "Intro" },
-    { id: "impact", label: "What you get" },
-    { id: "work", label: "The work" },
-    { id: "why", label: "Why I build" },
-    { id: "how", label: "How I work" },
-    { id: "contact", label: "Let's talk" },
+    {
+      id: "impact",
+      label: "What you get",
+      description: "The problems on your roadmap, and the work that solved them.",
+      icon: "layers",
+    },
+    {
+      id: "work",
+      label: "The work",
+      description: "Where I've worked and what I've built.",
+      icon: "briefcase",
+    },
+    {
+      id: "why",
+      label: "Why I build",
+      description: "What got me into backend work, and what I'm learning now.",
+      icon: "heart",
+    },
+    {
+      id: "how",
+      label: "How I work",
+      description: "My habits, my don'ts and the tools I use.",
+      icon: "wrench",
+    },
+    { id: "contact", label: "Let's talk", description: "Email, résumé and where to find me.", icon: "mail" },
   ],
   nav: [
-    { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },
     { label: "Notes", href: "/notes" },
   ],
@@ -55,12 +77,9 @@ export const site: Site = {
           { label: "Contact", href: "/#contact" },
         ],
       },
-      {
-        title: "Elsewhere",
-        links: socials,
-      },
-      { title: "Résumé", links: [{ label: "Download PDF", href: links.resume }] },
     ],
+    elsewhereTitle: "Elsewhere",
+    resumeTitle: "Résumé",
   },
   labels: {
     skipToContent: "Skip to content",
@@ -69,6 +88,11 @@ export const site: Site = {
     lastUpdated: "Last updated",
     sections: "Sections",
     resume: "Résumé",
+    resumeAria: "View résumé (opens in a new tab)",
+    work: "Work",
+    openToWork: "Open to work",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
   },
   seo: {
     title: "Onkar Sawant · Senior Backend Engineer",

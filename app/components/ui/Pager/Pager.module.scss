@@ -18,8 +18,17 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
 
-  &:hover {
-    border-color: var(--color-border-strong);
+  @include motion-safe {
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-accent);
+
+    .title {
+      color: var(--color-accent);
+    }
   }
 
   &[data-side="next"] {

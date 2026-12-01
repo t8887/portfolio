@@ -10,6 +10,7 @@
   gap: var(--space-2);
   align-items: center;
   color: var(--pill-color);
+  white-space: nowrap;
 
   &[data-status="live"] {
     --pill-color: var(--color-text);

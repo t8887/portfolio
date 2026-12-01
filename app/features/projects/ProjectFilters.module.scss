@@ -24,6 +24,12 @@
   border: 0;
   border-radius: var(--radius-control);
 
+  &:not([aria-pressed="true"]) {
+    @include hover-ghost;
+
+    border-color: transparent;
+  }
+
   &[aria-pressed="true"] {
     color: var(--color-on-accent);
     background: var(--color-accent);
@@ -38,6 +44,7 @@
 
 .chip {
   @include type(label);
+  @include hit-target;
 
   padding: 0.125rem var(--space-2);
   text-transform: none;
@@ -47,6 +54,10 @@
   background: none;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
+
+  &:not([aria-pressed="true"]) {
+    @include hover-ghost;
+  }
 
   &[aria-pressed="true"] {
     color: var(--color-on-accent);

@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { Link } from "react-router";
 import { cn } from "~/lib/cn";
+import { isInternalHref } from "~/lib/links";
 import type { ButtonSize, ButtonVariant } from "./Button";
 import styles from "./Button.module.scss";
 
@@ -22,7 +23,7 @@ export function ButtonLink({
   children,
   ...rest
 }: ButtonLinkProps) {
-  const isInternal = href.startsWith("/") && !href.startsWith("//");
+  const isInternal = isInternalHref(href);
   const shared = {
     className: cn(styles.button, className),
     "data-variant": variant,
@@ -41,7 +42,12 @@ export function ButtonLink({
       {content}
     </Link>
   ) : (
-    <a href={href} target="_blank" rel="noopener noreferrer" {...shared}>
+    // A download stays on this page; anything else external opens in a new tab.
+    <a
+      href={href}
+      {...(rest.download === undefined && { target: "_blank", rel: "noopener noreferrer" })}
+      {...shared}
+    >
       {content}
     </a>
   );

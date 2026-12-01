@@ -7,6 +7,19 @@
 export type Tone = "olive" | "charcoal" | "lime";
 export type Status = "live" | "in-progress" | "next";
 
+/** Icons the navbar can show in a dropdown tile. Mapped to lucide icons inside the Navbar component. */
+export type NavIconName = "layers" | "briefcase" | "heart" | "wrench" | "mail";
+
+export type SocialKind = "linkedin" | "github" | "email";
+
+/** A contact channel shown with an icon (see the SocialLinks component). */
+export interface SocialLink {
+  kind: SocialKind;
+  /** Accessible name and visible label, e.g. "LinkedIn". */
+  label: string;
+  href: string;
+}
+
 export interface Link {
   label: string;
   href: string;
@@ -19,25 +32,31 @@ export interface Site {
   location: string;
   availability: string;
   email: string;
-  links: { linkedin: string; github: string; resume: string; booking?: string };
+  links: { linkedin: string; github: string; email: string; resume: string; booking?: string };
   hero: {
     headline: string;
     credibility: string;
     story: string;
-    resumeLabel: string;
     talkLabel: string;
     /** Bottom strip, left: links to #impact. */
     scrollPrompt: string;
   };
   /** LinkedIn / GitHub / email, shared by the hero and the footer. */
-  socials: Link[];
+  socials: SocialLink[];
   nav: Link[];
-  /** Home-page sections, in order. Drives the SideDots scroll-spy. */
-  sections: { id: string; label: string }[];
+  /**
+   * Home-page sections, in order. Drives the SideDots scroll-spy. Sections with a description and
+   * icon also appear in the navbar's "Work" dropdown.
+   */
+  sections: { id: string; label: string; description?: string; icon?: NavIconName }[];
+  /** Details of the PDF that `links.resume` points to. */
+  resume: { updated: string };
   footer: {
     /** Own tagline. Leave undefined until written: the footer hides it. */
     tagline?: string;
     columns: { title: string; links: Link[] }[];
+    elsewhereTitle: string;
+    resumeTitle: string;
   };
   labels: {
     skipToContent: string;
@@ -46,6 +65,11 @@ export interface Site {
     lastUpdated: string;
     sections: string;
     resume: string;
+    resumeAria: string;
+    work: string;
+    openToWork: string;
+    openMenu: string;
+    closeMenu: string;
   };
   seo: { title: string; description: string; url: string; ogImage: string };
 }
@@ -109,7 +133,6 @@ export interface ImpactSection {
   switchHint: string;
   /** Bottom strip text. */
   closing: string;
-  resumeLabel: string;
 }
 
 export interface Role {
@@ -194,6 +217,8 @@ export interface ContactSection {
   line: string;
   copyLabel: string;
   copiedLabel: string;
+  /** The résumé card in the right column. */
+  resume: { title: string; format: string; updated: string };
   /** Only shown when `site.links.booking` is set. */
   booking: { title: string; cta: string };
 }

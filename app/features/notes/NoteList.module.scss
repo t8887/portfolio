@@ -25,6 +25,15 @@
 
 .title {
   @include type(card-title);
+
+  @include motion-safe {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .link:hover &,
+  .link:focus-visible & {
+    color: var(--color-accent);
+  }
 }
 
 .summary {
@@ -43,4 +52,11 @@
   padding: 0;
   margin: var(--space-1) 0 0;
   list-style: none;
+}
+
+// Date, then read time on the line below; neither breaks in the middle.
+.meta {
+  display: grid;
+  align-content: start;
+  white-space: nowrap;
 }

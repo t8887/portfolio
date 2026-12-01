@@ -12,12 +12,6 @@
     ::view-transition-new(root) {
       animation: page-in var(--duration-base) var(--ease-out) both;
     }
-
-    // The nav underline slides from the old link to the new one.
-    ::view-transition-group(nav-underline) {
-      animation-duration: var(--duration-base);
-      animation-timing-function: var(--ease-out);
-    }
   }
 
   // People who asked for less motion get an instant swap, not the browser's default cross-fade.

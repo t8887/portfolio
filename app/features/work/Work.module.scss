@@ -20,26 +20,34 @@
   margin: 0 0 var(--space-6);
   list-style: none;
 
+  // Columns follow the number of cards (see data-count), so two roles are two equal columns.
   @include up(md) {
     grid-template-columns: repeat(2, 1fr);
+
+    &[data-count="1"] {
+      grid-template-columns: 1fr;
+    }
   }
 
   @include up(lg) {
-    grid-template-columns: repeat(3, 1fr);
+    &[data-count="3"] {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 }
 
 .link {
   @include type(ui);
+  @include hit-target;
+  @include link-underline;
 
-  display: inline-flex;
   gap: var(--space-2);
-  align-items: center;
   margin-top: var(--space-2);
   color: var(--color-text);
+  text-decoration: none;
 }
 
-// Lets a revealed card keep filling its grid cell.
+// A revealed card stretches to fill its grid cell, so cards in a row are equally tall.
 .fill {
-  height: 100%;
+  display: grid;
 }

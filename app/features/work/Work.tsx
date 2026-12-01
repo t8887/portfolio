@@ -30,7 +30,7 @@ export function Work({ section, roles, projects, resumeHref }: WorkProps) {
       />
 
       <h3 className={styles.label}>{section.rolesLabel}</h3>
-      <ul className={styles.roles}>
+      <ul className={styles.roles} data-count={Math.min(roles.length, 3)}>
         {roles.map((role, index) => (
           <li key={role.company}>
             <Reveal index={index % 3} className={styles.fill}>

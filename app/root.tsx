@@ -25,14 +25,40 @@ function Shell({ children }: { children: ReactNode }) {
       <Navbar
         brand={site.shortName}
         brandLabel={site.labels.home}
-        links={site.nav}
         skipLabel={site.labels.skipToContent}
+        links={site.nav}
+        work={{
+          label: site.labels.work,
+          items: site.sections.flatMap((section) =>
+            section.description && section.icon
+              ? [
+                  {
+                    href: `/#${section.id}`,
+                    label: section.label,
+                    description: section.description,
+                    icon: section.icon,
+                  },
+                ]
+              : [],
+          ),
+        }}
+        resume={{ href: site.links.resume, label: site.labels.resume, ariaLabel: site.labels.resumeAria }}
+        availability={site.labels.openToWork}
+        menu={{ open: site.labels.openMenu, close: site.labels.closeMenu }}
+        socials={site.socials}
       />
       {children}
       <Footer
         brand={site.shortName}
         tagline={site.footer.tagline}
         columns={site.footer.columns}
+        elsewhere={{ title: site.footer.elsewhereTitle, items: site.socials }}
+        resume={{
+          title: site.footer.resumeTitle,
+          href: site.links.resume,
+          label: site.labels.resume,
+          ariaLabel: site.labels.resumeAria,
+        }}
         copyright={`© ${built.getUTCFullYear()} ${site.name}`}
         updated={`${site.labels.lastUpdated} ${formatter.format(built)}`}
       />

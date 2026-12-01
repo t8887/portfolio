@@ -4,8 +4,9 @@ import { Container } from "~/components/layout/Container/Container";
 import { InteractiveDotGrid } from "~/components/ui/InteractiveDotGrid/InteractiveDotGrid";
 import { Reveal } from "~/components/motion/Reveal/Reveal";
 import { ButtonLink } from "~/components/ui/Button/ButtonLink";
+import { ResumeButton } from "~/components/ui/ResumeButton/ResumeButton";
+import { SocialLinks, type SocialLinkItem } from "~/components/ui/SocialLinks/SocialLinks";
 import { MonoLabel } from "~/components/ui/MonoLabel/MonoLabel";
-import type { Link } from "~/content/types";
 import styles from "./Hero.module.scss";
 
 export interface HeroProps {
@@ -14,10 +15,9 @@ export interface HeroProps {
   roleLine: string;
   credibility: string;
   story: string;
-  resumeHref: string;
-  resumeLabel: string;
+  resume: { href: string; label: string; ariaLabel: string };
   talkLabel: string;
-  socials: Link[];
+  socials: SocialLinkItem[];
   scrollPrompt: string;
   email: string;
   location: string;
@@ -32,8 +32,7 @@ export function Hero({
   roleLine,
   credibility,
   story,
-  resumeHref,
-  resumeLabel,
+  resume,
   talkLabel,
   socials,
   scrollPrompt,
@@ -64,26 +63,12 @@ export function Hero({
               <MonoLabel>{credibility}</MonoLabel>
               <p className={styles.story}>{story}</p>
               <div className={styles.actions}>
-                <ButtonLink href={resumeHref} icon={<ArrowDown size={16} aria-hidden />}>
-                  {resumeLabel}
-                </ButtonLink>
+                <ResumeButton href={resume.href} label={resume.label} ariaLabel={resume.ariaLabel} />
                 <ButtonLink href="/#contact" variant="ghost" icon={<ArrowRight size={16} aria-hidden />}>
                   {talkLabel}
                 </ButtonLink>
               </div>
-              <ul className={styles.socials}>
-                {socials.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-                      rel="noopener noreferrer"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <SocialLinks items={socials} />
             </Reveal>
           </div>
           {aside && <div className={styles.aside}>{aside}</div>}

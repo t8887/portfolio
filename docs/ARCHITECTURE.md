@@ -79,9 +79,10 @@ into features. No styling and no business logic in routes.
 
 Add a row whenever you make a choice someone might later question.
 
-| Date       | Decision                            | Reason                                                       |
-| ---------- | ----------------------------------- | ------------------------------------------------------------ |
-| 2026-12-01 | SCSS Modules instead of Tailwind    | Separate styling from markup; easier re-design and hand-over |
-| 2026-12-01 | Dropped `motion` for CSS animations | −41 KB gzipped JS; scroll-driven CSS covers reveals          |
-| 2026-12-01 | Markdown rendered at build time     | No parser shipped to readers                                 |
-| 2026-12-01 | ESLint 9 (not 10)                   | `eslint-plugin-jsx-a11y` supports ESLint ≤ 9                 |
+| Date       | Decision                            | Reason                                                                                                                                |
+| ---------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-01 | SCSS Modules instead of Tailwind    | Separate styling from markup; easier re-design and hand-over                                                                          |
+| 2026-12-01 | Dropped `motion` for CSS animations | −41 KB gzipped JS; scroll-driven CSS covers reveals                                                                                   |
+| 2026-12-01 | Markdown rendered at build time     | No parser shipped to readers                                                                                                          |
+| 2026-12-01 | ESLint 9 (not 10)                   | `eslint-plugin-jsx-a11y` supports ESLint ≤ 9                                                                                          |
+| 2026-12-02 | Added `react-icons` (`fa6` only)    | lucide v1 dropped brand logos. Only `FaLinkedinIn` and `FaGithub` ship (tree-shaken, ~1 KB each); the 1.6 MB package is dev-disk only |

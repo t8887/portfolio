@@ -1,0 +1,138 @@
+@use "abstracts" as *;
+
+// Hangs below the bar and spans the full width. Hidden from md up, where the bar shows everything.
+.sheet {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  max-height: calc(100dvh - var(--nav-height));
+  padding-block: var(--space-4) var(--space-8);
+  overflow-y: auto;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+
+  @include up(md) {
+    display: none;
+  }
+
+  @include motion-safe {
+    animation: sheet-in var(--duration-fast) var(--ease-out) both;
+  }
+}
+
+.nav {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.heading {
+  @include type(label);
+
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) 0;
+  text-decoration: none;
+
+  &:hover .title,
+  &:focus-visible .title {
+    color: var(--color-accent);
+  }
+
+  &:hover .tile,
+  &:focus-visible .tile {
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+  }
+}
+
+.tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-accent);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.text {
+  display: grid;
+}
+
+.title {
+  @include type(ui);
+}
+
+.description {
+  @include type(ui);
+
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.page {
+  @include type(card-title);
+
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-accent);
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.availability {
+  @include type(label);
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--color-text-soft);
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+
+  @include ping;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}

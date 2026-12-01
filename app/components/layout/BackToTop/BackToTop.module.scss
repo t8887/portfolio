@@ -2,8 +2,8 @@
 
 .button {
   position: fixed;
+  right: var(--space-6);
   bottom: var(--space-6);
-  left: var(--space-6);
   z-index: var(--z-floating);
   display: grid;
   place-items: center;
@@ -17,6 +17,14 @@
   border-radius: var(--radius-pill);
   opacity: 0;
   visibility: hidden;
+
+  @include hover-icon;
+
+  // From md up it sits bottom-left, where there is room beside the content.
+  @include up(md) {
+    right: auto;
+    left: var(--space-6);
+  }
 
   &[data-visible="true"] {
     opacity: 1;

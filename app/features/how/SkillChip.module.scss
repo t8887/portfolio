@@ -13,4 +13,10 @@
   text-transform: none;
   letter-spacing: 0;
   color: var(--color-text-muted);
+
+  a {
+    @include link-underline;
+
+    text-decoration: none;
+  }
 }

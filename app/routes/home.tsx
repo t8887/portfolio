@@ -34,8 +34,7 @@ export default function Home() {
         roleLine={site.roleLine}
         credibility={site.hero.credibility}
         story={site.hero.story}
-        resumeHref={site.links.resume}
-        resumeLabel={site.hero.resumeLabel}
+        resume={{ href: site.links.resume, label: site.labels.resume, ariaLabel: site.labels.resumeAria }}
         talkLabel={site.hero.talkLabel}
         socials={site.socials}
         scrollPrompt={site.hero.scrollPrompt}
@@ -44,7 +43,11 @@ export default function Home() {
         // TODO(onkar): real card content once features.heroCard is switched on.
         aside={features.heroCard ? <HeroAside>TODO(onkar)</HeroAside> : undefined}
       />
-      <Impact section={impactSection} items={impact} resumeHref={site.links.resume} />
+      <Impact
+        section={impactSection}
+        items={impact}
+        resume={{ href: site.links.resume, label: site.labels.resume, ariaLabel: site.labels.resumeAria }}
+      />
       <Work
         section={workSection}
         roles={roles}
@@ -62,10 +65,13 @@ export default function Home() {
       <Contact
         section={contactSection}
         email={site.email}
-        links={[
-          ...site.socials.filter((link) => !link.href.startsWith("mailto:")),
-          { label: site.labels.resume, href: site.links.resume },
-        ]}
+        socials={site.socials.filter((link) => link.kind !== "email")}
+        resume={{
+          href: site.links.resume,
+          label: site.labels.resume,
+          ariaLabel: site.labels.resumeAria,
+          updated: site.resume.updated,
+        }}
         bookingHref={site.links.booking}
       />
     </>

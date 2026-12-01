@@ -11,6 +11,11 @@
     }
   }
 
+  // The mobile menu sheet is open: the page behind it does not scroll.
+  html[data-menu-open="true"] {
+    overflow: hidden;
+  }
+
   body {
     @include type(body);
 

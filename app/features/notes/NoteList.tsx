@@ -24,8 +24,11 @@ export function NoteList({ notes, readTime }: NoteListProps) {
         <li key={note.slug} className={styles.item}>
           <Reveal>
             <Link viewTransition to={`/notes/${note.slug}`} className={styles.link}>
-              <MonoLabel>
-                {note.date} · {note.readingMinutes} {readTime}
+              <MonoLabel className={styles.meta}>
+                <span>{note.date}</span>
+                <span>
+                  {note.readingMinutes} {readTime}
+                </span>
               </MonoLabel>
               <div className={styles.text}>
                 <h2 className={styles.title}>{note.title}</h2>

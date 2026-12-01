@@ -6,5 +6,6 @@ export const contactSection: ContactSection = {
   line: "Open to full-time senior backend roles. Immediate joiner.",
   copyLabel: "Copy email",
   copiedLabel: "Copied",
+  resume: { title: "Résumé", format: "PDF", updated: "updated" },
   booking: { title: "Book a call", cta: "Pick a time" },
 };

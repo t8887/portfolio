@@ -1,9 +1,14 @@
 @use "abstracts" as *;
 
 .footer {
-  padding-block: var(--space-16) var(--space-8);
+  // Below md the extra bottom space keeps the back-to-top button off the last links.
+  padding-block: var(--space-16) calc(var(--space-8) + var(--space-16));
   margin-top: var(--space-24);
   border-top: 1px solid var(--color-border);
+
+  @include up(md) {
+    padding-bottom: var(--space-8);
+  }
 }
 
 .top {
@@ -42,15 +47,23 @@
 
   a {
     @include type(ui);
+    @include hit-target;
+    @include link-underline;
 
     color: var(--color-text-soft);
     text-decoration: none;
-
-    &:hover {
-      color: var(--color-text);
-      text-decoration: underline;
-    }
   }
+}
+
+// Social links stack in a column under their heading.
+.stack {
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.resume {
+  margin-top: var(--space-3);
 }
 
 .bottom {

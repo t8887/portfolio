@@ -8,7 +8,6 @@ export const impactSection: ImpactSection = {
   switchHint: "↑ ↓ to switch",
   closing:
     "Looking for full-time senior backend roles: B2B fintech infrastructure, AI-application products, search-heavy platforms, serverless-native teams.",
-  resumeLabel: "Download résumé",
 };
 
 /**

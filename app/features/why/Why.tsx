@@ -39,8 +39,8 @@ export function Why({ section, story, now }: WhyProps) {
                 <ul className={styles.list}>
                   {group.items.map((item) => (
                     <li key={item.text} className={styles.item}>
-                      <span>{item.text}</span>
-                      <StatusPill status={item.status} />
+                      <span className={styles.itemText}>{item.text}</span>
+                      <StatusPill status={item.status} className={styles.pill} />
                     </li>
                   ))}
                 </ul>

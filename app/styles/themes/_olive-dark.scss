@@ -31,6 +31,15 @@
     --color-on-brand-olive: var(--palette-neutral-100);
     --color-focus: var(--palette-lime-300);
 
+    // Hover system: every button and link reads these, so a re-theme changes them all at once.
+    --color-accent-hover: var(--palette-lime-200); // slightly brighter than the accent
+    --color-accent-glow: rgb(216 222 138 / 35%); //   soft halo under a hovered primary button
+    --color-accent-tint: color-mix(
+      in srgb,
+      var(--color-accent) 12%,
+      transparent
+    ); // faint wash on ghost hover
+
     // Typography roles
     --font-display: var(--family-serif);
     --font-body: var(--family-sans);

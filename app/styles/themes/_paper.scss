@@ -22,6 +22,9 @@
     --color-brand-olive: var(--palette-lime-300);
     --color-on-brand-olive: var(--palette-olive-900);
     --color-focus: var(--palette-olive-700);
+    --color-accent-hover: var(--palette-olive-900); // darker, since the accent is dark on this theme
+    --color-accent-glow: rgb(59 67 32 / 30%);
+    --color-accent-tint: color-mix(in srgb, var(--color-accent) 10%, transparent);
     --shadow-card: 0 12px 32px rgb(15 14 12 / 12%);
     --grid-dot-color: rgb(15 14 12 / 8%);
   }

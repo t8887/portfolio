@@ -28,15 +28,14 @@
 
   a {
     @include type(ui);
+    @include hit-target;
 
-    display: block;
     padding-block: var(--space-1);
+
+    @include link-underline;
+
     color: var(--color-text-muted);
     text-decoration: none;
-
-    &:hover {
-      color: var(--color-text);
-    }
   }
 }
 

@@ -118,3 +118,71 @@ $type-roles: (
     }
   }
 }
+
+/// Gives a link or button a click/tap area of at least $size tall (WCAG 2.5.8 asks for 24px).
+/// @param {Length} $size [1.5rem]
+@mixin hit-target($size: 1.5rem) {
+  display: inline-flex;
+  align-items: center;
+  min-height: $size;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// HOVER SYSTEM. One look per kind of control, built from theme tokens. Hover and
+// :focus-visible share the same look (the focus ring comes from base/_elements).
+// Colour changes apply always; only the transition is inside motion-safe.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Outlined controls (ghost buttons, chips, filters): border and text turn accent, with a faint tint.
+@mixin hover-ghost {
+  @include motion-safe {
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-accent);
+    background-color: var(--color-accent-tint);
+    border-color: var(--color-accent);
+  }
+}
+
+/// Icon-only buttons: the accent fills in and the icon turns to on-accent.
+@mixin hover-icon {
+  @include motion-safe {
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+
+/// Text links: an underline grows from the left. Drawn as a background so it also works across wrapped lines.
+@mixin link-underline {
+  background-image: linear-gradient(currentcolor, currentcolor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+
+  @include motion-safe {
+    transition:
+      background-size var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-text);
+    background-size: 100% 1px;
+  }
+}
