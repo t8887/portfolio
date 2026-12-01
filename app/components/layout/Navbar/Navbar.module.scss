@@ -28,6 +28,7 @@
   }
 }
 
+// Two groups, pushed to the edges of the content column: identity left, navigation right.
 .inner {
   display: flex;
   gap: var(--space-4);
@@ -36,19 +37,32 @@
   height: 100%;
 }
 
+.left,
+.right {
+  display: flex;
+  align-items: center;
+}
+
+.left {
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.right {
+  gap: var(--space-2);
+}
+
 .brand {
   text-decoration: none;
 }
 
-// The page links and the sliding indicator (desktop only).
+// The page links and the sliding indicator (md and up).
 .nav {
   position: relative;
   display: none;
 
   @include up(md) {
     display: block;
-    margin-right: auto;
-    margin-left: var(--space-6);
   }
 }
 
@@ -66,6 +80,7 @@
   @include hit-target(2.25rem);
   @include link-underline;
 
+  font-weight: 400;
   background-origin: content-box; // the underline spans the text, not the pill's padding
   padding-inline: var(--space-3);
   color: var(--color-text-muted);
@@ -122,53 +137,54 @@
   }
 }
 
-.actions {
-  display: flex;
-  gap: var(--space-3);
-  align-items: center;
-}
-
-.availability {
-  @include type(label);
-
+// The search button lives here (step 12). Its text hides below lg, so it is icon-only between md and lg.
+.search {
   display: inline-flex;
-  gap: var(--space-2);
-  align-items: center;
-  color: var(--color-text-soft);
-}
 
-.dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  background: var(--color-accent);
-  border-radius: var(--radius-pill);
+  [data-search-label] {
+    display: none;
 
-  @include ping;
-}
-
-// Below lg only the dot shows; the words stay available to screen readers.
-.availability-text {
-  @include visually-hidden;
-
-  @include up(lg) {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
+    @include up(lg) {
+      display: inline;
+    }
   }
 }
 
-.search {
-  display: inline-flex;
+// A thin vertical line between the navigation and the Resume button (md and up).
+.divider {
+  display: none;
+  width: 1px;
+  height: 1.5rem;
+  margin-inline: var(--space-2);
+  background: var(--color-border);
+
+  @include up(md) {
+    display: block;
+  }
 }
 
-// The resume pill lives in the menu sheet below md.
+// Resume with its label from md up; just the eye icon below.
 .resume {
   display: none;
 
   @include up(md) {
     display: inline-flex;
+  }
+}
+
+.resume-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+
+  @include hover-icon;
+
+  @include up(md) {
+    display: none;
   }
 }
 

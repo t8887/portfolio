@@ -1,6 +1,6 @@
 import type { MouseEvent } from "react";
 import { useScrollSpy } from "~/hooks/use-scroll-spy";
-import { beginProgrammaticScroll } from "~/lib/programmatic-scroll";
+import { scrollToSection } from "~/lib/programmatic-scroll";
 import styles from "./SideDots.module.scss";
 
 export interface SideDotsProps {
@@ -16,17 +16,11 @@ export function SideDots({ items, label }: SideDotsProps) {
   const onClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     // Let "open in new tab" style clicks behave normally.
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const section = document.getElementById(id);
-    if (!section) return;
+    if (!document.getElementById(id)) return;
 
     event.preventDefault();
     activate(id); // the highlight jumps straight to the clicked dot, not through the sections in between
-    beginProgrammaticScroll(id); // the spy and the navbar ignore this scroll; a newer click replaces it
-    // Reduced motion is also handled in CSS (scroll-behavior), so "auto" there means an instant jump.
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    // replaceState, never pushState: dots must not fill the Back button's history.
-    window.history.replaceState(window.history.state, "", `#${id}`);
+    scrollToSection(id); // smooth scroll + replaceState; the spy and the navbar ignore it, and a newer click replaces it
   };
 
   return (

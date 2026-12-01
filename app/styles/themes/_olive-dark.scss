@@ -9,6 +9,9 @@
   :root {
     color-scheme: dark;
 
+    // The one size knob: 1.1 makes all text 10% bigger, 0.9 makes it 10% smaller (see docs/STYLING.md §7).
+    --font-scale: 1;
+
     // Surfaces
     --color-bg: var(--palette-neutral-950);
     --color-surface: var(--palette-neutral-900);
@@ -50,6 +53,6 @@
     --radius-control: var(--radius-pill);
     --shadow-card: 0 12px 32px rgb(0 0 0 / 35%);
     --grid-dot-color: rgb(238 235 229 / 6%);
-    --section-number-opacity: 0.07;
+    --section-number-opacity: 0.06;
   }
 }

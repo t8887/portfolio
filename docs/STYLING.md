@@ -84,7 +84,7 @@ styles/
 ```
 
 - Class names are **kebab-case** in SCSS (`.hero-title`) and **camelCase** in TSX (`styles.heroTitle`).
-- Typography: `@include type(display | title | card-title | lead | body | ui | label)`. Never hand-pick sizes.
+- Typography: `@include type(display | title | card-title | list-title | lead | role | body | ui | label | tag | badge)`. Never hand-pick sizes.
 - Focus: `@include focus-ring`. Hidden-but-readable: `@include visually-hidden`.
 - Breakpoints: `@include up(sm | md | lg | xl)` / `down(…)`.
 - `z-index`: only `var(--z-*)` values (Stylelint enforces).
@@ -107,3 +107,18 @@ To offer a second theme at runtime instead, scope it to `[data-theme="name"]` (s
 | text-faint on bg        | 3.6 : 1  | ⚠️ decoration / large text only |
 | on-accent on accent     | 10.7 : 1 | ✅ buttons                      |
 | on-brand-olive on olive | 8.8 : 1  | ✅ olive cards                  |
+
+## 7. Type scale and the one size knob
+
+Every `--text-*` token in `styles/tokens/_scales.scss` ends in `* var(--font-scale)`. `--font-scale` is `1` in the theme
+(`themes/_olive-dark.scss`); set it to `1.1` and all text grows 10%, or `0.9` to shrink it.
+
+Fluid sizes are written with the Sass function `fluid($min-px, $max-px)` (in `abstracts/_functions.scss`), which builds
+`clamp(min, linear interpolation, max)` from a 390px viewport to a 1440px one:
+
+```scss
+--text-display: #{fluid(44, 68)}; // 44px on a phone, 68px from 1440px up
+```
+
+To change a size, edit the numbers in `_scales.scss`. To change weight, line-height or tracking, edit the role in
+`abstracts/_mixins.scss`. Components never hand-pick either.

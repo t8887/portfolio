@@ -10,6 +10,13 @@ const USER_INPUT = ["wheel", "touchstart", "keydown"] as const;
 
 let target: string | null = null;
 let stop: (() => void) | null = null;
+const releaseListeners = new Set<() => void>();
+
+/** Calls `callback` whenever a click-initiated scroll finishes (so the scroll spy can re-sync). Returns an unsubscribe. */
+export function onScrollRelease(callback: () => void): () => void {
+  releaseListeners.add(callback);
+  return () => releaseListeners.delete(callback);
+}
 
 /** The id of the section a click is currently scrolling to, or null when no such scroll is running. */
 export function getScrollTarget(): string | null {
@@ -44,6 +51,7 @@ export function beginProgrammaticScroll(id: string, onRelease?: () => void): voi
     target = null;
     stop = null;
     onRelease?.();
+    releaseListeners.forEach((listener) => listener());
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -51,4 +59,20 @@ export function beginProgrammaticScroll(id: string, onRelease?: () => void): voi
   USER_INPUT.forEach((type) => window.addEventListener(type, release, { passive: true }));
   wait(IDLE_MS); // covers a click on the section that is already in place: no scroll events will come
   stop = cleanup;
+}
+
+/**
+ * Smooth-scrolls to the section with this id (an instant jump with reduced motion) and records it in the URL
+ * with replaceState, so it never adds a history entry. Returns false when there is no such element.
+ * Used by the side dots and by the navbar's "Open to work" pill.
+ */
+export function scrollToSection(id: string): boolean {
+  const section = document.getElementById(id);
+  if (!section) return false;
+
+  beginProgrammaticScroll(id);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  window.history.replaceState(window.history.state, "", `#${id}`);
+  return true;
 }

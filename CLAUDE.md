@@ -35,7 +35,7 @@ npm run check        # typecheck + lint + lint:styles + format:check + test + bu
 8. TypeScript strict, no `any`, `import type` for types. Named exports. One component per folder/file; split past ~150 lines.
 9. Accessibility: semantic elements, visible focus, `aria-hidden` on decorative icons, contrast ≥ 4.5:1 for body text.
 10. **Do not add:** LifeFeed, testimonials, a writing/blog section on the home page, contract/freelance wording,
-    the hero right-side card, or any backend. jayaremala.com is a visual reference only: never copy its text, brand or code.
+    an AI chat/assistant card, or any backend. (The non-AI "At a glance" hero card is in scope.) jayaremala.com is a visual reference only: never copy its text, brand or code.
 11. **Before finishing any task:** `npm run check` passes, and you've described what to eyeball at 360 px and 1440 px.
 
 ## Workflow

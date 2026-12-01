@@ -1,0 +1,96 @@
+@use "abstracts" as *;
+
+// The olive card behind is a pseudo-element, tilted. Hovering straightens it and the card in front.
+.stack {
+  position: relative;
+  max-width: 28rem;
+  isolation: isolate;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background: var(--color-brand-olive);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    rotate: 3deg;
+    translate: 0.5rem 0.5rem;
+
+    @include motion-safe {
+      transition:
+        rotate var(--duration-base) var(--ease-out),
+        translate var(--duration-base) var(--ease-out);
+    }
+  }
+
+  @include motion-safe {
+    &:hover::before,
+    &:focus-within::before {
+      rotate: 0deg;
+      translate: 0.25rem 0.25rem;
+    }
+  }
+}
+
+.card {
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+
+  @include up(md) {
+    padding: var(--space-8);
+  }
+}
+
+.heading {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+
+  @include ping;
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+
+  @include up(sm) {
+    grid-template-columns: 8rem 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+
+  dt {
+    @include type(label);
+
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    @include type(ui);
+
+    margin: 0;
+    color: var(--color-text);
+  }
+}
+
+.footer {
+  display: flex;
+}

@@ -49,6 +49,18 @@ export interface Site {
    * icon also appear in the navbar's "Work" dropdown.
    */
   sections: { id: string; label: string; description?: string; icon?: NavIconName }[];
+  /** The "Open to work" pill in the navbar. */
+  status: {
+    label: string;
+    /** Revealed on hover/focus: "Full-time · Immediate joiner". */
+    detail: string;
+    /** Accessible name, e.g. "Open to work: full-time, immediate joiner". */
+    ariaLabel: string;
+    /** Home section the pill links to. */
+    sectionId: string;
+    /** id of the hero badge; the pill stays hidden while that badge is on screen. */
+    heroBadgeId: string;
+  };
   /** Details of the PDF that `links.resume` points to. */
   resume: { updated: string };
   footer: {
@@ -67,7 +79,6 @@ export interface Site {
     resume: string;
     resumeAria: string;
     work: string;
-    openToWork: string;
     openMenu: string;
     closeMenu: string;
   };
@@ -271,4 +282,10 @@ export interface NoteDetailCopy {
   newer: string;
   older: string;
   readTime: string;
+}
+
+/** The hero's "At a glance" card: a label and a short list of label/value facts. */
+export interface Glance {
+  label: string;
+  rows: { label: string; value: string }[];
 }

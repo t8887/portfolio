@@ -11,6 +11,8 @@ import styles from "./Hero.module.scss";
 
 export interface HeroProps {
   availability: string;
+  /** id on the badge: the navbar watches it to decide when to show its own "Open to work" pill. */
+  badgeId: string;
   headline: string;
   roleLine: string;
   credibility: string;
@@ -28,6 +30,7 @@ export interface HeroProps {
 /** Top of the home page. All text arrives as props from the route. */
 export function Hero({
   availability,
+  badgeId,
   headline,
   roleLine,
   credibility,
@@ -47,7 +50,9 @@ export function Hero({
         <div className={styles.layout} data-aside={Boolean(aside)}>
           <div className={styles.content}>
             <Reveal trigger="load">
-              <MonoLabel className={styles.badge}>{availability}</MonoLabel>
+              <p id={badgeId} className={styles.badge}>
+                {availability}
+              </p>
             </Reveal>
             <h1 id="hero-title" className={styles.headline}>
               {headline.split(" ").map((word, index) => (
@@ -71,7 +76,11 @@ export function Hero({
               <SocialLinks items={socials} />
             </Reveal>
           </div>
-          {aside && <div className={styles.aside}>{aside}</div>}
+          {aside && (
+            <Reveal trigger="load" delay={300} className={styles.aside}>
+              {aside}
+            </Reveal>
+          )}
         </div>
         <Reveal trigger="load" delay={700} className={styles.strip}>
           <a className={styles.prompt} href="#impact">

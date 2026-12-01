@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getScrollTarget } from "~/lib/programmatic-scroll";
+import { getScrollTarget, onScrollRelease } from "~/lib/programmatic-scroll";
 
 /** A thin band across the middle of the screen: the section inside it is the current one. */
 const BAND_MARGIN = "-45% 0px -50% 0px";
@@ -49,9 +49,22 @@ export function useScrollSpy(ids: string[]): [string, (id: string) => void] {
       { rootMargin: BAND_MARGIN },
     );
 
+    // After a click-initiated scroll ends the observer has nothing new to report, so read the page directly.
+    const syncFromMiddle = () => {
+      const middle = window.innerHeight / 2;
+      const current = elements.find((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.top <= middle && rect.bottom >= middle;
+      });
+      if (current) activate(current.id);
+      syncBottom();
+    };
+    const stopListening = onScrollRelease(syncFromMiddle);
+
     elements.forEach((element) => observer.observe(element));
     window.addEventListener("scroll", syncBottom, { passive: true });
     return () => {
+      stopListening();
       observer.disconnect();
       window.removeEventListener("scroll", syncBottom);
     };

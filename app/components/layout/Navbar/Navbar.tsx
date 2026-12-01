@@ -1,4 +1,4 @@
-import { Menu, X } from "lucide-react";
+import { Eye, Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router";
 import { Container } from "~/components/layout/Container/Container";
@@ -6,10 +6,12 @@ import { ResumeButton } from "~/components/ui/ResumeButton/ResumeButton";
 import type { SocialLinkItem } from "~/components/ui/SocialLinks/SocialLinks";
 import { Wordmark } from "~/components/ui/Wordmark/Wordmark";
 import { useHideOnScroll } from "~/hooks/use-hide-on-scroll";
+import { useInView } from "~/hooks/use-in-view";
 import { useScrolledPast } from "~/hooks/use-scrolled-past";
 import { useSlidingIndicator } from "~/hooks/use-sliding-indicator";
 import { MobileMenu } from "./MobileMenu";
 import styles from "./Navbar.module.scss";
+import { OpenToWork } from "./OpenToWork";
 import { WorkMenu, type WorkMenuItem } from "./WorkMenu";
 
 export interface NavbarProps {
@@ -21,18 +23,35 @@ export interface NavbarProps {
   links: { label: string; href: string }[];
   /** The "Work" dropdown: the home-page sections. */
   work: { label: string; items: WorkMenuItem[] };
-  /** The lime resume pill. */
+  /** The lime Resume button. */
   resume: { href: string; label: string; ariaLabel: string };
-  /** Text beside the pulsing dot, e.g. "Open to work". */
-  availability: string;
+  /** The "Open to work" pill beside the wordmark. */
+  status: {
+    label: string;
+    detail: string;
+    ariaLabel: string;
+    sectionId: string;
+    /** The hero badge's id: the pill stays hidden on the home page while that badge is on screen. */
+    heroBadgeId: string;
+  };
   menu: { open: string; close: string };
   /** LinkedIn, GitHub, email: shown in the mobile menu. */
   socials: SocialLinkItem[];
-  /** Slot for the search button (filled by the command palette). Shown in the bar and in the mobile menu. */
+  /**
+   * Slot for the search button (filled by the command palette), shown before the divider and in the mobile menu.
+   * Contract: wrap the button's text in an element with `data-search-label`; the bar hides those below lg, so the
+   * button is icon-only between md and lg.
+   */
   search?: ReactNode;
 }
 
-/** Sticky top bar. Hides while scrolling down, returns on scroll up, and is a sheet below md. */
+/** The 65px bar is hidden behind it, so the hero badge counts as "gone" once it slides under the bar. */
+const BAR_OVERLAP = "-65px 0px 0px 0px";
+
+/**
+ * Sticky top bar. LEFT: wordmark + "Open to work". RIGHT: Work · Projects · Notes · search · divider · Resume.
+ * Hides while scrolling down and returns on scroll up; below md the right side is an eye button + a menu sheet.
+ */
 export function Navbar({
   brand,
   brandLabel,
@@ -40,7 +59,7 @@ export function Navbar({
   links,
   work,
   resume,
-  availability,
+  status,
   menu,
   socials,
   search,
@@ -52,6 +71,11 @@ export function Navbar({
   const navRef = useRef<HTMLElement>(null);
   const menuId = useId();
   const { pathname } = useLocation();
+  const onHome = pathname === "/";
+
+  // On the home page the pill waits until the hero's own availability badge has scrolled away.
+  const badgeInView = useInView(onHome ? status.heroBadgeId : null, BAR_OVERLAP);
+  const statusHidden = onHome && badgeInView !== false;
 
   useSlidingIndicator(navRef, pathname);
 
@@ -83,35 +107,53 @@ export function Navbar({
         {skipLabel}
       </a>
       <Container className={styles.inner}>
-        <NavLink to="/" viewTransition className={styles.brand} aria-label={brandLabel}>
-          <Wordmark text={brand} />
-        </NavLink>
+        <div className={styles.left}>
+          <NavLink to="/" viewTransition className={styles.brand} aria-label={brandLabel}>
+            <Wordmark text={brand} />
+          </NavLink>
+          <OpenToWork
+            label={status.label}
+            detail={status.detail}
+            ariaLabel={status.ariaLabel}
+            sectionId={status.sectionId}
+            onHome={onHome}
+            hidden={statusHidden}
+          />
+        </div>
 
-        <nav aria-label="Primary" ref={navRef} className={styles.nav}>
-          <ul className={styles.links}>
-            <li>
-              <WorkMenu label={work.label} items={work.items} open={workOpen} onOpenChange={setWorkOpen} />
-            </li>
-            {links.map((link) => (
-              <li key={link.href}>
-                <NavLink to={link.href} viewTransition className={styles.link}>
-                  {link.label}
-                </NavLink>
+        <div className={styles.right}>
+          <nav aria-label="Primary" ref={navRef} className={styles.nav}>
+            <ul className={styles.links}>
+              <li>
+                <WorkMenu label={work.label} items={work.items} open={workOpen} onOpenChange={setWorkOpen} />
               </li>
-            ))}
-          </ul>
-          <span className={styles.indicator} aria-hidden />
-        </nav>
+              {links.map((link) => (
+                <li key={link.href}>
+                  <NavLink to={link.href} viewTransition className={styles.link}>
+                    {link.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            <span className={styles.indicator} aria-hidden />
+          </nav>
 
-        <div className={styles.actions}>
-          <span className={styles.availability}>
-            <span className={styles.dot} aria-hidden />
-            <span className={styles.availabilityText}>{availability}</span>
-          </span>
           {search && <span className={styles.search}>{search}</span>}
+          <span className={styles.divider} aria-hidden />
+
           <span className={styles.resume}>
             <ResumeButton href={resume.href} label={resume.label} ariaLabel={resume.ariaLabel} size="sm" />
           </span>
+          {/* Below md the Resume button is just the eye icon. */}
+          <a
+            className={styles.resumeIcon}
+            href={resume.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={resume.ariaLabel}
+          >
+            <Eye size={20} aria-hidden />
+          </a>
           <button
             type="button"
             className={styles.menuButton}
@@ -131,7 +173,7 @@ export function Navbar({
           links={links}
           work={work}
           resume={resume}
-          availability={availability}
+          availability={`${status.label} · ${status.detail}`}
           socials={socials}
           search={search}
           onNavigate={() => setMenuOpen(false)}

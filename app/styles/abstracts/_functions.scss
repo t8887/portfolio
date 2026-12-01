@@ -1,0 +1,17 @@
+// Sass functions. Like the rest of abstracts, they emit no CSS by themselves.
+@use "sass:math";
+
+/// A fluid font size: $min px on a $vw-min px viewport, $max px on a $vw-max px one, linear in between,
+/// then multiplied by --font-scale (the site-wide size knob).
+/// @example --text-display: #{fluid(44, 68)};
+@function fluid($min, $max, $vw-min: 390, $vw-max: 1440) {
+  $slope: math.div($max - $min, $vw-max - $vw-min); // px of font per px of viewport
+  $base: $min - $slope * $vw-min; //                    the size at a 0px viewport
+
+  $min-rem: math.div($min, 16);
+  $max-rem: math.div($max, 16);
+  $base-rem: math.div($base, 16);
+  $fluid: clamp(#{$min-rem}rem, #{$base-rem}rem + #{$slope * 100}vw, #{$max-rem}rem);
+
+  @return calc(#{$fluid} * var(--font-scale));
+}

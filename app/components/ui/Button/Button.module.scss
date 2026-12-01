@@ -5,8 +5,8 @@
   --button-bg: var(--color-accent);
   --button-fg: var(--color-on-accent);
   --button-border: transparent;
-  --button-height: 2.75rem;
-  --button-padding: var(--space-5);
+  --button-height: 2.8125rem; // 45px
+  --button-padding: 1.75rem; //    28px
 
   @include type(ui);
 
@@ -64,8 +64,8 @@
   }
 
   &[data-size="sm"] {
-    --button-height: 2.25rem;
-    --button-padding: var(--space-4);
+    --button-height: 2.25rem; // 36px
+    --button-padding: 1.125rem; // 18px
   }
 }
 

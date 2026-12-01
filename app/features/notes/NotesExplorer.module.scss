@@ -42,12 +42,10 @@
 }
 
 .chip {
-  @include type(label);
+  @include type(tag);
   @include hit-target;
 
   padding: 0.125rem var(--space-2);
-  text-transform: none;
-  letter-spacing: 0;
   color: var(--color-text-soft);
   cursor: pointer;
   background: none;

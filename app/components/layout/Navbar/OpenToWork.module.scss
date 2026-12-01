@@ -1,0 +1,90 @@
+@use "abstracts" as *;
+
+.pill {
+  @include type(badge);
+  @include hit-target(2.25rem);
+
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-control);
+
+  // A phone tap target, even though only the dot shows there.
+  @media (pointer: coarse) {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  @include motion-safe {
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out),
+      visibility var(--duration-base);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-text);
+    background-color: var(--color-surface-raised);
+  }
+
+  // Shown only once the hero's badge has scrolled away. visibility:hidden also keeps it out of the tab order.
+  &[data-hidden="true"] {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+.dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+
+  @include ping;
+}
+
+// Below md only the dot shows (the accessible name is the aria-label). From md the label shows.
+.label {
+  display: none;
+
+  @include up(md) {
+    display: inline;
+  }
+}
+
+// From lg up, hover or focus reveals "· Full-time · Immediate joiner". The left group grows into free space
+// while the right group stays anchored, so nothing moves. Below lg there is no room, so it stays hidden
+// (the full text is still in the aria-label and the title).
+.extra {
+  display: none;
+
+  @include up(lg) {
+    display: inline-block;
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+
+    .pill:hover &,
+    .pill:focus-visible & {
+      width: auto;
+      opacity: 1;
+    }
+
+    // Smooth width reveal where `interpolate-size` exists; elsewhere it simply appears.
+    @include motion-safe {
+      @supports (interpolate-size: allow-keywords) {
+        interpolate-size: allow-keywords;
+        transition:
+          width 200ms var(--ease-out),
+          opacity 200ms var(--ease-out);
+      }
+    }
+  }
+}

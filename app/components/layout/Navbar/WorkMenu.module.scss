@@ -9,6 +9,7 @@
   @include hit-target(2.25rem);
   @include link-underline;
 
+  font-weight: 400;
   background-origin: content-box;
   gap: var(--space-1);
   padding-inline: var(--space-3);
@@ -49,7 +50,7 @@
 .panel {
   position: absolute;
   top: calc(100% + var(--space-2));
-  left: 0;
+  right: 0; // aligned to the trigger's right edge, so it can never run off the right of the screen
   z-index: var(--z-floating);
   display: grid;
   gap: var(--space-1);

@@ -7,11 +7,10 @@ import { NavIcon } from "./NavIcon";
 import styles from "./MobileMenu.module.scss";
 import type { NavbarProps } from "./Navbar";
 
-export interface MobileMenuProps extends Pick<
-  NavbarProps,
-  "links" | "work" | "resume" | "availability" | "socials"
-> {
+export interface MobileMenuProps extends Pick<NavbarProps, "links" | "work" | "resume" | "socials"> {
   id: string;
+  /** The full status text, e.g. "Open to work · Full-time · Immediate joiner". */
+  availability: string;
   /** The search slot, same as in the bar. */
   search?: ReactNode;
   /** Closes the sheet (called when a link is chosen). */

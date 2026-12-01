@@ -3,6 +3,10 @@
 .wordmark {
   @include type(card-title);
 
+  font-size: var(--text-wordmark);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
   display: inline-flex;
   align-items: baseline;
   color: var(--color-text);

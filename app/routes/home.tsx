@@ -1,5 +1,6 @@
 import { contactSection } from "~/content/contact";
 import { about } from "~/content/about";
+import { glance } from "~/content/glance";
 import { howSection } from "~/content/how";
 import { impact, impactSection } from "~/content/impact";
 import { projects } from "~/content/projects";
@@ -9,10 +10,11 @@ import { site } from "~/content/site";
 import { whySection } from "~/content/why";
 import { workSection } from "~/content/work";
 import { SideDots } from "~/components/layout/SideDots/SideDots";
+import { GlanceCard } from "~/components/ui/GlanceCard/GlanceCard";
+import { ResumeButton } from "~/components/ui/ResumeButton/ResumeButton";
 import { features } from "~/config/features";
 import { Contact } from "~/features/contact/Contact";
 import { Hero } from "~/features/hero/Hero";
-import { HeroAside } from "~/features/hero/HeroAside";
 import { How } from "~/features/how/How";
 import { Impact } from "~/features/impact/Impact";
 import { Why } from "~/features/why/Why";
@@ -30,6 +32,7 @@ export default function Home() {
       <SideDots items={site.sections} label={site.labels.sections} />
       <Hero
         availability={site.availability}
+        badgeId={site.status.heroBadgeId}
         headline={site.hero.headline}
         roleLine={site.roleLine}
         credibility={site.hero.credibility}
@@ -40,8 +43,23 @@ export default function Home() {
         scrollPrompt={site.hero.scrollPrompt}
         email={site.email}
         location={site.location}
-        // TODO(onkar): real card content once features.heroCard is switched on.
-        aside={features.heroCard ? <HeroAside>TODO(onkar)</HeroAside> : undefined}
+        aside={
+          features.heroCard ? (
+            <GlanceCard
+              label={glance.label}
+              rows={glance.rows}
+              footer={
+                <ResumeButton
+                  href={site.links.resume}
+                  label={site.labels.resume}
+                  ariaLabel={site.labels.resumeAria}
+                  variant="ghost"
+                  size="sm"
+                />
+              }
+            />
+          ) : undefined
+        }
       />
       <Impact
         section={impactSection}

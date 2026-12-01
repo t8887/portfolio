@@ -10,8 +10,6 @@
 .usage {
   @include type(label);
 
-  text-transform: none;
-  letter-spacing: 0;
   color: var(--color-text-muted);
 
   a {

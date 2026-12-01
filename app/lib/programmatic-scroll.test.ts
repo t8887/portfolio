@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { beginProgrammaticScroll, getScrollTarget } from "./programmatic-scroll";
+import { beginProgrammaticScroll, getScrollTarget, onScrollRelease } from "./programmatic-scroll";
 
 // The module only needs an event target and timers, so a bare EventTarget stands in for `window`.
 let fakeWindow: EventTarget & { setTimeout: typeof setTimeout; clearTimeout: typeof clearTimeout };
@@ -62,5 +62,19 @@ describe("programmatic scroll", () => {
     expect(first).not.toHaveBeenCalled();
     expect(second).toHaveBeenCalledTimes(1);
     expect(getScrollTarget()).toBeNull();
+  });
+
+  it("tells subscribers when a scroll is released, until they unsubscribe", () => {
+    const listener = vi.fn();
+    const unsubscribe = onScrollRelease(listener);
+
+    beginProgrammaticScroll("how");
+    fakeWindow.dispatchEvent(new Event("wheel"));
+    expect(listener).toHaveBeenCalledTimes(1);
+
+    unsubscribe();
+    beginProgrammaticScroll("how");
+    fakeWindow.dispatchEvent(new Event("wheel"));
+    expect(listener).toHaveBeenCalledTimes(1);
   });
 });

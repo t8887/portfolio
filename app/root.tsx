@@ -43,7 +43,7 @@ function Shell({ children }: { children: ReactNode }) {
           ),
         }}
         resume={{ href: site.links.resume, label: site.labels.resume, ariaLabel: site.labels.resumeAria }}
-        availability={site.labels.openToWork}
+        status={site.status}
         menu={{ open: site.labels.openMenu, close: site.labels.closeMenu }}
         socials={site.socials}
       />

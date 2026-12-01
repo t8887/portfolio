@@ -46,7 +46,9 @@
 
 .number {
   position: absolute;
-  top: calc(var(--text-section-number) * -0.45);
+
+  // Sits fully above the title (the digits fill roughly 0.15em to 0.8em of the line box), never behind it.
+  top: calc(var(--text-section-number) * -0.9);
   left: calc(var(--space-2) * -1);
   font-family: var(--font-display);
   font-size: var(--text-section-number);

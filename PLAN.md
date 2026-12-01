@@ -22,21 +22,21 @@ Never copy its text, mascot/brand, code or assets.
 - **Home**: one long page with five numbered sections
 - **Projects**: index page plus one detail page per project
 - **Notes**: index page plus one detail page per note
+- **Hero "At a glance" card**: a non-AI facts card on the right of the hero (an AI card can replace or join it later)
 - 404 page
 - Frontend only, static output (every route pre-rendered to HTML)
 
 ### Decided out (do not build)
 
-| Item                                            | Status                                                                                                                               |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Any backend (API, DB, Lambda, server functions) | Out for now                                                                                                                          |
-| AI chat assistant / "Ask …" button              | Out for now                                                                                                                          |
-| Hero right-side card                            | Parked. It comes back with the AI work. Keep an empty `HeroAside` slot behind `features.heroCard = false` (`app/config/features.ts`) |
-| Testimonials / "Kind words"                     | Removed                                                                                                                              |
-| Writing/blog section on the home page           | Removed. Notes live only on `/notes`                                                                                                 |
-| LifeFeed project                                | Removed                                                                                                                              |
-| Contract/freelance availability                 | Not shown. The site says full-time only                                                                                              |
-| Contact form                                    | Not in v1 (needs a service). Use email + copy button + optional booking link                                                         |
+| Item                                            | Status                                                                       |
+| ----------------------------------------------- | ---------------------------------------------------------------------------- |
+| Any backend (API, DB, Lambda, server functions) | Out for now                                                                  |
+| AI chat assistant / "Ask …" button              | Out for now                                                                  |
+| Testimonials / "Kind words"                     | Removed                                                                      |
+| Writing/blog section on the home page           | Removed. Notes live only on `/notes`                                         |
+| LifeFeed project                                | Removed                                                                      |
+| Contract/freelance availability                 | Not shown. The site says full-time only                                      |
+| Contact form                                    | Not in v1 (needs a service). Use email + copy button + optional booking link |
 
 ---
 
@@ -57,7 +57,7 @@ Never copy its text, mascot/brand, code or assets.
 *                    404
 ```
 
-Top nav: `Onkar▍` wordmark · Work (dropdown → home sections) · Projects · Notes · `⌘K` search · **Resume** (lime pill)
+Top nav: identity left (`Onkar▍` wordmark + an "Open to work" status pill that appears once the hero badge scrolls away), navigation right (Work dropdown → home sections · Projects · Notes · `⌘K` search · divider · **Resume** button with an eye icon)
 
 ---
 
@@ -88,19 +88,29 @@ Components use only the semantic names below. See `docs/STYLING.md`.
 
 ### 4.2 Typography (self-hosted via Fontsource)
 
-| Role                | Font                       | Size / style                                                                 |
-| ------------------- | -------------------------- | ---------------------------------------------------------------------------- |
-| Display (hero H1)   | EB Garamond (variable)     | `clamp(2.75rem, 6vw, 4.5rem)`, weight 500, line-height 1.1, tracking −0.01em |
-| Section title (H2)  | EB Garamond                | `clamp(1.75rem, 3vw, 2.25rem)`, weight 500                                   |
-| Card title (H3)     | EB Garamond                | 1.5rem                                                                       |
-| Lead paragraph      | EB Garamond                | 1.25rem / 1.6                                                                |
-| Body / UI           | Instrument Sans (variable) | 1rem / 1.6. UI text 0.875rem                                                 |
-| Labels, dates, meta | Geist Mono (variable)      | 0.6875rem, UPPERCASE, letter-spacing 0.12em, `muted`                         |
-| Section number      | EB Garamond                | ~7rem, `ink` at 6–8% opacity, sits behind/above the H2, offset left          |
+One knob, `--font-scale` (default `1`, set in the theme), multiplies every `--text-*` token, so a single value makes all text bigger or smaller site-wide.
+Fluid sizes interpolate from the phone minimum (390px viewport) to the desktop maximum (1440px) with `clamp()`. Targets are in CSS px at browser zoom 100%.
+
+| Role                             | Font                       | 390px → 1440px                | Weight | Line-height | Tracking |
+| -------------------------------- | -------------------------- | ----------------------------- | ------ | ----------- | -------- |
+| Display (hero H1)                | EB Garamond (variable)     | 44 → 68                       | 600    | 1.0         | −0.016em |
+| Section title (H2)               | EB Garamond                | 28 → 33.6                     | 600    | 1.2         | −0.014em |
+| Section number (01, 02…)         | EB Garamond                | 88 → 136, `ink` at 6% opacity | 400    | 1           | 0        |
+| Impact list items                | EB Garamond                | 24 → 33.6                     | 600    | 1.05        | −0.016em |
+| Card titles (H3)                 | EB Garamond                | 24 → 32                       | 600    | 1.05        | −0.016em |
+| Lead / hero story                | EB Garamond                | 18 → 21.6                     | 400    | 1.62        | 0        |
+| Metric label                     | Instrument Sans            | 17 → 20                       | 400    | 1.6         | 0        |
+| Role line under H1               | Instrument Sans            | 16                            | 500    | 1.4         | 0        |
+| Body                             | Instrument Sans (variable) | 16                            | 400    | 1.6         | −0.003em |
+| UI (nav, buttons, links)         | Instrument Sans            | 15 (nav links weight 400)     | 500    | 1.2         | 0        |
+| Labels (dates, eyebrows, footer) | Geist Mono (variable)      | 12, UPPERCASE                 | 400    | 1.4         | 0.16em   |
+| Tags                             | Instrument Sans            | 11, not mono                  | 500    | 1.4         | 0.025em  |
+| Hero badge                       | Instrument Sans            | 12, `muted`, not uppercase    | 500    | 1.4         | 0.025em  |
 
 ### 4.3 Layout
 
-- Content max-width **1120px**, side padding 24px (mobile) / 32px (desktop)
+- Content max-width **1344px** (`--content-width: 84rem`), side padding 24px (mobile) / 32px (desktop). The navbar, every section and the footer share this one column
+- Buttons: md 45px tall, 28px side padding, 15px text; sm 36px tall, 18px side padding. Navbar height 65px
 - Section spacing: 128px desktop, 80px mobile
 - Breakpoints (`app/styles/abstracts/_breakpoints.scss`): `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280. Test at **360, 768, 1024, 1440**
 
@@ -151,7 +161,7 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 - **Origin paragraph** (serif lead, 2–3 lines) ← TODO(onkar)
 - **CTAs:** `[Resume (eye icon)]` (primary, opens the resume link in a new tab) · `[Let's talk]` (ghost → `#contact`) · LinkedIn / GitHub / email icons
 - **Bottom strip** (hairline above): left "Hiring? See what your team gets ↓", right `email · Pune, India`
-- **Right side:** left empty on purpose (the dot grid shows through). `HeroAside` renders only when `features.heroCard` is true
+- **Right side:** the "At a glance" card (`GlanceCard`, tilted olive card behind a charcoal one) with label/value rows from `app/content/glance.ts`, ending in the Resume + eye link. Below `lg` it stacks under the text. Shown while `features.heroCard` is true
 
 #### 01 What your team gets (`#impact`)
 
@@ -501,6 +511,18 @@ portfolio/
   - [x] Scroll spy ignores updates during a dot-initiated scroll (release on `scrollend` / 150ms idle / wheel, touch or key input)
   - [x] One IntersectionObserver with a middle-of-screen band; last section forced at the page bottom; state changes only when the active id changes
   - [x] The navbar hide/show state does not change during a dot-initiated scroll
+- [x] 11e. Type scale & layout to match the reference + hero glance card (tokens only, SCSS modules, `motion-safe`, copy in `app/content`)
+  - [x] `--font-scale` knob and fluid `--text-*` tokens (390px → 1440px) with the type roles above; documented in `docs/STYLING.md`
+  - [x] `--content-width: 84rem`; buttons md 45px / sm 36px; navbar 65px
+  - [x] Hero badge as plain 12px sans text with the pulsing dot
+  - [x] `features.heroCard` on; reusable `GlanceCard` in the hero (two columns at `lg`, stacked below)
+  - [x] Verified against the numbers at 1440px and 390px; `npm run check` passes
+- [x] 11f. Navbar layout: identity left, navigation right (tokens only, `motion-safe`, copy in `app/content`)
+  - [x] Two groups, space-between, aligned to the content column: LEFT = wordmark + "Open to work" pill; RIGHT = Work ▾ · Projects · Notes · search slot · divider · Resume button
+  - [x] Work dropdown opens aligned to its trigger's right edge; keyboard behaviour unchanged
+  - [x] "Open to work" pill: link to `#contact` (shared scroll helper on the home page, `/#contact` elsewhere); expands on hover/focus at `lg`+; hidden while the hero badge is on screen (`useInView`), no layout shift
+  - [x] md–lg: same layout, search slot icon-only; below md: wordmark + dot, Resume eye button + menu button, full menu sheet
+  - [x] Verified at 390, 768, 1024 and 1440px: nothing wraps or overlaps; hide-on-scroll and keyboard order intact
 - [ ] 12. Command palette
 - [ ] 13. SEO (meta, OG, JSON-LD, sitemap), 404, accessibility + performance + mobile pass
 

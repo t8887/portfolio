@@ -31,6 +31,13 @@ export const site: Site = {
     scrollPrompt: "Hiring? See what your team gets",
   },
   socials,
+  status: {
+    label: "Open to work",
+    detail: "Full-time · Immediate joiner",
+    ariaLabel: "Open to work: full-time, immediate joiner",
+    sectionId: "contact",
+    heroBadgeId: "hero-availability",
+  },
   // TODO(onkar): set `updated` (ISO date, e.g. "2026-12-01") to when the PDF was last revised.
   resume: { updated: "TODO(onkar)" },
   sections: [
@@ -90,7 +97,6 @@ export const site: Site = {
     resume: "Resume",
     resumeAria: "View resume (opens in a new tab)",
     work: "Work",
-    openToWork: "Open to work",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },

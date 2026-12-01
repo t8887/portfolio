@@ -3,6 +3,8 @@
 // These rarely change between themes. Components may use them directly.
 // ─────────────────────────────────────────────────────────────────────────────
 
+@use "abstracts" as *;
+
 @layer tokens {
   :root {
     // Spacing: 4px base. Use these for every margin, padding and gap.
@@ -20,16 +22,23 @@
     --space-24: 6rem;
     --space-32: 8rem;
 
-    // Type sizes. Fluid sizes use clamp(min, preferred, max).
-    --text-label: 0.6875rem;
-    --text-sm: 0.875rem;
-    --text-base: 1rem;
-    --text-lead: 1.25rem;
-    --text-card-title: 1.5rem;
-    --text-title: clamp(1.75rem, 3vw, 2.25rem);
-    --text-display: clamp(2.75rem, 6vw, 4.5rem);
-    --text-metric: clamp(3.5rem, 8vw, 5rem);
-    --text-section-number: 7rem;
+    // Type sizes, in CSS px at 1440px and at 390px (see PLAN §4.2). Every size ends in
+    // * var(--font-scale) (set in the theme), so one value scales all text. fluid(min, max) = 390px → 1440px.
+    --text-label: calc(0.75rem * var(--font-scale)); // 12
+    --text-tag: calc(0.6875rem * var(--font-scale)); // 11
+    --text-badge: calc(0.75rem * var(--font-scale)); // 12
+    --text-sm: calc(0.9375rem * var(--font-scale)); //  15, UI text
+    --text-base: calc(1rem * var(--font-scale)); //     16
+    --text-role: calc(1rem * var(--font-scale)); //     16
+    --text-wordmark: calc(1.5rem * var(--font-scale)); // 24
+    --text-lead: #{fluid(18, 21.6)};
+    --text-metric-label: #{fluid(17, 20)};
+    --text-card-title: #{fluid(24, 32)};
+    --text-list-title: #{fluid(24, 33.6)};
+    --text-title: #{fluid(28, 33.6)};
+    --text-display: #{fluid(44, 68)};
+    --text-metric: #{fluid(56, 80)};
+    --text-section-number: #{fluid(88, 136)};
 
     // Radii
     --radius-sm: 6px;
@@ -38,9 +47,9 @@
     --radius-pill: 999px;
 
     // Layout
-    --content-width: 70rem; // 1120px
+    --content-width: 84rem; // 1344px
     --gutter: var(--space-6);
-    --nav-height: 4rem;
+    --nav-height: 4.0625rem; // 65px
     --grid-spacing: 24px; // dot grid pitch; the static CSS grid and the interactive canvas both read it
 
     // Motion

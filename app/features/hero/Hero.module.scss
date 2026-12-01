@@ -31,7 +31,7 @@
 .content {
   display: grid;
   gap: var(--space-6);
-  max-width: 40rem;
+  max-width: 44rem;
 }
 
 .details {
@@ -41,6 +41,12 @@
 
 .aside {
   min-width: 0;
+
+  // Hugs the right edge of the content column when it sits beside the text.
+  @include up(lg) {
+    display: flex;
+    justify-content: flex-end;
+  }
 }
 
 // Word-by-word entrance: each word is delayed by its index.
@@ -87,9 +93,12 @@
 }
 
 .badge {
+  @include type(badge);
+
   display: inline-flex;
   gap: var(--space-2);
   align-items: center;
+  color: var(--color-text-muted);
 
   &::before {
     width: 6px;
@@ -107,7 +116,7 @@
 }
 
 .role {
-  @include type(ui);
+  @include type(role);
 
   color: var(--color-text-soft);
 }
