@@ -1,0 +1,16 @@
+@use "abstracts" as *;
+
+.inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.usage {
+  @include type(label);
+
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}

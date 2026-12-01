@@ -1,0 +1,58 @@
+@use "abstracts" as *;
+
+.body {
+  display: grid;
+  gap: var(--space-8);
+
+  &[data-booking="true"] {
+    @include up(lg) {
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--space-16);
+      align-items: start;
+    }
+  }
+}
+
+.main {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.address {
+  @include type(display);
+
+  font-size: clamp(1.5rem, 5vw, 2.75rem);
+  overflow-wrap: anywhere;
+  text-decoration-color: var(--color-accent);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  a {
+    @include type(ui);
+
+    color: var(--color-text-soft);
+  }
+}
+
+.booking {
+  gap: var(--space-5);
+  align-items: flex-start;
+}
+
+.booking-title {
+  @include type(card-title);
+}

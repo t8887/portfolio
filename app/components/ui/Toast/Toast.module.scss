@@ -1,0 +1,25 @@
+@use "abstracts" as *;
+
+.toast {
+  @include type(ui);
+
+  position: fixed;
+  bottom: var(--space-6);
+  left: 50%;
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-on-accent);
+  pointer-events: none;
+  background: var(--color-accent);
+  border-radius: var(--radius-control);
+  opacity: 0;
+  translate: -50% 0;
+
+  &[data-visible="true"] {
+    opacity: 1;
+  }
+
+  @include motion-safe {
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+}

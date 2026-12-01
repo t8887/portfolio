@@ -1,0 +1,25 @@
+@use "abstracts" as *;
+
+.layout {
+  display: grid;
+  gap: var(--space-8);
+
+  @include up(lg) {
+    grid-template-columns: 1fr 1.6fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+}
+
+// Heading stays in view while the long right column scrolls.
+.intro {
+  @include up(lg) {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-8));
+  }
+}
+
+.blocks {
+  display: grid;
+  gap: var(--space-16);
+}

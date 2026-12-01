@@ -1,0 +1,17 @@
+@use "abstracts" as *;
+
+.empty {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-10) var(--space-6);
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+}
+
+.empty-title {
+  @include type(card-title);
+
+  color: var(--color-text);
+}

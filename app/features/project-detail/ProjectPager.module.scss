@@ -1,0 +1,36 @@
+@use "abstracts" as *;
+
+.pager {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-16);
+
+  @include up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.link {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+
+  &:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  &[data-side="next"] {
+    text-align: right;
+
+    @include up(sm) {
+      grid-column: 2;
+    }
+  }
+}
+
+.title {
+  @include type(card-title);
+}

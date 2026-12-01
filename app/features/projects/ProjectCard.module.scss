@@ -29,3 +29,13 @@
   margin-top: auto;
   list-style: none;
 }
+
+.metric {
+  @include type(ui);
+
+  strong {
+    font-family: var(--font-display);
+    font-size: var(--text-card-title);
+    font-weight: 500;
+  }
+}

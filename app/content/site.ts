@@ -7,6 +7,12 @@ const links = {
   resume: "/resume/Onkar-Sawant-Resume.pdf",
 };
 
+const socials = [
+  { label: "LinkedIn", href: links.linkedin },
+  { label: "GitHub", href: links.github },
+  { label: "Email", href: `mailto:${email}` },
+];
+
 export const site: Site = {
   name: "Onkar Sawant",
   shortName: "Onkar",
@@ -19,7 +25,19 @@ export const site: Site = {
     headline: "Hey, I'm Onkar. I design serverless backends that hold up at scale.",
     credibility: "~6 yrs · Reapmind · iProgrammer",
     story: "TODO(onkar): 2–3 line origin story.",
+    resumeLabel: "Download r�sum�",
+    talkLabel: "Let's talk",
+    scrollPrompt: "Hiring? See what your team gets",
   },
+  socials,
+  sections: [
+    { id: "hero", label: "Intro" },
+    { id: "impact", label: "What you get" },
+    { id: "work", label: "The work" },
+    { id: "why", label: "Why I build" },
+    { id: "how", label: "How I work" },
+    { id: "contact", label: "Let's talk" },
+  ],
   nav: [
     { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },
@@ -34,15 +52,12 @@ export const site: Site = {
           { label: "Home", href: "/" },
           { label: "Projects", href: "/projects" },
           { label: "Notes", href: "/notes" },
+          { label: "Contact", href: "/#contact" },
         ],
       },
       {
         title: "Elsewhere",
-        links: [
-          { label: "GitHub", href: links.github },
-          { label: "LinkedIn", href: links.linkedin },
-          { label: "Email", href: `mailto:${email}` },
-        ],
+        links: socials,
       },
       { title: "R�sum�", links: [{ label: "Download PDF", href: links.resume }] },
     ],
@@ -52,6 +67,8 @@ export const site: Site = {
     home: "Onkar Sawant, home",
     backToTop: "Back to top",
     lastUpdated: "Last updated",
+    sections: "Sections",
+    resume: "Résumé",
   },
   seo: {
     title: "Onkar Sawant · Senior Backend Engineer",

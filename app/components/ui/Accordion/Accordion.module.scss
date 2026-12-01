@@ -1,0 +1,59 @@
+@use "abstracts" as *;
+
+.accordion {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.summary {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  padding-block: var(--space-4);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.title {
+  @include type(card-title);
+
+  flex: 1;
+}
+
+.count {
+  @include type(label);
+
+  color: var(--color-text-muted);
+}
+
+.icon {
+  position: relative;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    content: "";
+    background: var(--color-text-soft);
+  }
+
+  // The vertical stroke disappears when open, turning + into −.
+  &::after {
+    rotate: 90deg;
+  }
+
+  .accordion[open] &::after {
+    opacity: 0;
+  }
+}
+
+.panel {
+  padding-bottom: var(--space-5);
+}

@@ -1,0 +1,28 @@
+@use "abstracts" as *;
+
+.card {
+  height: 100%;
+}
+
+// Labels inherit the card's text colour so they stay readable on every tone.
+.meta {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.company {
+  @include type(card-title);
+}
+
+.title {
+  @include type(ui);
+}
+
+.summary {
+  margin-bottom: var(--space-2);
+  opacity: 0.85;
+}
+
+.meta:last-child {
+  margin-top: auto;
+}
