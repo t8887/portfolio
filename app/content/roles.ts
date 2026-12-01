@@ -2,7 +2,7 @@ import type { Role } from "./types";
 
 /**
  * Work history, newest first. Only the two employers on the plan are known;
- * everything else is for Onkar to fill from the résumé.
+ * everything else is for Onkar to fill from the resume.
  */
 export const roles: Role[] = [
   {

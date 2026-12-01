@@ -1,4 +1,4 @@
-// Fails unless site.links.resume is an https URL. The résumé is a shared link that opens in a new tab,
+// Fails unless site.links.resume is an https URL. The resume is a shared link that opens in a new tab,
 // so there is no local file to check. Node strips the TypeScript types on import.
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";

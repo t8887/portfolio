@@ -5,7 +5,7 @@ export const workSection: WorkSection = {
   title: "The work",
   subtitle: "Where I've worked and what I've built.",
   rolesLabel: "Roles",
-  historyLabel: "Full history in the résumé",
+  historyLabel: "Full history in the resume",
   buildsLabel: "Featured builds",
   allProjectsLabel: "All projects",
 };

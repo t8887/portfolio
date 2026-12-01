@@ -181,7 +181,7 @@ export interface WorkSection {
   title: string;
   subtitle: string;
   rolesLabel: string;
-  /** Link to the résumé PDF, shown under the role cards. */
+  /** Link to the resume PDF, shown under the role cards. */
   historyLabel: string;
   buildsLabel: string;
   allProjectsLabel: string;
@@ -217,7 +217,7 @@ export interface ContactSection {
   line: string;
   copyLabel: string;
   copiedLabel: string;
-  /** The résumé card in the right column. */
+  /** The resume card in the right column. */
   resume: { title: string; format: string; updated: string };
   /** Only shown when `site.links.booking` is set. */
   booking: { title: string; cta: string };

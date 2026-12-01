@@ -57,7 +57,7 @@ app/
 ├── lib/                Pure helpers. *.server.ts runs at build time only
 └── styles/             Global SCSS: tokens, themes, base, abstracts (see docs/STYLING.md)
 docs/                   Architecture, styling, conventions, recipes
-public/                 Static files served as-is (résumé PDF, og image, favicon)
+public/                 Static files served as-is (resume PDF, og image, favicon)
 ```
 
 ## Where do I change…?

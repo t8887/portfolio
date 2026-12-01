@@ -5,7 +5,7 @@ const links = {
   linkedin: "https://www.linkedin.com/in/os87",
   github: "https://github.com/t8887",
   email: `mailto:${email}`,
-  // Shared Google Drive link. The résumé is view-only: it opens in a new tab.
+  // Shared Google Drive link. The resume is view-only: it opens in a new tab.
   resume: "https://drive.google.com/file/d/1a9bF5ICI2abPf5sgjJNlfiyesraMXFYU/view",
 };
 
@@ -59,7 +59,7 @@ export const site: Site = {
       description: "My habits, my don'ts and the tools I use.",
       icon: "wrench",
     },
-    { id: "contact", label: "Let's talk", description: "Email, résumé and where to find me.", icon: "mail" },
+    { id: "contact", label: "Let's talk", description: "Email, resume and where to find me.", icon: "mail" },
   ],
   nav: [
     { label: "Projects", href: "/projects" },
@@ -79,7 +79,7 @@ export const site: Site = {
       },
     ],
     elsewhereTitle: "Elsewhere",
-    resumeTitle: "Résumé",
+    resumeTitle: "Resume",
   },
   labels: {
     skipToContent: "Skip to content",
@@ -87,8 +87,8 @@ export const site: Site = {
     backToTop: "Back to top",
     lastUpdated: "Last updated",
     sections: "Sections",
-    resume: "Résumé",
-    resumeAria: "View résumé (opens in a new tab)",
+    resume: "Resume",
+    resumeAria: "View resume (opens in a new tab)",
     work: "Work",
     openToWork: "Open to work",
     openMenu: "Open menu",

@@ -21,7 +21,7 @@ export interface NavbarProps {
   links: { label: string; href: string }[];
   /** The "Work" dropdown: the home-page sections. */
   work: { label: string; items: WorkMenuItem[] };
-  /** The lime résumé pill. */
+  /** The lime resume pill. */
   resume: { href: string; label: string; ariaLabel: string };
   /** Text beside the pulsing dot, e.g. "Open to work". */
   availability: string;

@@ -8,7 +8,7 @@
 ## 1. Goal
 
 A personal portfolio that helps land a **full-time senior backend role** (Node.js, TypeScript, AWS serverless, AI-heavy products).
-A recruiter or hiring manager should see backend depth within ~10 seconds. The site tells the same story as the backend-only résumé.
+A recruiter or hiring manager should see backend depth within ~10 seconds. The site tells the same story as the backend-only resume.
 
 **Design reference:** jayaremala.com. Borrow its _design language_ (palette, type pairing, layout patterns, motion).
 Never copy its text, mascot/brand, code or assets.
@@ -149,7 +149,7 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 - **Role line:** "Senior Software Engineer — Node.js, TypeScript & AWS serverless"
 - **Credibility line** (muted): `~5 yrs · Reapmind · iProgrammer` ← TODO(onkar): add client names only if allowed
 - **Origin paragraph** (serif lead, 2–3 lines) ← TODO(onkar)
-- **CTAs:** `[Resume (eye icon)]` (primary, opens the résumé link in a new tab) · `[Let's talk]` (ghost → `#contact`) · LinkedIn / GitHub / email icons
+- **CTAs:** `[Resume (eye icon)]` (primary, opens the resume link in a new tab) · `[Let's talk]` (ghost → `#contact`) · LinkedIn / GitHub / email icons
 - **Bottom strip** (hairline above): left "Hiring? See what your team gets ↓", right `email · Pune, India`
 - **Right side:** left empty on purpose (the dot grid shows through). `HeroAside` renders only when `features.heroCard` is true
 
@@ -159,7 +159,7 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 - **Desktop:** left column lists 5 problem titles (serif; inactive items muted with a leading dot). Right panel shows a mono eyebrow (domain · client), a **giant metric** (EB Garamond ~5rem) with its label, a 2-line description, `See the case study →` (links to `/projects/:slug`), and a mono hint `01 / 05 · ↑ ↓ to switch`
 - **Mobile:** horizontal swipe cards with snap scrolling
 - **Keyboard:** ↑/↓ (and ←/→) switch items while the section has focus. No autoplay
-- **Bottom strip:** "Looking for full-time senior backend roles: B2B fintech infrastructure, AI-application products, search-heavy platforms, serverless-native teams." `[Download résumé]`
+- **Bottom strip:** "Looking for full-time senior backend roles: B2B fintech infrastructure, AI-application products, search-heavy platforms, serverless-native teams." `[Download resume]`
 
 | #   | Problem title                  | Proof (project)                                                                  | Metric                                      |
 | --- | ------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -171,7 +171,7 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 
 #### 02 The work (`#work`)
 
-- **Roles:** 2–3 tilted cards (olive / charcoal / lime) showing mono dates, serif company, title, a 3-line summary and mono location. The link "Full history in the résumé ↗" opens the PDF
+- **Roles:** 2–3 tilted cards (olive / charcoal / lime) showing mono dates, serif company, title, a 3-line summary and mono location. The link "Full history in the resume ↗" opens the PDF
 - **Featured builds:** 3 cards from `projects` where `featured: true`, then `All projects →`
 
 #### 03 Why I build (`#why`)
@@ -274,7 +274,7 @@ Built with `cmdk`. Fully client-side.
 - **Navigate:** each home section, Projects, Notes
 - **Projects:** every project (opens its detail page)
 - **Notes:** every note
-- **Actions:** Copy email · View résumé · Open LinkedIn · Open GitHub
+- **Actions:** Copy email · View resume · Open LinkedIn · Open GitHub
 - Also opened from the nav search button. Esc closes it. Focus is trapped while open
 
 ---
@@ -466,7 +466,7 @@ portfolio/
 - [x] 10. Projects index + detail pages + first 2 case studies (UTEC, EY Risk.ai)
 - [x] 11. Notes index + detail pages + 2 seed notes
 - [x] 11b. Motion & polish fixes (CSS only, inside `motion-safe`, tokens only, no animation library; nothing hidden for reduced motion or unsupported browsers)
-  - [x] Bug: files saved with wrong encoding (replacement characters in "résumé" and "©"). Re-save as UTF-8; add `scripts/check-encoding.mjs` to `npm run check`
+  - [x] Bug: files saved with wrong encoding (replacement characters in "resume" and "©"). Re-save as UTF-8; add `scripts/check-encoding.mjs` to `npm run check`
   - [x] Bug: Tag, StatusPill and MonoLabel unreadable on `tone="lime"` cards. Tones re-map semantic tokens locally; every pair ≥ 4.5:1
   - [x] Scroll reveals on home sections, `/projects` and `/notes` items (optional `index` stagger on `Reveal`)
   - [x] SectionHeading line draws in left to right on scroll
@@ -476,7 +476,7 @@ portfolio/
   - [x] Nav links: colour transition on hover, underline slides to the active link
   - [x] Interactive hero dot grid: dots within ~120px of the cursor brighten (`components/ui/InteractiveDotGrid`, canvas; static grid kept for touch and reduced motion)
 - [ ] 11c. Resume, alignment & navbar (CLAUDE.md rules: CSS-first, `motion-safe`, tokens only, reusable components, copy in `app/content`) **Blocked on one file:** `npm run check` stays red until `public/resume/Onkar-Sawant-Senior-Software-Engineer.pdf` exists.
-  - [x] Resume: `site.links.resume` points at `public/resume/Onkar-Sawant-Senior-Software-Engineer.pdf`; every résumé link reads it; download buttons use `download`, plus a "View" link in a new tab
+  - [x] Resume: `site.links.resume` points at `public/resume/Onkar-Sawant-Senior-Software-Engineer.pdf`; every resume link reads it; download buttons use `download`, plus a "View" link in a new tab
   - [x] `npm run check` fails if the file in `site.links.resume` is missing from `public/`
   - [x] Roles grid columns follow the number of cards
   - [x] "Right now" rows: pills aligned right on one line, text wraps
@@ -527,7 +527,7 @@ portfolio/
 - [ ] Roles: company, title, start/end, location, 3-line summary
 - [ ] Case study write-ups: start with UTEC and EY Risk.ai
 - [ ] 2 seed notes from Interview-Practice
-- [ ] Final backend-only résumé → shared Drive link in `site.links.resume`
+- [ ] Final backend-only resume → shared Drive link in `site.links.resume`
 - [ ] Edit the principles and don'ts drafts
 - [ ] Footer tagline
 - [ ] Booking link (optional)
@@ -535,5 +535,5 @@ portfolio/
 
 ## 13. Domain
 
-- Use your full name so it matches the résumé and LinkedIn and is easy to search: `onkarsawant.dev` · `onkarsawant.com` · `onkarsawant.in`. Check availability at any registrar
-- Ship Phase 1 on the free `*.vercel.app` URL first. Buy the domain before the link goes on your résumé and LinkedIn
+- Use your full name so it matches the resume and LinkedIn and is easy to search: `onkarsawant.dev` · `onkarsawant.com` · `onkarsawant.in`. Check availability at any registrar
+- Ship Phase 1 on the free `*.vercel.app` URL first. Buy the domain before the link goes on your resume and LinkedIn
