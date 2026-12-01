@@ -1,0 +1,32 @@
+@use "abstracts" as *;
+
+.heading {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-12);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.number {
+  position: absolute;
+  top: calc(var(--text-section-number) * -0.45);
+  left: calc(var(--space-2) * -1);
+  font-family: var(--font-display);
+  font-size: var(--text-section-number);
+  line-height: 1;
+  color: var(--color-text);
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--section-number-opacity);
+}
+
+.title {
+  @include type(title);
+}
+
+.subtitle {
+  max-width: 40ch;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,12 @@
+@use "abstracts" as *;
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+  padding: 0;
+  list-style: none;
+
+  @include up(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

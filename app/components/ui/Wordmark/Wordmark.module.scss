@@ -1,0 +1,24 @@
+@use "abstracts" as *;
+
+.wordmark {
+  @include type(card-title);
+
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--color-text);
+}
+
+.cursor {
+  margin-left: 0.05em;
+  color: var(--color-accent);
+
+  @include motion-safe {
+    animation: blink 1.1s steps(1) infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

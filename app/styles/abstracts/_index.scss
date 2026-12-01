@@ -1,0 +1,4 @@
+// One import gives a component every helper:  @use "abstracts" as *;
+// Abstracts emit NO CSS on their own (only variables, mixins, functions).
+@forward "breakpoints";
+@forward "mixins";

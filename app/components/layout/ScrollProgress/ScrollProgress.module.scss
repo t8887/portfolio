@@ -1,0 +1,10 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-floating);
+  height: 2px;
+  pointer-events: none;
+  background: var(--color-accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}

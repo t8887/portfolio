@@ -1,0 +1,3 @@
+// Declares cascade-layer order. Must be the FIRST thing main.scss loads.
+// Lowest priority first: later layers win regardless of selector specificity.
+@layer reset, tokens, base;

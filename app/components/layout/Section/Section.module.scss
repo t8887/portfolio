@@ -1,0 +1,9 @@
+@use "abstracts" as *;
+
+.section {
+  padding-block: var(--space-20);
+
+  @include up(md) {
+    padding-block: var(--space-32);
+  }
+}

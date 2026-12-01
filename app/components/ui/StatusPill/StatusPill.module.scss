@@ -1,0 +1,30 @@
+@use "abstracts" as *;
+
+.pill {
+  --pill-color: var(--color-text-muted);
+  --pill-dot: var(--color-text-muted);
+
+  @include type(label);
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--pill-color);
+
+  &[data-status="live"] {
+    --pill-color: var(--color-text);
+    --pill-dot: var(--color-accent);
+  }
+
+  &[data-status="in-progress"] {
+    --pill-color: var(--color-text-soft);
+    --pill-dot: var(--color-text-soft);
+  }
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--pill-dot);
+  border-radius: var(--radius-pill);
+}

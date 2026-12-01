@@ -1,0 +1,41 @@
+@use "abstracts" as *;
+
+.card {
+  // TIER 3 · component tokens
+  --card-bg: var(--color-surface-raised);
+  --card-fg: var(--color-text);
+  --card-tilt: 0deg;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  color: var(--card-fg);
+  background: var(--card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  rotate: var(--card-tilt);
+
+  @include motion-safe {
+    transition:
+      rotate var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+
+    &[data-interactive="true"]:hover {
+      box-shadow: var(--shadow-card);
+      translate: 0 -4px;
+      rotate: 0deg;
+    }
+  }
+
+  &[data-tone="olive"] {
+    --card-bg: var(--color-brand-olive);
+    --card-fg: var(--color-on-brand-olive);
+  }
+
+  &[data-tone="lime"] {
+    --card-bg: var(--color-accent);
+    --card-fg: var(--color-on-accent);
+  }
+}

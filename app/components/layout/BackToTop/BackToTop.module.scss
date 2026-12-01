@@ -1,0 +1,52 @@
+@use "abstracts" as *;
+
+.button {
+  position: fixed;
+  bottom: var(--space-6);
+  left: var(--space-6);
+  z-index: var(--z-floating);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: var(--color-accent);
+  cursor: pointer;
+  background: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  visibility: hidden;
+
+  &[data-visible="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @include motion-safe {
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      visibility var(--duration-base);
+  }
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.track,
+.value {
+  fill: none;
+  stroke-width: 2;
+}
+
+.track {
+  stroke: var(--color-border);
+}
+
+.value {
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+}

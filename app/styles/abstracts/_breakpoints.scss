@@ -1,0 +1,37 @@
+// Breakpoints live in Sass (not CSS variables) because media queries
+// cannot read CSS custom properties.
+@use "sass:map";
+
+$breakpoints: (
+  sm: 40rem,
+  //  640px
+  md: 48rem,
+  //  768px
+  lg: 64rem,
+  // 1024px
+  xl: 80rem, // 1280px
+);
+
+/// Styles for screens at least as wide as $name. Mobile-first: write the
+/// small-screen styles plainly, then layer wider screens on top.
+/// @example @include up(md) { grid-template-columns: 1fr 1fr; }
+@mixin up($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Use one of: #{map.keys($breakpoints)}.";
+  }
+
+  @media (width >= map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// Styles for screens narrower than $name.
+@mixin down($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Use one of: #{map.keys($breakpoints)}.";
+  }
+
+  @media (width < map.get($breakpoints, $name)) {
+    @content;
+  }
+}

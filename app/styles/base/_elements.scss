@@ -1,0 +1,48 @@
+// Default look of plain HTML elements. Uses semantic tokens only.
+@use "abstracts" as *;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + var(--space-4));
+
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @include type(body);
+
+    color: var(--color-text);
+    background: var(--color-bg);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-color: var(--color-border-strong);
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    @include focus-ring;
+  }
+
+  ::selection {
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+  }
+}

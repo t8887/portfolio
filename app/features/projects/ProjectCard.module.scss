@@ -1,0 +1,31 @@
+@use "abstracts" as *;
+
+.link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-card);
+}
+
+.card {
+  height: 100%;
+}
+
+.title {
+  @include type(card-title);
+}
+
+.summary {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  margin-top: auto;
+  list-style: none;
+}

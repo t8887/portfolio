@@ -1,0 +1,13 @@
+@use "abstracts" as *;
+
+.tag {
+  @include type(label);
+
+  display: inline-block;
+  padding: 0.125rem var(--space-2);
+  color: var(--color-text-soft);
+  text-transform: none;
+  letter-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}

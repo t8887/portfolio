@@ -1,0 +1,21 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// GLOBAL STYLES ENTRY. Imported once, in app/root.tsx.
+// Global CSS lives in cascade layers (order set in _layers.scss).
+// Component styles (*.module.scss) are deliberately left UNLAYERED, and unlayered
+// CSS beats every layer. So a component always wins over reset/base without
+// specificity hacks or !important.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// 0. Layer order (must load first)
+@use "layers";
+
+// 1. Tokens: raw values and scales, then the active theme that maps them to roles
+@use "tokens/primitives";
+@use "tokens/scales";
+@use "themes/olive-dark"; // ← swap this line to re-skin the whole site
+@use "themes/paper"; //      optional theme, applied with <html data-theme="paper">
+
+// 2. Element defaults
+@use "base/reset";
+@use "base/elements";
+@use "base/prose";

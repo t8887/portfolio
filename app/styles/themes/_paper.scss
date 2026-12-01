@@ -1,0 +1,28 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TIER 2 · Example alternate theme ("paper", light).
+// Proves the token system: it only overrides semantic tokens, no component
+// changes. Activate it with <html data-theme="paper">. Delete it if unused.
+// ─────────────────────────────────────────────────────────────────────────────
+
+@layer tokens {
+  [data-theme="paper"] {
+    color-scheme: light;
+
+    --color-bg: var(--palette-neutral-50);
+    --color-surface: var(--palette-neutral-100);
+    --color-surface-raised: #fff;
+    --color-text: var(--palette-neutral-950);
+    --color-text-soft: var(--palette-neutral-800);
+    --color-text-muted: var(--palette-neutral-600);
+    --color-text-faint: var(--palette-neutral-400);
+    --color-border: var(--palette-neutral-200);
+    --color-border-strong: var(--palette-neutral-400);
+    --color-accent: var(--palette-olive-700);
+    --color-on-accent: var(--palette-neutral-50);
+    --color-brand-olive: var(--palette-lime-300);
+    --color-on-brand-olive: var(--palette-olive-900);
+    --color-focus: var(--palette-olive-700);
+    --shadow-card: 0 12px 32px rgb(15 14 12 / 12%);
+    --grid-dot-color: rgb(15 14 12 / 8%);
+  }
+}

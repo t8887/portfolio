@@ -1,0 +1,57 @@
+@use "abstracts" as *;
+
+.button {
+  // TIER 3 · component tokens. Variants change these, never the rules below.
+  --button-bg: var(--color-accent);
+  --button-fg: var(--color-on-accent);
+  --button-border: transparent;
+  --button-height: 2.75rem;
+  --button-padding: var(--space-5);
+
+  @include type(ui);
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  height: var(--button-height);
+  padding-inline: var(--button-padding);
+  color: var(--button-fg);
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--button-bg);
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-control);
+
+  @include motion-safe {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  &[data-variant="ghost"] {
+    --button-bg: transparent;
+    --button-fg: var(--color-text);
+    --button-border: var(--color-border);
+
+    &:hover {
+      --button-border: var(--color-border-strong);
+    }
+  }
+
+  &[data-size="sm"] {
+    --button-height: 2.25rem;
+    --button-padding: var(--space-4);
+  }
+}
+
+.icon {
+  display: inline-flex;
+
+  @include motion-safe {
+    transition: translate var(--duration-fast) var(--ease-out);
+
+    .button:hover & {
+      translate: 2px 0;
+    }
+  }
+}

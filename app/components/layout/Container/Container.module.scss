@@ -1,0 +1,12 @@
+@use "abstracts" as *;
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content-width) + var(--gutter) * 2);
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+
+  @include up(md) {
+    --gutter: var(--space-8);
+  }
+}

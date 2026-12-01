@@ -1,0 +1,34 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TIER 1 · PRIMITIVES
+// Raw colour values with no meaning attached. Components must NEVER use these
+// directly. Themes (tier 2) map them to roles like --color-text.
+// Naming: --palette-<hue>-<step>. 50 = lightest, 950 = darkest.
+// ─────────────────────────────────────────────────────────────────────────────
+
+@layer tokens {
+  :root {
+    // Warm neutrals
+    --palette-neutral-50: #f4f2e6;
+    --palette-neutral-100: #eeebe5;
+    --palette-neutral-200: #cfcac1;
+    --palette-neutral-400: #9a948a;
+    --palette-neutral-500: #6f6a62;
+    --palette-neutral-600: #4d4840;
+    --palette-neutral-700: #2e2b26;
+    --palette-neutral-800: #201e1a;
+    --palette-neutral-850: #1f1d19;
+    --palette-neutral-900: #171613;
+    --palette-neutral-950: #0f0e0c;
+
+    // Lime & olive
+    --palette-lime-300: #d8de8a;
+    --palette-olive-700: #3b4320;
+    --palette-olive-900: #23280f;
+    --palette-olive-950: #23261a;
+
+    // Font families (loaded in app/root.tsx via Fontsource)
+    --family-serif: "EB Garamond Variable", georgia, serif;
+    --family-sans: "Instrument Sans Variable", system-ui, sans-serif;
+    --family-mono: "Geist Mono Variable", ui-monospace, monospace;
+  }
+}

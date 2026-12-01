@@ -1,0 +1,46 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TIER 2 · SEMANTIC TOKENS: the default theme ("olive-dark").
+// Purpose-named roles. Components use ONLY these (plus scales).
+// To re-skin the site: copy this file, give it a new name, change the values on
+// the right, then point the @use in styles/main.scss at your file.
+// ─────────────────────────────────────────────────────────────────────────────
+
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    // Surfaces
+    --color-bg: var(--palette-neutral-950);
+    --color-surface: var(--palette-neutral-900);
+    --color-surface-raised: var(--palette-neutral-800);
+
+    // Text. --color-text-faint fails contrast: decoration and large text only.
+    --color-text: var(--palette-neutral-100);
+    --color-text-soft: var(--palette-neutral-200);
+    --color-text-muted: var(--palette-neutral-400);
+    --color-text-faint: var(--palette-neutral-500);
+
+    // Lines
+    --color-border: var(--palette-neutral-700);
+    --color-border-strong: var(--palette-neutral-600);
+
+    // Brand
+    --color-accent: var(--palette-lime-300);
+    --color-on-accent: var(--palette-olive-900);
+    --color-brand-olive: var(--palette-olive-700);
+    --color-on-brand-olive: var(--palette-neutral-100);
+    --color-focus: var(--palette-lime-300);
+
+    // Typography roles
+    --font-display: var(--family-serif);
+    --font-body: var(--family-sans);
+    --font-mono: var(--family-mono);
+
+    // Shape & effects
+    --radius-card: var(--radius-lg);
+    --radius-control: var(--radius-pill);
+    --shadow-card: 0 12px 32px rgb(0 0 0 / 35%);
+    --grid-dot-color: rgb(238 235 229 / 6%);
+    --section-number-opacity: 0.07;
+  }
+}

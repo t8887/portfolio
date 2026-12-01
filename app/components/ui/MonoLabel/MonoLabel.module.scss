@@ -1,0 +1,7 @@
+@use "abstracts" as *;
+
+.label {
+  @include type(label);
+
+  color: var(--color-text-muted);
+}
