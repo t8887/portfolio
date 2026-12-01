@@ -97,3 +97,24 @@ $type-roles: (
     @content;
   }
 }
+
+/// A soft ring that expands and fades from a small dot, repeating. Use on a dot: it needs no extra element.
+/// @param {Color} $color [var(--color-accent)] ring colour
+@mixin ping($color: var(--color-accent)) {
+  @include motion-safe {
+    --ping-color: #{$color};
+
+    animation: ping 2s ease-out infinite;
+  }
+
+  @keyframes ping {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--ping-color) 55%, transparent);
+    }
+
+    70%,
+    100% {
+      box-shadow: 0 0 0 0.5rem transparent;
+    }
+  }
+}

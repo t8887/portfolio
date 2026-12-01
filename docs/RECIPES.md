@@ -24,7 +24,7 @@ Step-by-step guides for common changes. Finish every recipe with `npm run check`
    ## First heading
    ```
 
-2. `draft: true` shows it only in `npm run dev`. Set `false` to publish.
+2. `draft: true` shows it only in `npm run dev`. Set `false` to publish. At least one note must stay published: with `ssr: false` the build fails if `/notes/:slug` has no page to pre-render.
 
 ## Add a home-page section
 

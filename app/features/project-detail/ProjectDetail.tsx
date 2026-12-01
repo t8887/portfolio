@@ -2,11 +2,11 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { Link } from "react-router";
 import { Section } from "~/components/layout/Section/Section";
 import { ButtonLink } from "~/components/ui/Button/ButtonLink";
+import { Pager, type PagerLink } from "~/components/ui/Pager/Pager";
 import { MonoLabel } from "~/components/ui/MonoLabel/MonoLabel";
 import { Tag } from "~/components/ui/Tag/Tag";
 import type { Project, ProjectDetailCopy } from "~/content/types";
 import styles from "./ProjectDetail.module.scss";
-import { ProjectPager, type PagerLink } from "./ProjectPager";
 
 export interface ProjectDetailProps {
   copy: ProjectDetailCopy;
@@ -33,7 +33,9 @@ export function ProjectDetail({ copy, project, html, previous, next, contactHref
       <nav aria-label={copy.breadcrumbLabel} className={styles.breadcrumb}>
         <ol>
           <li>
-            <Link to="/projects">{copy.breadcrumbRoot}</Link>
+            <Link viewTransition to="/projects">
+              {copy.breadcrumbRoot}
+            </Link>
           </li>
           <li aria-current="page">{project.title}</li>
         </ol>
@@ -106,7 +108,7 @@ export function ProjectDetail({ copy, project, html, previous, next, contactHref
         </div>
       )}
 
-      <ProjectPager previous={previous} next={next} previousLabel={copy.previous} nextLabel={copy.next} />
+      <Pager previous={previous} next={next} previousLabel={copy.previous} nextLabel={copy.next} />
 
       <aside className={styles.cta}>
         <p>{copy.cta.text}</p>

@@ -1,7 +1,7 @@
 // Reads markdown content at build time. Only route loaders call these.
 import frontMatter from "front-matter";
 import type { NoteMeta } from "~/content/types";
-import { renderMarkdown } from "./markdown.server";
+import { renderMarkdown, renderMarkdownWithHeadings } from "./markdown.server";
 import { readingTime } from "./reading-time";
 
 const noteFiles = import.meta.glob<string>("/app/content/notes/*.md", {
@@ -53,7 +53,8 @@ export async function getNote(slug: string) {
   const entry = Object.entries(noteFiles).find(([path]) => slugFromPath(path) === slug);
   if (!entry) return null;
   const { summary, body } = parseNote(...entry);
-  return { ...summary, html: await renderMarkdown(body) };
+  if (summary.draft && !import.meta.env.DEV) return null;
+  return { ...summary, ...(await renderMarkdownWithHeadings(body)) };
 }
 
 export async function getProjectBodyHtml(slug: string): Promise<string | null> {

@@ -1,5 +1,6 @@
 import { Copy } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Reveal } from "~/components/motion/Reveal/Reveal";
 import { Section } from "~/components/layout/Section/Section";
 import { Button } from "~/components/ui/Button/Button";
 import { ButtonLink } from "~/components/ui/Button/ButtonLink";
@@ -49,7 +50,7 @@ export function Contact({ section, email, links, bookingHref }: ContactProps) {
       />
 
       <div className={styles.body} data-booking={Boolean(bookingHref)}>
-        <div className={styles.main}>
+        <Reveal className={styles.main}>
           <div className={styles.email}>
             <a className={styles.address} href={`mailto:${email}`}>
               {email}
@@ -67,15 +68,17 @@ export function Contact({ section, email, links, bookingHref }: ContactProps) {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
         {bookingHref && (
-          <Card tone="olive" className={styles.booking}>
-            <h3 className={styles.bookingTitle}>{section.booking.title}</h3>
-            <ButtonLink href={bookingHref} variant="ghost">
-              {section.booking.cta}
-            </ButtonLink>
-          </Card>
+          <Reveal index={1}>
+            <Card tone="olive" className={styles.booking}>
+              <h3 className={styles.bookingTitle}>{section.booking.title}</h3>
+              <ButtonLink href={bookingHref} variant="ghost">
+                {section.booking.cta}
+              </ButtonLink>
+            </Card>
+          </Reveal>
         )}
       </div>
 

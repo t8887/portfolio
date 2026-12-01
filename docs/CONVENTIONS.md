@@ -58,3 +58,10 @@ Short rules that keep the codebase predictable. Most are enforced by tooling; th
   `fix(card): focus ring clipped`, `docs: add theming recipe`.
 - Small commits, one concern each. The pre-commit hook (Husky + lint-staged) lints and formats staged files.
 - **Definition of done:** `npm run check` passes.
+
+## File encoding
+
+All source files are UTF-8. `npm run check` runs `scripts/check-encoding.mjs`, which fails on invalid UTF-8, on the
+Unicode replacement character, and on mojibake (UTF-8 text that was read as Windows-1252, so an accented letter
+turns into two odd ones). On Windows, never rewrite files with PowerShell `Set-Content`/`Out-File` without
+`-Encoding utf8`, and in scripts open files with an explicit `encoding="utf-8"`.

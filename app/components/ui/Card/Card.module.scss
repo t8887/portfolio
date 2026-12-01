@@ -4,6 +4,7 @@
   // TIER 3 · component tokens
   --card-bg: var(--color-surface-raised);
   --card-fg: var(--color-text);
+  --card-border: var(--color-border);
   --card-tilt: 0deg;
 
   display: flex;
@@ -12,7 +13,7 @@
   padding: var(--space-6);
   color: var(--card-fg);
   background: var(--card-bg);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-card);
   rotate: var(--card-tilt);
 
@@ -29,13 +30,37 @@
     }
   }
 
+  // Each tone re-maps the semantic tokens for everything inside the card, so Tag, StatusPill,
+  // MonoLabel, links and focus rings stay readable without knowing which card they sit in.
+  // The re-map sits on the children (`> *`, inherited by all descendants) so the card's own
+  // background, which reads the original tokens, is not affected.
+  // Contrast (text on card background): olive 8.8 / 6.4 / 6.4, lime 10.7 / 10.7 / 7.3.
   &[data-tone="olive"] {
     --card-bg: var(--color-brand-olive);
     --card-fg: var(--color-on-brand-olive);
+    --card-border: color-mix(in srgb, var(--color-on-brand-olive) 30%, transparent);
+
+    > * {
+      --color-text: var(--color-on-brand-olive);
+      --color-text-muted: var(--color-text-soft);
+      --color-border: var(--card-border);
+      --color-border-strong: color-mix(in srgb, var(--color-on-brand-olive) 50%, transparent);
+    }
   }
 
   &[data-tone="lime"] {
     --card-bg: var(--color-accent);
     --card-fg: var(--color-on-accent);
+    --card-border: color-mix(in srgb, var(--color-on-accent) 35%, transparent);
+
+    > * {
+      --color-text: var(--color-on-accent);
+      --color-text-soft: var(--color-on-accent);
+      --color-text-muted: var(--color-brand-olive);
+      --color-border: var(--card-border);
+      --color-border-strong: color-mix(in srgb, var(--color-on-accent) 55%, transparent);
+      --color-accent: var(--color-on-accent); // dots, links and highlights go dark on a lime card
+      --color-focus: var(--color-on-accent);
+    }
   }
 }

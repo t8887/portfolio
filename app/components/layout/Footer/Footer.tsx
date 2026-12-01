@@ -36,7 +36,9 @@ export function Footer({ brand, tagline, columns, copyright, updated }: FooterPr
                   {column.links.map((link) => (
                     <li key={link.href}>
                       {isInternalHref(link.href) ? (
-                        <Link to={link.href}>{link.label}</Link>
+                        <Link viewTransition={!link.href.includes("#")} to={link.href}>
+                          {link.label}
+                        </Link>
                       ) : (
                         <a href={link.href} target="_blank" rel="noopener noreferrer">
                           {link.label}

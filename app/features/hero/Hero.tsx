@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { Container } from "~/components/layout/Container/Container";
+import { InteractiveDotGrid } from "~/components/ui/InteractiveDotGrid/InteractiveDotGrid";
 import { Reveal } from "~/components/motion/Reveal/Reveal";
 import { ButtonLink } from "~/components/ui/Button/ButtonLink";
 import { MonoLabel } from "~/components/ui/MonoLabel/MonoLabel";
@@ -42,6 +43,7 @@ export function Hero({
 }: HeroProps) {
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-title">
+      <InteractiveDotGrid />
       <Container>
         <div className={styles.layout} data-aside={Boolean(aside)}>
           <div className={styles.content}>

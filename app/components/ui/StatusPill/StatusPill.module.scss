@@ -27,4 +27,9 @@
   height: 0.5rem;
   background: var(--pill-dot);
   border-radius: var(--radius-pill);
+
+  // Only a live status pings.
+  .pill[data-status="live"] & {
+    @include ping(var(--pill-dot));
+  }
 }

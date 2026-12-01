@@ -18,7 +18,7 @@ export function ProjectCard({ project, tilt = 0 }: ProjectCardProps) {
   const extraTags = project.stack.length - MAX_TAGS;
 
   return (
-    <Link to={`/projects/${project.slug}`} className={styles.link}>
+    <Link viewTransition to={`/projects/${project.slug}`} className={styles.link}>
       <Card tone={project.tone} tilt={tilt} interactive className={styles.card}>
         <MonoLabel>
           {project.kind === "client" ? "Client work" : "Personal build"} · {project.period}

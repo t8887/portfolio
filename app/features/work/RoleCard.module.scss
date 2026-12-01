@@ -4,12 +4,6 @@
   height: 100%;
 }
 
-// Labels inherit the card's text colour so they stay readable on every tone.
-.meta {
-  color: inherit;
-  opacity: 0.8;
-}
-
 .company {
   @include type(card-title);
 }
@@ -23,6 +17,7 @@
   opacity: 0.85;
 }
 
+// Labels use the card's re-mapped --color-text-muted, so they adapt to every tone.
 .meta:last-child {
   margin-top: auto;
 }

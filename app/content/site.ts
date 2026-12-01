@@ -25,7 +25,7 @@ export const site: Site = {
     headline: "Hey, I'm Onkar. I design serverless backends that hold up at scale.",
     credibility: "~6 yrs · Reapmind · iProgrammer",
     story: "TODO(onkar): 2–3 line origin story.",
-    resumeLabel: "Download r�sum�",
+    resumeLabel: "Download résumé",
     talkLabel: "Let's talk",
     scrollPrompt: "Hiring? See what your team gets",
   },
@@ -59,7 +59,7 @@ export const site: Site = {
         title: "Elsewhere",
         links: socials,
       },
-      { title: "R�sum�", links: [{ label: "Download PDF", href: links.resume }] },
+      { title: "Résumé", links: [{ label: "Download PDF", href: links.resume }] },
     ],
   },
   labels: {

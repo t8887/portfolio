@@ -10,3 +10,8 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+// Lets a revealed card keep filling its grid cell.
+.fill {
+  height: 100%;
+}

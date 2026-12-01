@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Reveal } from "~/components/motion/Reveal/Reveal";
 import { Accordion } from "~/components/ui/Accordion/Accordion";
 import type { HowSection, SkillGroup } from "~/content/types";
 import { SkillChip } from "./SkillChip";
@@ -15,7 +16,7 @@ export function SkillsAccordion({ section, groups, titles }: SkillsAccordionProp
   const [inline, setInline] = useState(false);
 
   return (
-    <div>
+    <Reveal>
       <div className={styles.head}>
         <h3 className={styles.label}>{section.skillsLabel}</h3>
         <button
@@ -43,6 +44,6 @@ export function SkillsAccordion({ section, groups, titles }: SkillsAccordionProp
           </ul>
         </Accordion>
       ))}
-    </div>
+    </Reveal>
   );
 }

@@ -19,6 +19,11 @@
   color: var(--color-text-soft);
 }
 
+// Keeps the aside, and its divider, as tall as the row.
+.now-wrap {
+  display: grid;
+}
+
 .now {
   display: grid;
   gap: var(--space-8);

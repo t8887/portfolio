@@ -19,7 +19,9 @@ export function SkillChip({ skill, titles, usedInLabel, inline }: SkillChipProps
   const links = projects.map((slug, index) => (
     <span key={slug}>
       {index > 0 && ", "}
-      <Link to={`/projects/${slug}`}>{titles[slug]}</Link>
+      <Link viewTransition to={`/projects/${slug}`}>
+        {titles[slug]}
+      </Link>
     </span>
   ));
   const usage = (

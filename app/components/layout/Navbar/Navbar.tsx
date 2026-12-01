@@ -23,7 +23,7 @@ export function Navbar({ brand, brandLabel, links, skipLabel }: NavbarProps) {
         {skipLabel}
       </a>
       <Container className={styles.inner}>
-        <NavLink to="/" className={styles.brand} aria-label={brandLabel}>
+        <NavLink to="/" viewTransition className={styles.brand} aria-label={brandLabel}>
           <Wordmark text={brand} />
         </NavLink>
         <nav aria-label="Primary">
@@ -33,9 +33,11 @@ export function Navbar({ brand, brandLabel, links, skipLabel }: NavbarProps) {
                 <NavLink
                   to={link.href}
                   end={link.href === "/"}
+                  viewTransition
                   className={({ isActive }) => cn(styles.link, isActive && styles.active)}
                 >
                   {link.label}
+                  <span className={styles.underline} aria-hidden />
                 </NavLink>
               </li>
             ))}

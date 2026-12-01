@@ -13,7 +13,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 
   const project = projects[index];
   const link = (item: (typeof projects)[number] | undefined) =>
-    item ? { slug: item.slug, title: item.title } : null;
+    item ? { href: `/projects/${item.slug}`, title: item.title } : null;
   const html = await getProjectBodyHtml(project.slug);
 
   return { project, html, previous: link(projects[index - 1]), next: link(projects[index + 1]) };

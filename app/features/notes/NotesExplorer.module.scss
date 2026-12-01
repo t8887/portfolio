@@ -1,0 +1,81 @@
+@use "abstracts" as *;
+
+.controls {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.search {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.search-label {
+  @include visually-hidden;
+}
+
+.input {
+  @include type(body);
+
+  width: 100%;
+  max-width: 28rem;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:hover {
+    border-color: var(--color-border-strong);
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  @include type(label);
+
+  padding: 0.125rem var(--space-2);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  &[aria-pressed="true"] {
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+    border-color: transparent;
+  }
+}
+
+.none {
+  color: var(--color-text-muted);
+}
+
+.empty {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-10) var(--space-6);
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+}
+
+.empty-title {
+  @include type(card-title);
+
+  color: var(--color-text);
+}

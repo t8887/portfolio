@@ -38,3 +38,8 @@
   margin-top: var(--space-2);
   color: var(--color-text);
 }
+
+// Lets a revealed card keep filling its grid cell.
+.fill {
+  height: 100%;
+}

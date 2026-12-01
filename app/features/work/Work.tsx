@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
+import { Reveal } from "~/components/motion/Reveal/Reveal";
 import { Section } from "~/components/layout/Section/Section";
 import { SectionHeading } from "~/components/ui/SectionHeading/SectionHeading";
 import type { Project, Role, WorkSection } from "~/content/types";
@@ -32,7 +33,9 @@ export function Work({ section, roles, projects, resumeHref }: WorkProps) {
       <ul className={styles.roles}>
         {roles.map((role, index) => (
           <li key={role.company}>
-            <RoleCard role={role} tilt={TILTS[index % TILTS.length]} />
+            <Reveal index={index % 3} className={styles.fill}>
+              <RoleCard role={role} tilt={TILTS[index % TILTS.length]} />
+            </Reveal>
           </li>
         ))}
       </ul>
@@ -43,7 +46,7 @@ export function Work({ section, roles, projects, resumeHref }: WorkProps) {
 
       <h3 className={styles.label}>{section.buildsLabel}</h3>
       <ProjectGrid projects={projects} />
-      <Link className={styles.link} to="/projects">
+      <Link viewTransition className={styles.link} to="/projects">
         {section.allProjectsLabel}
         <ArrowRight size={16} aria-hidden />
       </Link>

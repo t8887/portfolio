@@ -1,4 +1,5 @@
 import { Section } from "~/components/layout/Section/Section";
+import { Reveal } from "~/components/motion/Reveal/Reveal";
 import { MonoLabel } from "~/components/ui/MonoLabel/MonoLabel";
 import { SectionHeading } from "~/components/ui/SectionHeading/SectionHeading";
 import { StatusPill } from "~/components/ui/StatusPill/StatusPill";
@@ -23,28 +24,30 @@ export function Why({ section, story, now }: WhyProps) {
       />
 
       <div className={styles.body}>
-        <div className={styles.story}>
+        <Reveal className={styles.story}>
           {story.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
-        </div>
+        </Reveal>
 
-        <aside className={styles.now} aria-label={section.nowLabel}>
-          <MonoLabel>{section.nowLabel}</MonoLabel>
-          {now.map((group) => (
-            <div key={group.label} className={styles.group}>
-              <h3 className={styles.groupLabel}>{group.label}</h3>
-              <ul className={styles.list}>
-                {group.items.map((item) => (
-                  <li key={item.text} className={styles.item}>
-                    <span>{item.text}</span>
-                    <StatusPill status={item.status} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </aside>
+        <Reveal className={styles.nowWrap}>
+          <aside className={styles.now} aria-label={section.nowLabel}>
+            <MonoLabel>{section.nowLabel}</MonoLabel>
+            {now.map((group) => (
+              <div key={group.label} className={styles.group}>
+                <h3 className={styles.groupLabel}>{group.label}</h3>
+                <ul className={styles.list}>
+                  {group.items.map((item) => (
+                    <li key={item.text} className={styles.item}>
+                      <span>{item.text}</span>
+                      <StatusPill status={item.status} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </aside>
+        </Reveal>
       </div>
     </Section>
   );

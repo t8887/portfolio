@@ -1,31 +1,27 @@
 import { data } from "react-router";
-import { Section } from "~/components/layout/Section/Section";
-import { MonoLabel } from "~/components/ui/MonoLabel/MonoLabel";
-import { SectionHeading } from "~/components/ui/SectionHeading/SectionHeading";
-import { getNote } from "~/lib/content.server";
+import { noteDetailCopy } from "~/content/notes-page";
+import { NoteDetail } from "~/features/note-detail/NoteDetail";
+import { getNote, getNotes } from "~/lib/content.server";
 import { buildMeta } from "~/lib/seo";
 import type { Route } from "./+types/note-detail";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const note = await getNote(params.slug);
   if (!note) throw data("Note not found", { status: 404 });
-  return { note };
+
+  // getNotes() is newest first, so the entry before this one is the newer note.
+  const all = getNotes();
+  const index = all.findIndex((item) => item.slug === params.slug);
+  const link = (item: (typeof all)[number] | undefined) =>
+    item ? { href: `/notes/${item.slug}`, title: item.title } : null;
+
+  return { note, newer: link(all[index - 1]), older: link(all[index + 1]) };
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
   return buildMeta({ title: loaderData?.note.title, description: loaderData?.note.summary });
 }
 
-export default function NoteDetail({ loaderData }: Route.ComponentProps) {
-  const { note } = loaderData;
-
-  return (
-    <Section id="note" aria-labelledby="note-title">
-      <MonoLabel>
-        {note.date} · {note.readingMinutes} min read
-      </MonoLabel>
-      <SectionHeading id="note-title" title={note.title} />
-      <div className="prose" dangerouslySetInnerHTML={{ __html: note.html }} />
-    </Section>
-  );
+export default function NoteDetailPage({ loaderData }: Route.ComponentProps) {
+  return <NoteDetail copy={noteDetailCopy} {...loaderData} />;
 }

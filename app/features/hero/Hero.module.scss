@@ -11,7 +11,7 @@
     z-index: -1;
     content: "";
     background-image: radial-gradient(var(--grid-dot-color) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-size: var(--grid-spacing) var(--grid-spacing);
     mask-image: radial-gradient(ellipse at 30% 40%, black 30%, transparent 75%);
   }
 }
@@ -121,6 +121,8 @@
     content: "";
     background: var(--color-accent);
     border-radius: 50%;
+
+    @include ping;
   }
 }
 

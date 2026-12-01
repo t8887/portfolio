@@ -37,7 +37,7 @@ export function ButtonLink({
   );
 
   return isInternal ? (
-    <Link to={href} {...shared}>
+    <Link viewTransition={!href.includes("#")} to={href} {...shared}>
       {content}
     </Link>
   ) : (

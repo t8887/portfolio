@@ -8,7 +8,9 @@
     @supports (animation-timeline: view()) {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+
+      // Each index starts a little later in the entry range, so items in a row stagger.
+      animation-range: entry calc(var(--reveal-index, 0) * 8%) entry calc(35% + var(--reveal-index, 0) * 8%);
     }
   }
 }
@@ -17,7 +19,7 @@
 .on-load {
   @include motion-safe {
     animation: reveal var(--duration-slow) var(--ease-out) both;
-    animation-delay: var(--reveal-delay, 0ms);
+    animation-delay: calc(var(--reveal-delay, 0ms) + var(--reveal-index, 0) * 80ms);
   }
 }
 

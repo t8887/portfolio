@@ -33,7 +33,7 @@ function Shell({ children }: { children: ReactNode }) {
         brand={site.shortName}
         tagline={site.footer.tagline}
         columns={site.footer.columns}
-        copyright={`� ${built.getUTCFullYear()} ${site.name}`}
+        copyright={`© ${built.getUTCFullYear()} ${site.name}`}
         updated={`${site.labels.lastUpdated} ${formatter.format(built)}`}
       />
       <BackToTop label={site.labels.backToTop} />

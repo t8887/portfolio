@@ -1,0 +1,44 @@
+// Page transitions: a short cross-fade with a slight rise between pages.
+// Triggered by `viewTransition` on React Router's <Link>/<NavLink>. Browsers without
+// View Transitions just navigate normally, and reduced motion switches the animation off.
+@use "abstracts" as *;
+
+@layer base {
+  @include motion-safe {
+    ::view-transition-old(root) {
+      animation: page-out var(--duration-fast) var(--ease-out) both;
+    }
+
+    ::view-transition-new(root) {
+      animation: page-in var(--duration-base) var(--ease-out) both;
+    }
+
+    // The nav underline slides from the old link to the new one.
+    ::view-transition-group(nav-underline) {
+      animation-duration: var(--duration-base);
+      animation-timing-function: var(--ease-out);
+    }
+  }
+
+  // People who asked for less motion get an instant swap, not the browser's default cross-fade.
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+    }
+  }
+
+  @keyframes page-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+}

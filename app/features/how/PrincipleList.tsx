@@ -1,3 +1,4 @@
+import { Reveal } from "~/components/motion/Reveal/Reveal";
 import type { Principle } from "~/content/types";
 import styles from "./PrincipleList.module.scss";
 
@@ -9,7 +10,7 @@ export interface PrincipleListProps {
 /** A numbered list of short principles. */
 export function PrincipleList({ title, items }: PrincipleListProps) {
   return (
-    <div>
+    <Reveal>
       <h3 className={styles.title}>{title}</h3>
       <ol className={styles.list}>
         {items.map((item) => (
@@ -19,6 +20,6 @@ export function PrincipleList({ title, items }: PrincipleListProps) {
           </li>
         ))}
       </ol>
-    </div>
+    </Reveal>
   );
 }

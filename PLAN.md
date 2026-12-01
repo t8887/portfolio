@@ -1,6 +1,6 @@
-# Onkar Sawant â€” Portfolio Plan
+# Onkar Sawant — Portfolio Plan
 
-> Status: starter scaffold in place (step 1 done) Â· Last updated: 1 Dec 2026
+> Status: starter scaffold in place (step 1 done) · Last updated: 1 Dec 2026
 > Companion files: `CLAUDE.md` (rules for Claude Code), `README.md` + `docs/` (how the code is organised)
 
 ---
@@ -8,7 +8,7 @@
 ## 1. Goal
 
 A personal portfolio that helps land a **full-time senior backend role** (Node.js, TypeScript, AWS serverless, AI-heavy products).
-A recruiter or hiring manager should see backend depth within ~10 seconds. The site tells the same story as the backend-only rÃ©sumÃ©.
+A recruiter or hiring manager should see backend depth within ~10 seconds. The site tells the same story as the backend-only résumé.
 
 **Design reference:** jayaremala.com. Borrow its _design language_ (palette, type pairing, layout patterns, motion).
 Never copy its text, mascot/brand, code or assets.
@@ -30,7 +30,7 @@ Never copy its text, mascot/brand, code or assets.
 | Item                                            | Status                                                                                                                               |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Any backend (API, DB, Lambda, server functions) | Out for now                                                                                                                          |
-| AI chat assistant / "Ask â€¦" button            | Out for now                                                                                                                          |
+| AI chat assistant / "Ask …" button              | Out for now                                                                                                                          |
 | Hero right-side card                            | Parked. It comes back with the AI work. Keep an empty `HeroAside` slot behind `features.heroCard = false` (`app/config/features.ts`) |
 | Testimonials / "Kind words"                     | Removed                                                                                                                              |
 | Writing/blog section on the home page           | Removed. Notes live only on `/notes`                                                                                                 |
@@ -50,14 +50,14 @@ Never copy its text, mascot/brand, code or assets.
   #why               03  Why I build
   #how               04  How I work
   #contact           05  Let's talk
-/projects            All projects (filters: All Â· Client work Â· Personal builds, plus stack tags)
+/projects            All projects (filters: All · Client work · Personal builds, plus stack tags)
 /projects/:slug      Case study
 /notes               Engineering notes (search + tags)
 /notes/:slug         Single note
 *                    404
 ```
 
-Top nav: `Onkarâ–` wordmark Â· Work (dropdown â†’ home sections) Â· Projects Â· Notes Â· `âŒ˜K` search Â· **RÃ©sumÃ©** (lime pill)
+Top nav: `Onkar▍` wordmark · Work (dropdown → home sections) · Projects · Notes · `⌘K` search · **Résumé** (lime pill)
 
 ---
 
@@ -77,51 +77,51 @@ Components use only the semantic names below. See `docs/STYLING.md`.
 | `--color-border-strong`  | `#4D4840` | Hover borders                                               |
 | `--color-text`           | `#EEEBE5` | Primary text                                                |
 | `--color-text-soft`      | `#CFCAC1` | Secondary text                                              |
-| `--color-text-muted`     | `#9A948A` | Body-secondary, labels (6.4:1 on bg âœ…)                    |
+| `--color-text-muted`     | `#9A948A` | Body-secondary, labels (6.4:1 on bg ✅)                     |
 | `--color-text-faint`     | `#6F6A62` | **Decorative / large text only** (3.6:1, fails AA for body) |
 | `--color-accent`         | `#D8DE8A` | Lime: buttons, active states, progress bar, lime cards      |
-| `--color-on-accent`      | `#23280F` | Text on lime (10.7:1 âœ…)                                   |
-| `--color-brand-olive`    | `#3B4320` | Olive card tone (text on olive 8.8:1 âœ…)                   |
+| `--color-on-accent`      | `#23280F` | Text on lime (10.7:1 ✅)                                    |
+| `--color-brand-olive`    | `#3B4320` | Olive card tone (text on olive 8.8:1 ✅)                    |
 | `--color-focus`          | `#D8DE8A` | Focus ring                                                  |
 
 > To make the site feel less like a clone, change only `--color-accent` (and `--color-on-accent` if needed) in the theme file.
 
 ### 4.2 Typography (self-hosted via Fontsource)
 
-| Role                | Font                       | Size / style                                                                   |
-| ------------------- | -------------------------- | ------------------------------------------------------------------------------ |
-| Display (hero H1)   | EB Garamond (variable)     | `clamp(2.75rem, 6vw, 4.5rem)`, weight 500, line-height 1.1, tracking âˆ’0.01em |
-| Section title (H2)  | EB Garamond                | `clamp(1.75rem, 3vw, 2.25rem)`, weight 500                                     |
-| Card title (H3)     | EB Garamond                | 1.5rem                                                                         |
-| Lead paragraph      | EB Garamond                | 1.25rem / 1.6                                                                  |
-| Body / UI           | Instrument Sans (variable) | 1rem / 1.6. UI text 0.875rem                                                   |
-| Labels, dates, meta | Geist Mono (variable)      | 0.6875rem, UPPERCASE, letter-spacing 0.12em, `muted`                           |
-| Section number      | EB Garamond                | ~7rem, `ink` at 6â€“8% opacity, sits behind/above the H2, offset left          |
+| Role                | Font                       | Size / style                                                                 |
+| ------------------- | -------------------------- | ---------------------------------------------------------------------------- |
+| Display (hero H1)   | EB Garamond (variable)     | `clamp(2.75rem, 6vw, 4.5rem)`, weight 500, line-height 1.1, tracking −0.01em |
+| Section title (H2)  | EB Garamond                | `clamp(1.75rem, 3vw, 2.25rem)`, weight 500                                   |
+| Card title (H3)     | EB Garamond                | 1.5rem                                                                       |
+| Lead paragraph      | EB Garamond                | 1.25rem / 1.6                                                                |
+| Body / UI           | Instrument Sans (variable) | 1rem / 1.6. UI text 0.875rem                                                 |
+| Labels, dates, meta | Geist Mono (variable)      | 0.6875rem, UPPERCASE, letter-spacing 0.12em, `muted`                         |
+| Section number      | EB Garamond                | ~7rem, `ink` at 6–8% opacity, sits behind/above the H2, offset left          |
 
 ### 4.3 Layout
 
 - Content max-width **1120px**, side padding 24px (mobile) / 32px (desktop)
 - Section spacing: 128px desktop, 80px mobile
-- Breakpoints (`app/styles/abstracts/_breakpoints.scss`): `sm` 640 Â· `md` 768 Â· `lg` 1024 Â· `xl` 1280. Test at **360, 768, 1024, 1440**
+- Breakpoints (`app/styles/abstracts/_breakpoints.scss`): `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280. Test at **360, 768, 1024, 1440**
 
 ### 4.4 Signature components
 
-| Component                           | Spec                                                                                                                                                                                                                                                                    |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Wordmark**                        | "Onkar" in EB Garamond plus a lime block cursor `â–` that blinks (1.1s, steps). Static under reduced motion. Favicon is the same mark as SVG                                                                                                                            |
-| **DotGrid**                         | Background dots: 1px, every 24px, `--grid-dot-color`, radial mask fading toward the edges. Hero only                                                                                                                                                                    |
-| **SectionHeading**                  | Optional mono eyebrow â†’ big faded number â†’ serif H2 â†’ muted one-line subtitle â†’ hairline. **Built: `components/ui/SectionHeading`.**                                                                                                                            |
-| **Button / primary**                | Lime pill, `--color-on-accent` text, height 44px, trailing arrow that nudges 2px on hover. **Built: `components/ui/Button` (`Button` for actions, `ButtonLink` for navigation).**                                                                                       |
-| **Button / ghost**                  | Transparent pill, 1px `--color-border` border, `--color-text` text, border â†’ `--color-border-strong` on hover                                                                                                                                                         |
-| **Card**                            | Radius 16px, 1px `--color-border` border. Three tones via `data-tone`: `olive`, `charcoal` (surface-raised), `lime` (accent bg + on-accent text). **Built: `components/ui/Card`.** Slight tilt (âˆ’1.5Â°, 0.75Â°, âˆ’0.5Â° â€¦) that straightens and lifts 4px on hover |
-| **Tag / chip**                      | Geist Mono 11px, 1px border, radius 6px, px 8 / py 2. **Built: `components/ui/Tag`.**                                                                                                                                                                                   |
-| **Accordion** (skills)              | Row: serif title left, mono count + `+`/`âˆ’` right, hairline divider. Expands to chips                                                                                                                                                                                 |
-| **Tooltip**                         | On chip hover/focus: "Used in: UTEC, EY Risk.ai", where each name links to its project                                                                                                                                                                                  |
-| **ScrollProgress**                  | 2px lime bar fixed at the very top                                                                                                                                                                                                                                      |
-| **SideDots** (home only, â‰¥1024px) | Fixed right edge, one dot per section. The active dot becomes a short lime bar with a mono section label                                                                                                                                                                |
-| **BackToTop**                       | Fixed bottom-left, 40px circle, lime SVG progress ring. Appears after 600px of scroll                                                                                                                                                                                   |
-| **Navbar**                          | Sticky, `--nav-height`, translucent `--color-bg` + backdrop blur, hairline bottom border once scrolled                                                                                                                                                                  |
-| **StatusPill**                      | Mono label with a dot: `LIVE` (lime), `IN PROGRESS` (text-soft), `NEXT` (muted)                                                                                                                                                                                         |
+| Component                         | Spec                                                                                                                                                                                                                                                           |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Wordmark**                      | "Onkar" in EB Garamond plus a lime block cursor `▍` that blinks (1.1s, steps). Static under reduced motion. Favicon is the same mark as SVG                                                                                                                    |
+| **DotGrid**                       | Background dots: 1px, every 24px, `--grid-dot-color`, radial mask fading toward the edges. Hero only                                                                                                                                                           |
+| **SectionHeading**                | Optional mono eyebrow → big faded number → serif H2 → muted one-line subtitle → hairline. **Built: `components/ui/SectionHeading`.**                                                                                                                           |
+| **Button / primary**              | Lime pill, `--color-on-accent` text, height 44px, trailing arrow that nudges 2px on hover. **Built: `components/ui/Button` (`Button` for actions, `ButtonLink` for navigation).**                                                                              |
+| **Button / ghost**                | Transparent pill, 1px `--color-border` border, `--color-text` text, border → `--color-border-strong` on hover                                                                                                                                                  |
+| **Card**                          | Radius 16px, 1px `--color-border` border. Three tones via `data-tone`: `olive`, `charcoal` (surface-raised), `lime` (accent bg + on-accent text). **Built: `components/ui/Card`.** Slight tilt (−1.5°, 0.75°, −0.5° …) that straightens and lifts 4px on hover |
+| **Tag / chip**                    | Geist Mono 11px, 1px border, radius 6px, px 8 / py 2. **Built: `components/ui/Tag`.**                                                                                                                                                                          |
+| **Accordion** (skills)            | Row: serif title left, mono count + `+`/`−` right, hairline divider. Expands to chips                                                                                                                                                                          |
+| **Tooltip**                       | On chip hover/focus: "Used in: UTEC, EY Risk.ai", where each name links to its project                                                                                                                                                                         |
+| **ScrollProgress**                | 2px lime bar fixed at the very top                                                                                                                                                                                                                             |
+| **SideDots** (home only, ≥1024px) | Fixed right edge, one dot per section. The active dot becomes a short lime bar with a mono section label                                                                                                                                                       |
+| **BackToTop**                     | Fixed bottom-left, 40px circle, lime SVG progress ring. Appears after 600px of scroll                                                                                                                                                                          |
+| **Navbar**                        | Sticky, `--nav-height`, translucent `--color-bg` + backdrop blur, hairline bottom border once scrolled                                                                                                                                                         |
+| **StatusPill**                    | Mono label with a dot: `LIVE` (lime), `IN PROGRESS` (text-soft), `NEXT` (muted)                                                                                                                                                                                |
 
 ### 4.5 Motion: CSS first, no animation library
 
@@ -142,44 +142,44 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 
 #### Hero (`#hero`)
 
-- **Badge** (mono, lime dot): `Open to full-time Â· Immediate joiner Â· Pune, India` â† TODO(onkar): add "Remote / Hybrid" if wanted
+- **Badge** (mono, lime dot): `Open to full-time · Immediate joiner · Pune, India` ← TODO(onkar): add "Remote / Hybrid" if wanted
 - **H1** (pick one or write your own):
   - A: "Hey, I'm Onkar. I design serverless backends that hold up at scale."
   - B: "Hey, I'm Onkar. I build the backend: the APIs, the pipelines, the parts that can't go down."
-- **Role line:** "Senior Software Engineer â€” Node.js, TypeScript & AWS serverless"
-- **Credibility line** (muted): `~6 yrs Â· Reapmind Â· iProgrammer` â† TODO(onkar): add client names only if allowed
-- **Origin paragraph** (serif lead, 2â€“3 lines) â† TODO(onkar)
-- **CTAs:** `[Download rÃ©sumÃ© â†“]` (primary) Â· `[Let's talk]` (ghost â†’ `#contact`) Â· LinkedIn / GitHub / email icons
-- **Bottom strip** (hairline above): left "Hiring? See what your team gets â†“", right `email Â· Pune, India`
+- **Role line:** "Senior Software Engineer — Node.js, TypeScript & AWS serverless"
+- **Credibility line** (muted): `~6 yrs · Reapmind · iProgrammer` ← TODO(onkar): add client names only if allowed
+- **Origin paragraph** (serif lead, 2–3 lines) ← TODO(onkar)
+- **CTAs:** `[Download résumé ↓]` (primary) · `[Let's talk]` (ghost → `#contact`) · LinkedIn / GitHub / email icons
+- **Bottom strip** (hairline above): left "Hiring? See what your team gets ↓", right `email · Pune, India`
 - **Right side:** left empty on purpose (the dot grid shows through). `HeroAside` renders only when `features.heroCard` is true
 
 #### 01 What your team gets (`#impact`)
 
 - Subtitle (own words): "Pick the problem on your roadmap. Each one links to work I've already shipped."
-- **Desktop:** left column lists 5 problem titles (serif; inactive items muted with a leading dot). Right panel shows a mono eyebrow (domain Â· client), a **giant metric** (EB Garamond ~5rem) with its label, a 2-line description, `See the case study â†’` (links to `/projects/:slug`), and a mono hint `01 / 05 Â· â†‘ â†“ to switch`
+- **Desktop:** left column lists 5 problem titles (serif; inactive items muted with a leading dot). Right panel shows a mono eyebrow (domain · client), a **giant metric** (EB Garamond ~5rem) with its label, a 2-line description, `See the case study →` (links to `/projects/:slug`), and a mono hint `01 / 05 · ↑ ↓ to switch`
 - **Mobile:** horizontal swipe cards with snap scrolling
-- **Keyboard:** â†‘/â†“ (and â†/â†’) switch items while the section has focus. No autoplay
-- **Bottom strip:** "Looking for full-time senior backend roles: B2B fintech infrastructure, AI-application products, search-heavy platforms, serverless-native teams." `[Download rÃ©sumÃ©]`
+- **Keyboard:** ↑/↓ (and ←/→) switch items while the section has focus. No autoplay
+- **Bottom strip:** "Looking for full-time senior backend roles: B2B fintech infrastructure, AI-application products, search-heavy platforms, serverless-native teams." `[Download résumé]`
 
 | #   | Problem title                  | Proof (project)                                                                  | Metric                                      |
 | --- | ------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------- |
 | 1   | Search that keeps up at scale  | UTEC: OpenSearch + MySQL/Mongo sync, change-watching Lambda                      | TODO (e.g., query latency, records indexed) |
-| 2   | AI agents in production        | EY Risk.ai: agentic platform, GPT-4 â†’ GPT-5.1 re-architecture                  | TODO                                        |
-| 3   | Migrations without downtime    | P&G Olay: BigCommerce â†’ Shopify GraphQL Â· Vkonnect: EC2 â†’ Lambda            | TODO                                        |
-| 4   | Secure, audited infrastructure | UTEC: VAPT-hardened, nested CloudFormation, 6M users                             | `6M` users âœ…                              |
+| 2   | AI agents in production        | EY Risk.ai: agentic platform, GPT-4 → GPT-5.1 re-architecture                    | TODO                                        |
+| 3   | Migrations without downtime    | P&G Olay: BigCommerce → Shopify GraphQL · Vkonnect: EC2 → Lambda                 | TODO                                        |
+| 4   | Secure, audited infrastructure | UTEC: VAPT-hardened, nested CloudFormation, 6M users                             | `6M` users ✅                               |
 | 5   | Shipping safely, every time    | CI/CD: Reapmind (CodeCommit, Amplify), iProgrammer (Postman post-deploy reports) | TODO                                        |
 
 #### 02 The work (`#work`)
 
-- **Roles:** 2â€“3 tilted cards (olive / charcoal / lime) showing mono dates, serif company, title, a 3-line summary and mono location. The link "Full history in the rÃ©sumÃ© â†—" opens the PDF
-- **Featured builds:** 3 cards from `projects` where `featured: true`, then `All projects â†’`
+- **Roles:** 2–3 tilted cards (olive / charcoal / lime) showing mono dates, serif company, title, a 3-line summary and mono location. The link "Full history in the résumé ↗" opens the PDF
+- **Featured builds:** 3 cards from `projects` where `featured: true`, then `All projects →`
 
 #### 03 Why I build (`#why`)
 
-- Origin story: 2â€“3 short serif paragraphs â† TODO(onkar)
+- Origin story: 2–3 short serif paragraphs ← TODO(onkar)
 - **Right now:** a list with StatusPills
-  - Learning: AWS Solutions Architect Associate Â· DSA Â· backend protocols & databases (Hussein Nasser) Â· Design patterns in TypeScript
-  - Building: this portfolio (`LIVE`) Â· PrepVerse (`IN PROGRESS`)
+  - Learning: AWS Solutions Architect Associate · DSA · backend protocols & databases (Hussein Nasser) · Design patterns in TypeScript
+  - Building: this portfolio (`LIVE`) · PrepVerse (`IN PROGRESS`)
 
 #### 04 How I work (`#how`)
 
@@ -197,26 +197,26 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
   4. No hand-edited production config
   5. No "works on my machine"
 - **Skills & tools accordion** with groups and counts:
-  - Languages Â· Backend & APIs Â· AWS & Cloud Â· Databases & Search Â· AI & Agents Â· DevOps & Testing
-  - Each chip has a "Used in â€¦" tooltip. The `See where each skill was used` toggle shows usage inline for every chip
+  - Languages · Backend & APIs · AWS & Cloud · Databases & Search · AI & Agents · DevOps & Testing
+  - Each chip has a "Used in …" tooltip. The `See where each skill was used` toggle shows usage inline for every chip
 
 #### 05 Let's talk (`#contact`)
 
 - One line: "Open to full-time senior backend roles. Immediate joiner."
-- **Left:** email in large type with a copy button (toast "Copied"), plus LinkedIn, GitHub and RÃ©sumÃ© links
+- **Left:** email in large type with a copy button (toast "Copied"), plus LinkedIn, GitHub and Résumé links
 - **Right:** "Book a call" card, rendered **only if** `site.links.booking` is set (Cal.com link)
 - No form in v1
 
 #### Footer
 
-- Wordmark Â· `Â© 2026 Onkar Sawant` Â· `Last updated <build date>` (injected at build time)
-- Columns: Site (Home, Projects, Notes) Â· Elsewhere (GitHub, LinkedIn, Email) Â· RÃ©sumÃ©
-- Own tagline â† TODO(onkar)
+- Wordmark · `© 2026 Onkar Sawant` · `Last updated <build date>` (injected at build time)
+- Columns: Site (Home, Projects, Notes) · Elsewhere (GitHub, LinkedIn, Email) · Résumé
+- Own tagline ← TODO(onkar)
 
 ### 5.2 Projects index (`/projects`)
 
 - Heading "Projects" + subtitle
-- **Filters:** segmented control `All Â· Client work Â· Personal builds` plus multi-select stack chips. State lives in the URL (`?kind=client&tag=aws`) so filtered views can be shared
+- **Filters:** segmented control `All · Client work · Personal builds` plus multi-select stack chips. State lives in the URL (`?kind=client&tag=aws`) so filtered views can be shared
 - **Grid:** 2 columns (desktop) / 1 column (mobile). Each card shows kind label, period, title, 2-line summary, top metric, up to 4 stack chips + `+n`, and a StatusPill on personal builds
 - Empty state when the filters match nothing
 
@@ -225,9 +225,9 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 | Slug                 | Kind     | Title                               | Notes                                                                                                  |
 | -------------------- | -------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `utec`               | client   | UTEC: construction SaaS at 6M users | VAPT, nested CloudFormation, OpenSearch                                                                |
-| `risk-ai`            | client   | EY Risk.ai: agentic AI platform     | GPT-4 â†’ GPT-5.1 re-architecture                                                                      |
-| `olay-migration`     | client   | P&G Olay: commerce migration        | BigCommerce â†’ Shopify GraphQL                                                                        |
-| `vkonnect`           | client   | Vkonnect Health: telemedicine       | MERN, EC2 â†’ Lambda                                                                                   |
+| `risk-ai`            | client   | EY Risk.ai: agentic AI platform     | GPT-4 → GPT-5.1 re-architecture                                                                        |
+| `olay-migration`     | client   | P&G Olay: commerce migration        | BigCommerce → Shopify GraphQL                                                                          |
+| `vkonnect`           | client   | Vkonnect Health: telemedicine       | MERN, EC2 → Lambda                                                                                     |
 | `search-sync`        | client   | Search sync engine                  | Migrate/sync/re-index scripts + change-watching Lambda. TODO(onkar): separate project or part of UTEC? |
 | `cicd`               | client   | CI/CD automation                    | Reapmind + iProgrammer pipelines                                                                       |
 | `prepverse`          | personal | PrepVerse                           | Animated knowledge-graph study site (`IN PROGRESS`)                                                    |
@@ -239,42 +239,42 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 ### 5.3 Project detail (`/projects/:slug`)
 
 - Breadcrumb `Projects / <title>`
-- Header: mono eyebrow (`Client work Â· 2023â€“2024`), title, one-line summary
-- Meta grid: Role Â· Client (or anonymized label) Â· Period Â· Stack chips
-- Metric tiles (2â€“4): big serif numbers with mono labels
-- Markdown body with sections in this order: **Context â†’ Problem â†’ What I built â†’ Architecture** (optional image at `public/projects/<slug>/architecture.png`) **â†’ Results â†’ What I'd do differently**
+- Header: mono eyebrow (`Client work · 2023–2024`), title, one-line summary
+- Meta grid: Role · Client (or anonymized label) · Period · Stack chips
+- Metric tiles (2–4): big serif numbers with mono labels
+- Markdown body with sections in this order: **Context → Problem → What I built → Architecture** (optional image at `public/projects/<slug>/architecture.png`) **→ Results → What I'd do differently**
 - Links (GitHub / Live) when present
-- Prev / Next project, then the CTA strip "Hiring for problems like this? Let's talk â†’"
+- Prev / Next project, then the CTA strip "Hiring for problems like this? Let's talk →"
 
 ### 5.4 Notes index (`/notes`)
 
 - Heading "Notes" + subtitle (own words, e.g., "Things I learned the hard way, written down so I don't learn them twice.")
 - Client-side search across title, summary and tags. Tag chips
-- List rows: mono date Â· serif title Â· summary Â· tags Â· read time (words Ã· 200)
+- List rows: mono date · serif title · summary · tags · read time (words ÷ 200)
 - `draft: true` notes are hidden in production builds
 
 ### 5.5 Note detail (`/notes/:slug`)
 
 - Title, date, read time, tags
 - Prose column ~68ch. Headings get anchor links. Code blocks highlighted (`rehype-highlight`, theme matched to the tokens)
-- Sticky table of contents on â‰¥1280px
+- Sticky table of contents on ≥1280px
 - Prev / Next note
-- **Seed notes** (from the Interview-Practice repo): Node.js event loop Â· ACID & isolation levels Â· one system-design write-up
+- **Seed notes** (from the Interview-Practice repo): Node.js event loop · ACID & isolation levels · one system-design write-up
 
 ### 5.6 404
 
-- Serif "Lost in the stack." Â· mono `404 Â· route not found` Â· buttons: Home, Projects
+- Serif "Lost in the stack." · mono `404 · route not found` · buttons: Home, Projects
 
 ---
 
-## 6. Command palette (`âŒ˜K` / `Ctrl K`)
+## 6. Command palette (`⌘K` / `Ctrl K`)
 
 Built with `cmdk`. Fully client-side.
 
 - **Navigate:** each home section, Projects, Notes
 - **Projects:** every project (opens its detail page)
 - **Notes:** every note
-- **Actions:** Copy email Â· Download rÃ©sumÃ© Â· Open LinkedIn Â· Open GitHub
+- **Actions:** Copy email · Download résumé · Open LinkedIn · Open GitHub
 - Also opened from the nav search button. Esc closes it. Focus is trapped while open
 
 ---
@@ -292,9 +292,9 @@ export type Status = "live" | "in-progress" | "next";
 export interface Site {
   name: string; // "Onkar Sawant"
   shortName: string; // "Onkar"
-  roleLine: string; // "Senior Software Engineer â€” Node.js, TypeScript & AWS serverless"
+  roleLine: string; // "Senior Software Engineer — Node.js, TypeScript & AWS serverless"
   location: string; // "Pune, India"
-  availability: string; // "Open to full-time Â· Immediate joiner Â· Pune, India"
+  availability: string; // "Open to full-time · Immediate joiner · Pune, India"
   email: string;
   links: { linkedin: string; github: string; resume: string; booking?: string };
   hero: { headline: string; credibility: string; story: string };
@@ -304,10 +304,10 @@ export interface Site {
 export interface ImpactItem {
   id: string;
   title: string; // "Search that keeps up at scale"
-  eyebrow: string; // "Construction SaaS Â· Search"
+  eyebrow: string; // "Construction SaaS · Search"
   metric: string; // "6M"
   metricLabel: string; // "users on a VAPT-hardened platform"
-  description: string; // 1â€“2 sentences
+  description: string; // 1–2 sentences
   projectSlug: string;
 }
 
@@ -317,7 +317,7 @@ export interface Role {
   start: string; // "2021-07"
   end: string | "present";
   location: string;
-  summary: string; // â‰¤ 3 lines
+  summary: string; // ≤ 3 lines
   tone: Tone;
 }
 
@@ -332,7 +332,7 @@ export interface Project {
   title: string;
   client?: string; // real name, only if allowed
   clientDisplay?: string; // anonymized label otherwise
-  period: string; // "2023 â€“ 2024"
+  period: string; // "2023 – 2024"
   role: string;
   summary: string;
   stack: string[];
@@ -382,48 +382,48 @@ Markdown is read in route loaders via `app/lib/content.server.ts` (`import.meta.
 
 Full reasoning: `docs/ARCHITECTURE.md`. Versions are what the starter installed (Dec 2026).
 
-| Concern      | Choice                                                                                                                                                      |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework    | React Router 8.5, **framework mode, `ssr: false`, every route pre-rendered** (`react-router.config.ts` lists project + note slugs from content)             |
-| Build        | Vite 8 (Rolldown)                                                                                                                                           |
-| UI           | React 19 + TypeScript 5.9 (strict)                                                                                                                          |
-| Styling      | **SCSS Modules** (`sass-embedded`) + CSS custom properties, three-tier tokens, cascade layers                                                               |
-| Motion       | CSS only (`Reveal` component, `motion-safe` mixin)                                                                                                          |
-| Icons        | `lucide-react` (only imported icons ship)                                                                                                                   |
-| Markdown     | Build-time: `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `rehype-slug`, `rehype-highlight`, `rehype-stringify`, `front-matter`                 |
-| âŒ˜K palette | `cmdk`, added in step 12 (not installed yet)                                                                                                                |
-| Fonts        | `@fontsource-variable/eb-garamond`, `â€¦/instrument-sans`, `â€¦/geist-mono` (self-hosted)                                                                   |
-| Utils        | `clsx` â†’ `cn()`                                                                                                                                           |
-| Quality      | ESLint 9 (+ typescript-eslint, react-hooks, jsx-a11y, **import-law rules**), Stylelint (standard-scss + token rules), Prettier, Vitest, Husky + lint-staged |
-| Hosting      | Vercel, static (`vercel.json` â†’ `build/client`)                                                                                                           |
+| Concern    | Choice                                                                                                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework  | React Router 8.5, **framework mode, `ssr: false`, every route pre-rendered** (`react-router.config.ts` lists project + note slugs from content)             |
+| Build      | Vite 8 (Rolldown)                                                                                                                                           |
+| UI         | React 19 + TypeScript 5.9 (strict)                                                                                                                          |
+| Styling    | **SCSS Modules** (`sass-embedded`) + CSS custom properties, three-tier tokens, cascade layers                                                               |
+| Motion     | CSS only (`Reveal` component, `motion-safe` mixin)                                                                                                          |
+| Icons      | `lucide-react` (only imported icons ship)                                                                                                                   |
+| Markdown   | Build-time: `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `rehype-slug`, `rehype-highlight`, `rehype-stringify`, `front-matter`                 |
+| ⌘K palette | `cmdk`, added in step 12 (not installed yet)                                                                                                                |
+| Fonts      | `@fontsource-variable/eb-garamond`, `…/instrument-sans`, `…/geist-mono` (self-hosted)                                                                       |
+| Utils      | `clsx` → `cn()`                                                                                                                                             |
+| Quality    | ESLint 9 (+ typescript-eslint, react-hooks, jsx-a11y, **import-law rules**), Stylelint (standard-scss + token rules), Prettier, Vitest, Husky + lint-staged |
+| Hosting    | Vercel, static (`vercel.json` → `build/client`)                                                                                                             |
 
 ### Folder structure
 
 ```
 portfolio/
-â”œâ”€ CLAUDE.md  PLAN.md  README.md
-â”œâ”€ docs/                          ARCHITECTURE Â· STYLING Â· CONVENTIONS Â· RECIPES
-â”œâ”€ react-router.config.ts         ssr: false + prerender list
-â”œâ”€ vite.config.ts                 SCSS load path + CSS-module naming
-â”œâ”€ eslint.config.js               incl. import-law rules
-â”œâ”€ stylelint.config.mjs           incl. no-hex + z-index rules
-â”œâ”€ public/                        resume/, og.png, favicon.svg, robots.txt
-â””â”€ app/
-   â”œâ”€ root.tsx                    html shell, fonts, global styles, 404/error page
-   â”œâ”€ routes.ts                   URL map
-   â”œâ”€ routes/                     home, projects, project-detail, notes, note-detail
-   â”œâ”€ content/                    types.ts, site.ts, projects.ts (+ impact, roles, skills, about in step 3)
-   â”‚  â”œâ”€ projects/<slug>.md
-   â”‚  â””â”€ notes/<slug>.md
-   â”œâ”€ config/                     features.ts (feature flags)
-   â”œâ”€ features/                   hero/, projects/, notes/ (+ impact, work, why, how, contact, command-palette)
-   â”œâ”€ components/
-   â”‚  â”œâ”€ ui/                      Button, Card, SectionHeading, MonoLabel, Tag (+ StatusPill, Accordion, Tooltip, Wordmark)
-   â”‚  â”œâ”€ layout/                  Container, Section (+ Navbar, Footer, ScrollProgress, SideDots, BackToTop)
-   â”‚  â””â”€ motion/                  Reveal
-   â”œâ”€ hooks/                      (useScrollSpy, useScrollProgress, useHotkeyâ€¦ as needed)
-   â”œâ”€ lib/                        cn, seo, reading-time, content.server, markdown.server
-   â””â”€ styles/                     main.scss, _layers, abstracts/, tokens/, themes/, base/
+├─ CLAUDE.md  PLAN.md  README.md
+├─ docs/                          ARCHITECTURE · STYLING · CONVENTIONS · RECIPES
+├─ react-router.config.ts         ssr: false + prerender list
+├─ vite.config.ts                 SCSS load path + CSS-module naming
+├─ eslint.config.js               incl. import-law rules
+├─ stylelint.config.mjs           incl. no-hex + z-index rules
+├─ public/                        resume/, og.png, favicon.svg, robots.txt
+└─ app/
+   ├─ root.tsx                    html shell, fonts, global styles, 404/error page
+   ├─ routes.ts                   URL map
+   ├─ routes/                     home, projects, project-detail, notes, note-detail
+   ├─ content/                    types.ts, site.ts, projects.ts (+ impact, roles, skills, about in step 3)
+   │  ├─ projects/<slug>.md
+   │  └─ notes/<slug>.md
+   ├─ config/                     features.ts (feature flags)
+   ├─ features/                   hero/, projects/, notes/ (+ impact, work, why, how, contact, command-palette)
+   ├─ components/
+   │  ├─ ui/                      Button, Card, SectionHeading, MonoLabel, Tag (+ StatusPill, Accordion, Tooltip, Wordmark)
+   │  ├─ layout/                  Container, Section (+ Navbar, Footer, ScrollProgress, SideDots, BackToTop)
+   │  └─ motion/                  Reveal
+   ├─ hooks/                      (useScrollSpy, useScrollProgress, useHotkey… as needed)
+   ├─ lib/                        cn, seo, reading-time, content.server, markdown.server
+   └─ styles/                     main.scss, _layers, abstracts/, tokens/, themes/, base/
 ```
 
 ---
@@ -438,12 +438,12 @@ portfolio/
 
 ## 10. Quality bar (definition of done for v1)
 
-- Lighthouse (mobile) â‰¥ 95 for Performance, Accessibility, Best Practices and SEO
-- Body text contrast â‰¥ 4.5:1 (`faint` never used for body text)
+- Lighthouse (mobile) ≥ 95 for Performance, Accessibility, Best Practices and SEO
+- Body text contrast ≥ 4.5:1 (`faint` never used for body text)
 - Keyboard: everything reachable, visible 2px `accent` focus ring with 2px offset, skip-to-content link
 - `prefers-reduced-motion` respected everywhere
 - No horizontal scroll at 360px
-- First-load JS â‰¤ 150 KB gzipped (starter: ~122 KB for all chunks). Fonts self-hosted, display serif preloaded
+- First-load JS ≤ 150 KB gzipped (starter: ~122 KB for all chunks). Fonts self-hosted, display serif preloaded
 - `npm run check` passes (typecheck, ESLint, Stylelint, Prettier, Vitest, build)
 - No invented content. Missing items appear as visible `TODO(onkar)` placeholders in content files only
 
@@ -451,12 +451,12 @@ portfolio/
 
 ## 11. Build order (one Claude Code session per step)
 
-### Phase 1 â€” MVP (target: live on a `*.vercel.app` URL within a week)
+### Phase 1 — MVP (target: live on a `*.vercel.app` URL within a week)
 
 - [x] 1. Scaffold: React Router framework + pre-render, TS strict, SCSS token system, fonts, ESLint/Stylelint/Prettier/Vitest/Husky (**done by the starter**)
 - [ ] 1b. Push to GitHub and deploy the shell to Vercel; confirm `vercel.json` (output `build/client`, 404 fallback) works
 - [x] 2. Layout shell: Navbar, Footer, ScrollProgress, BackToTop, Wordmark, StatusPill. (Already built: Button, ButtonLink, Card, SectionHeading, MonoLabel, Tag, Container, Section, Reveal; dot grid lives in Hero)
-- [x] 3. Content layer: extend `types.ts` to Â§7, add impact/roles/skills/about files, real data where known, `TODO(onkar)` elsewhere
+- [x] 3. Content layer: extend `types.ts` to §7, add impact/roles/skills/about files, real data where known, `TODO(onkar)` elsewhere
 - [x] 4. Hero (starter has a basic version: finish badge, word reveal, bottom strip, `HeroAside` slot)
 - [x] 5. 01 What your team gets
 - [x] 6. 02 The work
@@ -464,18 +464,28 @@ portfolio/
 - [x] 8. 04 How I work (accordion + "used in" tooltips)
 - [x] 9. 05 Let's talk, footer polish, SideDots scroll-spy
 - [x] 10. Projects index + detail pages + first 2 case studies (UTEC, EY Risk.ai)
-- [ ] 11. Notes index + detail pages + 2 seed notes
+- [x] 11. Notes index + detail pages + 2 seed notes
+- [x] 11b. Motion & polish fixes (CSS only, inside `motion-safe`, tokens only, no animation library; nothing hidden for reduced motion or unsupported browsers)
+  - [x] Bug: files saved with wrong encoding (replacement characters in "résumé" and "©"). Re-save as UTF-8; add `scripts/check-encoding.mjs` to `npm run check`
+  - [x] Bug: Tag, StatusPill and MonoLabel unreadable on `tone="lime"` cards. Tones re-map semantic tokens locally; every pair ≥ 4.5:1
+  - [x] Scroll reveals on home sections, `/projects` and `/notes` items (optional `index` stagger on `Reveal`)
+  - [x] SectionHeading line draws in left to right on scroll
+  - [x] Soft "ping" ring on the hero availability dot and the LIVE StatusPill dot
+  - [x] Skills accordion opens/closes smoothly (`interpolate-size`, `::details-content`); +/− icon animates
+  - [x] Page transitions: cross-fade with a slight rise via React Router `viewTransition` + `::view-transition` CSS
+  - [x] Nav links: colour transition on hover, underline slides to the active link
+  - [x] Interactive hero dot grid: dots within ~120px of the cursor brighten (`components/ui/InteractiveDotGrid`, canvas; static grid kept for touch and reduced motion)
 - [ ] 12. Command palette
 - [ ] 13. SEO (meta, OG, JSON-LD, sitemap), 404, accessibility + performance + mobile pass
 
-### Phase 2 â€” Polish
+### Phase 2 — Polish
 
 - [ ] Buy domain, connect to Vercel, set canonical URLs
 - [ ] Remaining case studies and more notes
 - [ ] Per-project OG images
 - [ ] Optional privacy-friendly analytics
 
-### Phase 3 â€” Parked (decide later)
+### Phase 3 — Parked (decide later)
 
 - [ ] Hero right-side card + AI projects
 - [ ] AI assistant / any backend
@@ -485,13 +495,13 @@ portfolio/
 
 ## 12. Content checklist (Onkar)
 
-- [ ] Hero headline (pick A/B or write your own) + 2â€“3 line origin story
+- [ ] Hero headline (pick A/B or write your own) + 2–3 line origin story
 - [ ] One real metric per impact card
 - [ ] Per client: real name allowed? (UTEC/UltraTech, EY, P&G Olay, Vkonnect)
 - [ ] Roles: company, title, start/end, location, 3-line summary
 - [ ] Case study write-ups: start with UTEC and EY Risk.ai
 - [ ] 2 seed notes from Interview-Practice
-- [ ] Final backend-only rÃ©sumÃ© PDF â†’ `public/resume/`
+- [ ] Final backend-only résumé PDF → `public/resume/`
 - [ ] Edit the principles and don'ts drafts
 - [ ] Footer tagline
 - [ ] Booking link (optional)
@@ -499,5 +509,5 @@ portfolio/
 
 ## 13. Domain
 
-- Use your full name so it matches the rÃ©sumÃ© and LinkedIn and is easy to search: `onkarsawant.dev` Â· `onkarsawant.com` Â· `onkarsawant.in`. Check availability at any registrar
-- Ship Phase 1 on the free `*.vercel.app` URL first. Buy the domain before the link goes on your rÃ©sumÃ© and LinkedIn
+- Use your full name so it matches the résumé and LinkedIn and is easy to search: `onkarsawant.dev` · `onkarsawant.com` · `onkarsawant.in`. Check availability at any registrar
+- Ship Phase 1 on the free `*.vercel.app` URL first. Buy the domain before the link goes on your résumé and LinkedIn

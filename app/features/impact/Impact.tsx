@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 import { Link } from "react-router";
+import { Reveal } from "~/components/motion/Reveal/Reveal";
 import { Section } from "~/components/layout/Section/Section";
 import { ButtonLink } from "~/components/ui/Button/ButtonLink";
 import { Card } from "~/components/ui/Card/Card";
@@ -44,8 +45,7 @@ export function Impact({ section, items, resumeHref }: ImpactProps) {
         subtitle={section.subtitle}
       />
 
-      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- arrow keys bubble up from the buttons and links inside */}
-      <div className={styles.body} onKeyDown={onKeyDown}>
+      <Reveal className={styles.body} onKeyDown={onKeyDown}>
         <ul className={styles.titles}>
           {items.map((item, index) => (
             <li key={item.id}>
@@ -72,7 +72,7 @@ export function Impact({ section, items, resumeHref }: ImpactProps) {
                 <p className={styles.metric}>{item.metric}</p>
                 <p className={styles.metricLabel}>{item.metricLabel}</p>
                 <p className={styles.description}>{item.description}</p>
-                <Link className={styles.link} to={`/projects/${item.projectSlug}`}>
+                <Link viewTransition className={styles.link} to={`/projects/${item.projectSlug}`}>
                   {section.caseStudyLabel}
                   <ArrowRight size={16} aria-hidden />
                 </Link>
@@ -83,14 +83,14 @@ export function Impact({ section, items, resumeHref }: ImpactProps) {
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
 
-      <div className={styles.strip}>
+      <Reveal className={styles.strip}>
         <p className={styles.closing}>{section.closing}</p>
         <ButtonLink href={resumeHref} size="sm">
           {section.resumeLabel}
         </ButtonLink>
-      </div>
+      </Reveal>
     </Section>
   );
 }

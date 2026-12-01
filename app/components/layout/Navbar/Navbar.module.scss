@@ -7,6 +7,9 @@
   height: var(--nav-height);
   background: color-mix(in srgb, var(--color-bg) 80%, transparent);
   backdrop-filter: blur(12px);
+
+  // Stays put while the page content cross-fades underneath it.
+  view-transition-name: site-nav;
   border-bottom: 1px solid transparent;
 
   &[data-scrolled="true"] {
@@ -45,6 +48,8 @@
 .link {
   @include type(ui);
 
+  position: relative;
+  display: inline-block;
   padding-block: var(--space-2);
   color: var(--color-text-muted);
   text-decoration: none;
@@ -54,10 +59,32 @@
     color: var(--color-text);
   }
 
-  &.active {
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-underline-offset: 0.5em;
+  @include motion-safe {
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+}
+
+// The underline grows under a hovered link. On the active link it stays, and because it carries a
+// view-transition name, it slides from the previous link to the new one when the page changes.
+.underline {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+
+  .link:hover &,
+  .link.active & {
+    transform: scaleX(1);
+  }
+
+  .link.active & {
+    view-transition-name: nav-underline;
+  }
+
+  @include motion-safe {
+    transition: transform var(--duration-base) var(--ease-out);
   }
 }
 

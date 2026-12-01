@@ -41,6 +41,7 @@
     --content-width: 70rem; // 1120px
     --gutter: var(--space-6);
     --nav-height: 4rem;
+    --grid-spacing: 24px; // dot grid pitch; the static CSS grid and the interactive canvas both read it
 
     // Motion
     --duration-fast: 150ms;

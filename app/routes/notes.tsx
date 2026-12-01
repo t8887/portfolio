@@ -1,6 +1,7 @@
 import { Section } from "~/components/layout/Section/Section";
 import { SectionHeading } from "~/components/ui/SectionHeading/SectionHeading";
-import { NoteList } from "~/features/notes/NoteList";
+import { notesPage } from "~/content/notes-page";
+import { NotesExplorer } from "~/features/notes/NotesExplorer";
 import { getNotes } from "~/lib/content.server";
 import { buildMeta } from "~/lib/seo";
 import type { Route } from "./+types/notes";
@@ -10,18 +11,14 @@ export function loader() {
 }
 
 export function meta() {
-  return buildMeta({ title: "Notes" });
+  return buildMeta({ title: notesPage.title });
 }
 
 export default function Notes({ loaderData }: Route.ComponentProps) {
   return (
     <Section id="notes" aria-labelledby="notes-title">
-      <SectionHeading
-        id="notes-title"
-        title="Notes"
-        subtitle="Things I learned the hard way, written down so I don't learn them twice."
-      />
-      <NoteList notes={loaderData.notes} />
+      <SectionHeading id="notes-title" title={notesPage.title} subtitle={notesPage.subtitle} />
+      <NotesExplorer copy={notesPage} notes={loaderData.notes} />
     </Section>
   );
 }

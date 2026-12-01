@@ -221,3 +221,29 @@ export interface ProjectDetailCopy {
   next: string;
   cta: { text: string; label: string };
 }
+
+/** Copy for the /notes index. */
+export interface NotesPageCopy {
+  title: string;
+  subtitle: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  tagsLabel: string;
+  /** Shown when no note is published at all. */
+  noneTitle: string;
+  emptyTitle: string;
+  emptyHint: string;
+  clearLabel: string;
+  /** "min read", appended to the number of minutes. */
+  readTime: string;
+}
+
+/** Copy for /notes/:slug. */
+export interface NoteDetailCopy {
+  breadcrumbRoot: string;
+  breadcrumbLabel: string;
+  tocLabel: string;
+  newer: string;
+  older: string;
+  readTime: string;
+}
