@@ -13,7 +13,8 @@
     "format:check": "prettier --check .",
     "check:encoding": "node scripts/check-encoding.mjs",
     "check:resume": "node scripts/check-resume.mjs",
-    "check": "npm run check:encoding && npm run check:resume && npm run typecheck && npm run lint && npm run lint:styles && npm run format:check && npm run test && npm run build",
+    "check:drafts": "node scripts/check-drafts.mjs",
+    "check": "npm run check:encoding && npm run check:resume && npm run typecheck && npm run lint && npm run lint:styles && npm run format:check && npm run test && npm run build && npm run check:drafts",
     "prepare": "husky",
     "test": "vitest run"
   },

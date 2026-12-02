@@ -82,3 +82,35 @@
 
   color: var(--color-text);
 }
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-self: start;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.segment {
+  @include type(ui);
+  @include hit-target;
+
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text-soft);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+
+  &:not([aria-pressed="true"]) {
+    @include hover-ghost;
+
+    border-color: transparent;
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+  }
+}

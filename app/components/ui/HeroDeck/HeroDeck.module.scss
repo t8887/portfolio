@@ -1,0 +1,223 @@
+@use "abstracts" as *;
+
+.deck {
+  // TIER 3 · component tokens
+  --deck-offset: 0.75rem;
+
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 28rem;
+  padding-right: var(--deck-offset);
+  padding-bottom: var(--deck-offset);
+}
+
+// Every slide sits in the same grid cell, so the stack is as tall as its tallest card.
+// Painting order follows `order`, so the front card needs no z-index.
+.stack {
+  display: grid;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+.slide {
+  --slide-rotate: 0deg;
+  --slide-x: 0rem;
+  --slide-y: 0rem;
+
+  display: grid;
+  grid-area: 1 / 1;
+  order: calc(var(--deck-count) - var(--position));
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  rotate: var(--slide-rotate);
+  translate: var(--slide-x) var(--slide-y);
+
+  @include motion-safe {
+    transition:
+      rotate var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out);
+  }
+
+  // Cards behind: a slight tilt and offset. Their text is hidden so only the card edge shows.
+  &:not([data-position="0"]) {
+    background: var(--color-brand-olive);
+    box-shadow: none;
+
+    .content {
+      visibility: hidden;
+    }
+  }
+
+  &[data-position="1"] {
+    --slide-rotate: 3deg;
+    --slide-x: var(--deck-offset);
+    --slide-y: var(--deck-offset);
+  }
+
+  &[data-position="2"] {
+    --slide-rotate: -2.5deg;
+    --slide-x: calc(var(--deck-offset) * 0.5);
+    --slide-y: calc(var(--deck-offset) * 1.4);
+  }
+
+  &[data-position="3"] {
+    --slide-rotate: -2.5deg;
+    --slide-x: calc(var(--deck-offset) * 0.5);
+    --slide-y: calc(var(--deck-offset) * 1.4);
+
+    opacity: 0;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+
+  @include up(md) {
+    padding: var(--space-8);
+  }
+}
+
+.heading {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+
+  @include ping;
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+
+  @include up(sm) {
+    grid-template-columns: 6rem 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+
+  dt {
+    @include type(label);
+
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    @include type(ui);
+
+    margin: 0;
+    color: var(--color-text);
+  }
+}
+
+// Stat cards: a big number, a title and one line.
+.value {
+  @include type(display);
+
+  color: var(--color-accent);
+}
+
+.title {
+  @include type(card-title);
+}
+
+.line {
+  color: var(--color-text-soft);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.counter {
+  min-width: 3.5rem;
+}
+
+.dots {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+// The button is the hit area (24px); the visible dot is its ::before.
+.dot-button {
+  @include hit-target;
+
+  justify-content: center;
+  width: 1.5rem;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  &::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    content: "";
+    background: var(--color-border-strong);
+    border-radius: var(--radius-pill);
+
+    @include motion-safe {
+      transition:
+        background-color var(--duration-fast) var(--ease-out),
+        scale var(--duration-fast) var(--ease-out);
+    }
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    background: var(--color-accent);
+  }
+
+  &[aria-current="true"]::before {
+    background: var(--color-accent);
+    scale: 1.4;
+  }
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-text);
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+
+  @include hover-icon;
+}

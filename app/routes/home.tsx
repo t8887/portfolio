@@ -1,22 +1,23 @@
 import { contactSection } from "~/content/contact";
 import { about } from "~/content/about";
-import { glance } from "~/content/glance";
+import { heroDeck } from "~/content/deck";
 import { howSection } from "~/content/how";
 import { impact, impactSection } from "~/content/impact";
+import { certifications, inProgress, learningSection } from "~/content/learning";
 import { projects } from "~/content/projects";
-import { roles } from "~/content/roles";
+import { education, roles } from "~/content/roles";
 import { skills } from "~/content/skills";
 import { site } from "~/content/site";
 import { whySection } from "~/content/why";
 import { workSection } from "~/content/work";
 import { SideDots } from "~/components/layout/SideDots/SideDots";
-import { GlanceCard } from "~/components/ui/GlanceCard/GlanceCard";
-import { ResumeButton } from "~/components/ui/ResumeButton/ResumeButton";
+import { HeroDeck } from "~/components/ui/HeroDeck/HeroDeck";
 import { features } from "~/config/features";
 import { Contact } from "~/features/contact/Contact";
 import { Hero } from "~/features/hero/Hero";
 import { How } from "~/features/how/How";
 import { Impact } from "~/features/impact/Impact";
+import { Learning } from "~/features/learning/Learning";
 import { Why } from "~/features/why/Why";
 import { Work } from "~/features/work/Work";
 import { buildMeta } from "~/lib/seo";
@@ -27,6 +28,11 @@ export function meta() {
 
 /** Routes only wire content into features. No styling or logic lives here. */
 export default function Home() {
+  // "Used in" and role-card links show the client where there is one, else the project title.
+  const projectNames = Object.fromEntries(
+    projects.map((project) => [project.slug, project.client ?? project.title]),
+  );
+
   return (
     <>
       <SideDots items={site.sections} label={site.labels.sections} />
@@ -45,19 +51,7 @@ export default function Home() {
         location={site.location}
         aside={
           features.heroCard ? (
-            <GlanceCard
-              label={glance.label}
-              rows={glance.rows}
-              footer={
-                <ResumeButton
-                  href={site.links.resume}
-                  label={site.labels.resume}
-                  ariaLabel={site.labels.resumeAria}
-                  variant="ghost"
-                  size="sm"
-                />
-              }
-            />
+            <HeroDeck label={heroDeck.label} cards={heroDeck.cards} labels={heroDeck.labels} />
           ) : undefined
         }
       />
@@ -69,6 +63,8 @@ export default function Home() {
       <Work
         section={workSection}
         roles={roles}
+        education={education}
+        projectNames={projectNames}
         projects={projects.filter((project) => project.featured)}
         resumeHref={site.links.resume}
       />
@@ -78,7 +74,13 @@ export default function Home() {
         execute={about.execute}
         donts={about.donts}
         skills={skills}
-        projects={projects}
+        projectNames={projectNames}
+      />
+      <Learning
+        section={learningSection}
+        education={education}
+        inProgress={inProgress}
+        certifications={certifications}
       />
       <Contact
         section={contactSection}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img" aria-labelledby="t d">
+  <title id="t">Request path with a cache and a search engine</title>
+  <desc id="d">The app checks Redis first and returns on a hit. On a miss it queries the primary database, MySQL or MongoDB, and writes the result to Redis with a TTL. Search requests go to OpenSearch. A change-watching sync copies changes from the primary database into OpenSearch.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8de8a"/></marker>
+  </defs>
+  <rect width="880" height="470" rx="16" fill="#171613"/>
+  <rect x="30" y="190" width="150" height="70" rx="10" fill="#201e1a" stroke="#2e2b26" stroke-width="1.5"/>
+  <text x="105.0" y="217.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">App</text>
+  <text x="105.0" y="237.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#9a948a">Node.js API</text>
+  <rect x="300" y="60" width="190" height="70" rx="10" fill="#3b4320" stroke="#d8de8a" stroke-width="1.5"/>
+  <text x="395.0" y="87.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">Redis cache</text>
+  <text x="395.0" y="107.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#cfcac1">cache-aside, TTL</text>
+  <rect x="300" y="320" width="190" height="70" rx="10" fill="#3b4320" stroke="#d8de8a" stroke-width="1.5"/>
+  <text x="395.0" y="347.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">OpenSearch</text>
+  <text x="395.0" y="367.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#cfcac1">search requests</text>
+  <rect x="650" y="190" width="200" height="70" rx="10" fill="#201e1a" stroke="#2e2b26" stroke-width="1.5"/>
+  <text x="750.0" y="217.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">Primary database</text>
+  <text x="750.0" y="237.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#9a948a">MySQL · MongoDB</text>
+  <path d="M180 210 L300 110" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="222" y="148" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">1. read</text>
+  <path d="M490 95 L540 95" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="560" y="99" text-anchor="start" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">hit: return</text>
+  <path d="M180 225 L650 225" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="415" y="216" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">2. miss: query, then write to cache</text>
+  <path d="M180 245 L300 345" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="212" y="316" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">search</text>
+  <path d="M750 260 L750 355 L490 355" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 5"/>
+  <text x="760" y="320" text-anchor="start" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">sync on change</text>
+  <text x="30" y="440" text-anchor="start" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#9a948a">The primary database serves only cache misses and writes; search load moves to OpenSearch.</text>
+</svg>

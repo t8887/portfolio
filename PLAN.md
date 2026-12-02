@@ -49,7 +49,8 @@ Never copy its text, mascot/brand, code or assets.
   #work              02  The work
   #why               03  Why I build
   #how               04  How I work
-  #contact           05  Let's talk
+  #learning          05  Always learning
+  #contact           06  Let's talk
 /projects            All projects (filters: All · Client work · Personal builds, plus stack tags)
 /projects/:slug      Case study
 /notes               Engineering notes (search + tags)
@@ -157,11 +158,11 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
   - A: "Hey, I'm Onkar. I design serverless backends that hold up at scale."
   - B: "Hey, I'm Onkar. I build the backend: the APIs, the pipelines, the parts that can't go down."
 - **Role line:** "Senior Software Engineer — Node.js, TypeScript & AWS serverless"
-- **Credibility line** (muted): `~5 yrs · Reapmind · iProgrammer` ← TODO(onkar): add client names only if allowed
+- **Credibility line** (muted): `5+ yrs · Shipped for UltraTech · P&G · EY`
 - **Origin paragraph** (serif lead, 2–3 lines) ← TODO(onkar)
 - **CTAs:** `[Resume (eye icon)]` (primary, opens the resume link in a new tab) · `[Let's talk]` (ghost → `#contact`) · LinkedIn / GitHub / email icons
 - **Bottom strip** (hairline above): left "Hiring? See what your team gets ↓", right `email · Pune, India`
-- **Right side:** the "At a glance" card (`GlanceCard`, tilted olive card behind a charcoal one) with label/value rows from `app/content/glance.ts`, ending in the Resume + eye link. Below `lg` it stacks under the text. Shown while `features.heroCard` is true
+- **Right side:** the `HeroDeck`: a stack of 5 cards (card 1 "At a glance", cards 2–5 result stats) from `app/content/deck.ts`, with counter, dots, prev/next, swipe, ←/→ and a 6s auto-advance that pauses on hover/focus and has a pause/play button. Below `lg` it stacks under the text. Shown while `features.heroCard` is true
 
 #### 01 What your team gets (`#impact`)
 
@@ -187,9 +188,7 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 #### 03 Why I build (`#why`)
 
 - Origin story: 2–3 short serif paragraphs ← TODO(onkar)
-- **Right now:** a list with StatusPills
-  - Learning: AWS Solutions Architect Associate · DSA · backend protocols & databases (Hussein Nasser) · Design patterns in TypeScript
-  - Building: this portfolio (`LIVE`) · PrepVerse (`IN PROGRESS`)
+- **Right now** (StatusPills): Building: this portfolio (`LIVE`) · notes on backend engineering (`IN PROGRESS`) · PrepVerse (`IN PROGRESS`). Next: a full-time senior backend role (`NEXT`)
 
 #### 04 How I work (`#how`)
 
@@ -210,7 +209,14 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
   - Languages · Backend & APIs · AWS & Cloud · Databases & Search · AI & Agents · DevOps & Testing
   - Each chip has a "Used in …" tooltip. The `See where each skill was used` toggle shows usage inline for every chip
 
-#### 05 Let's talk (`#contact`)
+#### 05 Always learning (`#learning`)
+
+- Subtitle: "Where I studied, what I've completed, and what I'm working through now."
+- `lg`: education card (BCA, Bharati Vidyapeeth, 2018 – 2021, CGPA 8.40 / 10) beside the "In progress" list (StatusPills; AWS Solutions Architect Associate target date ← TODO(onkar)). Stacks below `lg`
+- **Completed:** certificates grouped by issuer (HackerRank, Udemy) in a grid below; each row has name, issuer and `Verify ↗` (new tab, accessible name "Verify <name> certificate")
+- Data: `app/content/learning.ts`. The skills list in 04 links here with "See certifications ↓"; the role cards' Education line links to `#learning`
+
+#### 06 Let's talk (`#contact`)
 
 - One line: "Open to full-time senior backend roles. Immediate joiner."
 - **Left:** email in large type with a copy button (toast "Copied"), plus LinkedIn, GitHub and Resume links
@@ -232,17 +238,15 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 
 **Initial project list**
 
-| Slug                 | Kind     | Title                               | Notes                                                                                                  |
-| -------------------- | -------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `utec`               | client   | UTEC: construction SaaS at 6M users | VAPT, nested CloudFormation, OpenSearch                                                                |
-| `risk-ai`            | client   | EY Risk.ai: agentic AI platform     | GPT-4 → GPT-5.1 re-architecture                                                                        |
-| `olay-migration`     | client   | P&G Olay: commerce migration        | BigCommerce → Shopify GraphQL                                                                          |
-| `vkonnect`           | client   | Vkonnect Health: telemedicine       | MERN, EC2 → Lambda                                                                                     |
-| `search-sync`        | client   | Search sync engine                  | Migrate/sync/re-index scripts + change-watching Lambda. TODO(onkar): separate project or part of UTEC? |
-| `cicd`               | client   | CI/CD automation                    | Reapmind + iProgrammer pipelines                                                                       |
-| `prepverse`          | personal | PrepVerse                           | Animated knowledge-graph study site (`IN PROGRESS`)                                                    |
-| `interview-practice` | personal | Interview-Practice tracker          | Gamified study tracker, GitHub                                                                         |
-| `portfolio`          | personal | This site                           | Vite + React + React Router, static (`LIVE`)                                                           |
+| Slug                 | Kind     | Title                               | Notes                                               |
+| -------------------- | -------- | ----------------------------------- | --------------------------------------------------- |
+| `utec`               | client   | UTEC: construction SaaS at 6M users | VAPT, nested CloudFormation, OpenSearch             |
+| `risk-ai`            | client   | EY Risk.ai: agentic AI platform     | GPT-4 → GPT-5.1 re-architecture                     |
+| `olay-migration`     | client   | P&G Olay: commerce migration        | BigCommerce → Shopify GraphQL                       |
+| `vkonnect`           | client   | Vkonnect Health: telemedicine       | MERN, EC2 → Lambda                                  |
+| `prepverse`          | personal | PrepVerse                           | Animated knowledge-graph study site (`IN PROGRESS`) |
+| `interview-practice` | personal | Interview-Practice tracker          | Gamified study tracker, GitHub                      |
+| `portfolio`          | personal | This site                           | Vite + React + React Router, static (`LIVE`)        |
 
 > TODO(onkar): confirm per client whether the real name may be shown. If not, set `clientDisplay` to an anonymized label (e.g., "Construction SaaS for a cement major").
 
@@ -523,6 +527,34 @@ portfolio/
   - [x] "Open to work" pill: link to `#contact` (shared scroll helper on the home page, `/#contact` elsewhere); expands on hover/focus at `lg`+; hidden while the hero badge is on screen (`useInView`), no layout shift
   - [x] md–lg: same layout, search slot icon-only; below md: wordmark + dot, Resume eye button + menu button, full menu sheet
   - [x] Verified at 390, 768, 1024 and 1440px: nothing wraps or overlaps; hide-on-scroll and keyboard order intact
+- [x] 11g. Real content from résumé (CLAUDE.md rules: copy in typed `app/content` files, never invent, unknowns → `TODO(onkar)`)
+  - [x] Site-wide: "5+ years" everywhere; new SEO title and description; no phone number anywhere
+  - [x] Hero: role line, credibility line, story; `GlanceCard` replaced by a reusable `HeroDeck` (5 cards, tilt, counter, dots, prev/next, swipe, ←/→, 6s auto-advance, pause/play button, paused on hover/focus, none under reduced motion, carousel ARIA)
+  - [x] 01 What your team gets: five items with metric, label, proof and case-study slug
+  - [x] 02 The work: four role cards (company link, dates, summary, project links), education line, featured builds `utec`, `risk-ai`, `olay-migration`
+  - [x] Projects: `risk-ai`, `olay-migration`, `asurion`, `utec`, `vkonnect` rewritten from the résumé (Context → Problem → What I built → Results); `search-sync` and `cicd` deleted and every link fixed
+  - [x] 04 How I work: skills from the résumé with "Used in" only where project data supports it; Certifications group with "Verify ↗" links
+- [x] 11i. Why I build + Always learning (CLAUDE.md rules: typed `app/content`, reusable components, tokens only)
+  - [x] 03 Why I build: three-paragraph story draft; "Right now" = Building and Next; the old Learning list is removed
+  - [x] New 05 "Always learning" (`#learning`): education card, in-progress list, completed certificates grouped by issuer; Let's talk becomes 06
+  - [x] Section numbers 01–06 (a content test checks them); side dots and the Work menu read `site.sections`; the command palette (step 12) must read the same list
+  - [x] 04 skills: Certifications group replaced by a "See certifications ↓" link; role-card Education line links to `#learning`
+- [x] 11h. Notes series (CLAUDE.md rules; drafts show only in `npm run dev`)
+  - [x] `series` in note front matter (`"Node.js internals" | "Architecture decisions" | "Craft" | "Career & life"`); `/notes` filters by series (`?series=`); the control shows once two or more series have published notes
+  - [x] `node-event-loop` rewritten as "The Node.js event loop, drawn step by step", checked against the official Node.js and libuv docs (linked), with three SVG diagrams in `public/notes/node-event-loop/`; `draft: true` until Onkar reviews it
+  - [x] Seven outline-only drafts (see "Notes backlog"); `acid-isolation-levels` kept and put in "Architecture decisions"
+  - [x] Markdown images with a title become `<figure>` + caption (`rehype-figures.server.ts`); prose styles for tables and figures
+- [x] 11k. Write the notes (CLAUDE.md rules; every note stays `draft: true` until Onkar reads it in dev)
+  - [x] All eight notes in full: TL;DR → sections → Key takeaways → Further reading (official docs only); no visible TODOs
+  - [x] Technical claims checked against official docs and linked; personal experience only from résumé facts in `app/content`; gaps marked `<!-- REVIEW(onkar): … -->` (invisible on the page)
+  - [x] Diagrams as SVG in `public/notes/<slug>/`, site palette, alt text + caption: event loop (3), slow database (1), serverless (1)
+  - [x] Length: technical 1,200–2,000 words; essays 700–1,000 words
+- [x] 11k-fix. Draft notes visible in dev (CLAUDE.md rules)
+  - [x] One helper (`app/lib/drafts.ts`) decides whether drafts are included: on with the dev server, off in builds; used by the notes list, note page and pre-render list (sitemap and command palette must use it too)
+  - [x] `react-router.config.ts` pre-renders published notes always and drafts only in dev, so `/notes/<draft>.data` resolves in dev
+  - [x] Draft pages show a "Draft — not published" badge (dev only)
+  - [x] `npm run check` runs `scripts/check-drafts.mjs` after the build: no draft slug under `build/client/notes`, none in `sitemap.xml`; draft diagram folders are removed from the build
+  - [x] 404 page: top spacing under the navbar, document title "Not found · Onkar Sawant", Home and Projects buttons
 - [ ] 12. Command palette
 - [ ] 13. SEO (meta, OG, JSON-LD, sitemap), 404, accessibility + performance + mobile pass
 
@@ -543,11 +575,11 @@ portfolio/
 
 ## 12. Content checklist (Onkar)
 
-- [ ] Hero headline (pick A/B or write your own) + 2–3 line origin story
-- [ ] One real metric per impact card
-- [ ] Per client: real name allowed? (UTEC/UltraTech, EY, P&G Olay, Vkonnect)
-- [ ] Roles: company, title, start/end, location, 3-line summary
-- [ ] Case study write-ups: start with UTEC and EY Risk.ai
+- [x] Hero headline (pick A/B or write your own) + 2–3 line origin story
+- [x] One real metric per impact card
+- [x] Per client: real name allowed? (UTEC/UltraTech, EY, P&G Olay, Vkonnect)
+- [x] Roles: company, title, start/end, location, 3-line summary
+- [ ] Case study write-ups: start with UTEC and EY Risk.ai (drafted from the résumé in 11g; the remaining `TODO(onkar)` lines need your numbers)
 - [ ] 2 seed notes from Interview-Practice
 - [ ] Final backend-only resume → shared Drive link in `site.links.resume`
 - [ ] Edit the principles and don'ts drafts
@@ -559,3 +591,19 @@ portfolio/
 
 - Use your full name so it matches the resume and LinkedIn and is easy to search: `onkarsawant.dev` · `onkarsawant.com` · `onkarsawant.in`. Check availability at any registrar
 - Ship Phase 1 on the free `*.vercel.app` URL first. Buy the domain before the link goes on your resume and LinkedIn
+
+## 14. Notes backlog
+
+All notes live in `app/content/notes/`. A note with `draft: true` appears only in `npm run dev` and is skipped by the build. Onkar publishes one by setting `draft: false`. Gaps for a personal story are `<!-- REVIEW(onkar): … -->` comments, which never show on the page.
+
+| Slug                                           | Series                 | Status                        |
+| ---------------------------------------------- | ---------------------- | ----------------------------- |
+| `node-event-loop`                              | Node.js internals      | Written (11k), three diagrams |
+| `acid-isolation-levels`                        | Architecture decisions | Published                     |
+| `making-a-slow-database-fast`                  | Architecture decisions | Written (11k), one diagram    |
+| `serverless-or-servers-how-i-decide`           | Architecture decisions | Written (11k), one diagram    |
+| `running-aws-without-surprises`                | Architecture decisions | Written (11k)                 |
+| `clean-code-that-survives-code-review`         | Craft                  | Written (11k)                 |
+| `one-feature-five-points-of-view`              | Craft                  | Written (11k)                 |
+| `work-health-people-and-growth-are-one-system` | Career & life          | Written (11k), essay          |
+| `why-problem-solving-still-feels-like-love`    | Career & life          | Written (11k), essay          |

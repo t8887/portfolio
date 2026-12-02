@@ -31,6 +31,7 @@ export function NoteList({ notes, readTime }: NoteListProps) {
                 </span>
               </MonoLabel>
               <div className={styles.text}>
+                <MonoLabel className={styles.series}>{note.series}</MonoLabel>
                 <h2 className={styles.title}>{note.title}</h2>
                 <p className={styles.summary}>{note.summary}</p>
                 {note.tags.length > 0 && (

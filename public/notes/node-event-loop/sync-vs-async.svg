@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="t d">
+  <title id="t">Synchronous and asynchronous work in Node.js</title>
+  <desc id="d">Top lane: synchronous code runs on the call stack to the end. Bottom lane: asynchronous work goes from the call stack to Node APIs, the finished callback waits in a queue, and the event loop moves it onto the empty call stack.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8de8a"/></marker>
+  </defs>
+  <rect width="880" height="420" rx="16" fill="#171613"/>
+  <text x="32" y="40" text-anchor="start" font-family="Geist Mono, ui-monospace, monospace" font-size="12" font-weight="400" fill="#9a948a">SYNCHRONOUS</text>
+  <rect x="32" y="56" width="150" height="64" rx="10" fill="#201e1a" stroke="#2e2b26" stroke-width="1.5"/>
+  <text x="107.0" y="84.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="16" font-weight="600" fill="#eeebe5">Call stack</text>
+  <text x="107.0" y="104.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#9a948a">your code</text>
+  <text x="214" y="94" text-anchor="start" font-family="Instrument Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#cfcac1">runs to the end, nothing else moves</text>
+  <text x="32" y="172" text-anchor="start" font-family="Geist Mono, ui-monospace, monospace" font-size="12" font-weight="400" fill="#9a948a">ASYNCHRONOUS</text>
+  <rect x="32" y="196" width="170" height="84" rx="10" fill="#201e1a" stroke="#2e2b26" stroke-width="1.5"/>
+  <text x="117.0" y="234.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="16" font-weight="600" fill="#eeebe5">Call stack</text>
+  <text x="117.0" y="254.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#9a948a">V8 runs your JS</text>
+  <rect x="355" y="196" width="170" height="84" rx="10" fill="#201e1a" stroke="#2e2b26" stroke-width="1.5"/>
+  <text x="440.0" y="234.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="16" font-weight="600" fill="#eeebe5">Node APIs</text>
+  <text x="440.0" y="254.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#9a948a">libuv + the OS</text>
+  <rect x="678" y="196" width="170" height="84" rx="10" fill="#201e1a" stroke="#2e2b26" stroke-width="1.5"/>
+  <text x="763.0" y="234.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="16" font-weight="600" fill="#eeebe5">Callback queue</text>
+  <text x="763.0" y="254.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#9a948a">waits its turn</text>
+  <path d="M202 222 L355 222" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="278" cy="206" r="11" fill="#d8de8a"/>
+  <text x="278" y="210.5" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#23280f">1</text>
+  <text x="278" y="246" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" font-weight="400" fill="#cfcac1">starts slow work</text>
+  <path d="M525 238 L678 238" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="601" cy="222" r="11" fill="#d8de8a"/>
+  <text x="601" y="226.5" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#23280f">2</text>
+  <text x="601" y="262" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" font-weight="400" fill="#cfcac1">work done: callback queued</text>
+  <path d="M763 280 L763 348 L117 348 L117 280" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="440" cy="332" r="11" fill="#d8de8a"/>
+  <text x="440" y="336.5" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#23280f">3</text>
+  <text x="440" y="372" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#cfcac1">event loop: when the stack is empty, move the next callback onto it</text>
+  <text x="32" y="404" text-anchor="start" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" font-weight="400" fill="#9a948a">Between 1 and 3 the stack is free, so other callbacks keep running.</text>
+</svg>

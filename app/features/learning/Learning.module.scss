@@ -1,0 +1,81 @@
+@use "abstracts" as *;
+
+.top {
+  display: grid;
+  gap: var(--space-10);
+  margin-block: var(--space-12);
+
+  @include up(lg) {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+}
+
+// A revealed card stretches to fill its grid cell.
+.fill {
+  display: grid;
+}
+
+.education {
+  gap: var(--space-3);
+
+  a {
+    @include link-underline;
+
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.degree {
+  @include type(card-title);
+}
+
+.meta:last-child {
+  margin-top: var(--space-2);
+}
+
+.label {
+  @include type(label);
+
+  margin-bottom: var(--space-6);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+// Text on the left wraps; the pill stays on the right on one line.
+.item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: var(--space-3);
+  color: var(--color-text-soft);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.item-text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.note {
+  @include type(label);
+
+  color: var(--color-text-muted);
+}
+
+.pill {
+  flex: none;
+}

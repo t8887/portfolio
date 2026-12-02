@@ -26,7 +26,7 @@ export interface ContactProps {
 
 const TOAST_MS = 2000;
 
-/** "05 Let's talk": email with a copy button, other links, optional booking card. No form. */
+/** "06 Let's talk": email with a copy button, other links, optional booking card. No form. */
 export function Contact({ section, email, socials, resume, bookingHref }: ContactProps) {
   const [copied, setCopied] = useState(false);
 

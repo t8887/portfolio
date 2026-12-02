@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import { useState } from "react";
 import { Reveal } from "~/components/motion/Reveal/Reveal";
 import { Accordion } from "~/components/ui/Accordion/Accordion";
@@ -44,6 +45,10 @@ export function SkillsAccordion({ section, groups, titles }: SkillsAccordionProp
           </ul>
         </Accordion>
       ))}
+      <a className={styles["cert-link"]} href={section.certificationsHref}>
+        {section.certificationsLinkLabel}
+        <ArrowDown size={16} aria-hidden />
+      </a>
     </Reveal>
   );
 }

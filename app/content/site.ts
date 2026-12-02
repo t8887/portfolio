@@ -18,15 +18,16 @@ const socials: SocialLink[] = [
 export const site: Site = {
   name: "Onkar Sawant",
   shortName: "Onkar",
-  roleLine: "Senior Software Engineer — Node.js, TypeScript & AWS serverless",
+  roleLine: "Senior Software Engineer — Node.js, TypeScript, AWS serverless & agentic AI",
   location: "Pune, India",
   availability: "Open to full-time · Immediate joiner · Pune, India",
   email,
   links,
   hero: {
     headline: "Hey, I'm Onkar. I design serverless backends that hold up at scale.",
-    credibility: "~5 yrs · Reapmind · iProgrammer",
-    story: "TODO(onkar): 2–3 line origin story.",
+    credibility: "5+ yrs · Shipped for UltraTech · P&G · EY",
+    story:
+      "I started in 2021 shipping a telemedicine app as a MERN developer. Since then I've moved search for a 6M-user construction platform onto OpenSearch, cut its deploys by 40%, and moved EY's audit agents to GPT-5.1 without breaking a single workflow.",
     talkLabel: "Let's talk",
     scrollPrompt: "Hiring? See what your team gets",
   },
@@ -66,6 +67,12 @@ export const site: Site = {
       description: "My habits, my don'ts and the tools I use.",
       icon: "wrench",
     },
+    {
+      id: "learning",
+      label: "Always learning",
+      description: "Where I studied, what I've completed and what I'm working on now.",
+      icon: "graduation",
+    },
     { id: "contact", label: "Let's talk", description: "Email, resume and where to find me.", icon: "mail" },
   ],
   nav: [
@@ -101,8 +108,9 @@ export const site: Site = {
     closeMenu: "Close menu",
   },
   seo: {
-    title: "Onkar Sawant · Senior Backend Engineer",
-    description: "Senior software engineer building Node.js and AWS serverless backends.",
+    title: "Onkar Sawant · Senior Backend Engineer (Node.js, AWS, AI)",
+    description:
+      "Senior software engineer with 5+ years building Node.js backends on AWS serverless, for products used by 6M+ people. Shipped for UltraTech, P&G and EY. Open to full-time roles.",
     url: "https://TODO-domain",
     ogImage: "/og.png",
   },

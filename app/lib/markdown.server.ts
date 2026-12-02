@@ -7,12 +7,14 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { rehypeFigures } from "./rehype-figures.server";
 import { rehypeHeadings, type Heading } from "./rehype-headings.server";
 
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm) // tables, task lists, autolinks
   .use(remarkRehype)
+  .use(rehypeFigures) // image + title → figure + caption
   .use(rehypeSlug) // id="…" on headings, for anchor links
   .use(rehypeHeadings) // "#" anchors + table-of-contents data
   .use(rehypeHighlight) // code block colours

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" role="img" aria-labelledby="t d">
+  <title id="t">Choosing Lambda, containers or servers</title>
+  <desc id="d">Start with a new workload. Question 1: does one unit of work finish well within the Lambda timeout? No leads to containers on ECS with Fargate. Yes leads to question 2: is traffic spiky or event-driven? Yes leads to Lambda. No leads to question 3: is the load high and steady? Yes leads to containers; no leads to Lambda. A note says to use EC2 when you need control of the machine.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8de8a"/></marker>
+  </defs>
+  <rect width="880" height="520" rx="16" fill="#171613"/>
+  <rect x="330" y="24" width="220" height="52" rx="10" fill="#201e1a" stroke="#2e2b26" stroke-width="1.5"/>
+  <text x="440.0" y="55.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">New workload</text>
+  <path d="M440.0 108 L570 156.0 L440.0 204 L310 156.0 Z" fill="#201e1a" stroke="#2e2b26" stroke-width="1.5"/>
+  <text x="440.0" y="151.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">Fits well within</text>
+  <text x="440.0" y="171.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">the Lambda timeout?</text>
+  <path d="M440.0 244 L570 292.0 L440.0 340 L310 292.0 Z" fill="#201e1a" stroke="#2e2b26" stroke-width="1.5"/>
+  <text x="440.0" y="287.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">Spiky or</text>
+  <text x="440.0" y="307.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">event-driven traffic?</text>
+  <path d="M440.0 380 L570 428.0 L440.0 476 L310 428.0 Z" fill="#201e1a" stroke="#2e2b26" stroke-width="1.5"/>
+  <text x="440.0" y="423.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">High, steady</text>
+  <text x="440.0" y="443.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">load?</text>
+  <rect x="660" y="128" width="190" height="56" rx="10" fill="#3b4320" stroke="#d8de8a" stroke-width="1.5"/>
+  <text x="755.0" y="148.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">ECS on Fargate</text>
+  <text x="755.0" y="168.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#cfcac1">containers</text>
+  <rect x="660" y="264" width="190" height="56" rx="10" fill="#3b4320" stroke="#d8de8a" stroke-width="1.5"/>
+  <text x="755.0" y="284.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">AWS Lambda</text>
+  <text x="755.0" y="304.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#cfcac1">pay per request</text>
+  <rect x="30" y="400" width="190" height="56" rx="10" fill="#3b4320" stroke="#d8de8a" stroke-width="1.5"/>
+  <text x="125.0" y="420.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">AWS Lambda</text>
+  <text x="125.0" y="440.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#cfcac1">pay per request</text>
+  <rect x="660" y="400" width="190" height="56" rx="10" fill="#3b4320" stroke="#d8de8a" stroke-width="1.5"/>
+  <text x="755.0" y="420.0" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" fill="#eeebe5">ECS on Fargate</text>
+  <text x="755.0" y="440.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#cfcac1">containers</text>
+  <path d="M440 76 L440 106" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M570 156 L658 156" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="612" y="148" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">no</text>
+  <path d="M440 204 L440 242" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="452" y="228" text-anchor="start" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">yes</text>
+  <path d="M570 292 L658 292" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="612" y="284" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">yes</text>
+  <path d="M440 340 L440 378" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="452" y="364" text-anchor="start" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">no</text>
+  <path d="M570 428 L658 428" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="612" y="420" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">yes</text>
+  <path d="M310 428 L222 428" fill="none" stroke="#d8de8a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="266" y="420" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#cfcac1">no</text>
+  <text x="30" y="40" text-anchor="start" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#9a948a">Need control of the machine itself?</text>
+  <text x="30" y="58" text-anchor="start" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#9a948a">Use plain EC2.</text>
+  <text x="30" y="506" text-anchor="start" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#9a948a">Check the current Lambda timeout on the quotas page; it has changed over the years.</text>
+</svg>

@@ -1,6 +1,7 @@
 ---
 title: ACID and transaction isolation levels
 date: 2026-12-02
+series: Architecture decisions
 tags: [databases, sql]
 summary: What each letter of ACID promises, and which anomalies each isolation level lets through.
 draft: false

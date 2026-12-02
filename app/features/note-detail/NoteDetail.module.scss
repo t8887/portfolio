@@ -68,3 +68,14 @@
   margin: 0;
   list-style: none;
 }
+
+// Only ever rendered in `npm run dev`: production builds contain no drafts.
+.draft {
+  @include type(label);
+
+  justify-self: start;
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-text);
+  border: 1px dashed var(--color-accent);
+  border-radius: var(--radius-pill);
+}

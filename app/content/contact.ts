@@ -1,7 +1,7 @@
 import type { ContactSection } from "./types";
 
 export const contactSection: ContactSection = {
-  number: "05",
+  number: "06",
   title: "Let's talk",
   line: "Open to full-time senior backend roles. Immediate joiner.",
   copyLabel: "Copy email",

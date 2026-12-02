@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 import { Button } from "~/components/ui/Button/Button";
-import type { NotesPageCopy } from "~/content/types";
+import type { NotesPageCopy, NoteSeries } from "~/content/types";
 import {
   collectNoteTags,
   filterNotes,
@@ -20,7 +20,8 @@ export interface NotesExplorerProps {
 export function NotesExplorer({ copy, notes }: NotesExplorerProps) {
   const [params, setParams] = useSearchParams();
   const allTags = collectNoteTags(notes);
-  const filters = parseNoteFilters(params, allTags);
+  const seriesOptions = copy.series.filter((series) => notes.some((note) => note.series === series));
+  const filters = parseNoteFilters(params, allTags, seriesOptions);
   const visible = filterNotes(notes, filters);
 
   const update = (next: NoteFilters) =>
@@ -41,6 +42,21 @@ export function NotesExplorer({ copy, notes }: NotesExplorerProps) {
             onChange={(event) => update({ ...filters, query: event.target.value })}
           />
         </label>
+        {seriesOptions.length > 1 && (
+          <div className={styles.segmented} role="group" aria-label={copy.seriesLabel}>
+            {(["", ...seriesOptions] as (NoteSeries | "")[]).map((series) => (
+              <button
+                key={series || "all"}
+                type="button"
+                className={styles.segment}
+                aria-pressed={filters.series === series}
+                onClick={() => update({ ...filters, series })}
+              >
+                {series || copy.allSeriesLabel}
+              </button>
+            ))}
+          </div>
+        )}
         <div className={styles.tags} role="group" aria-label={copy.tagsLabel}>
           {allTags.map((tag) => (
             <button
@@ -69,7 +85,7 @@ export function NotesExplorer({ copy, notes }: NotesExplorerProps) {
         <div className={styles.empty}>
           <h2 className={styles.emptyTitle}>{copy.emptyTitle}</h2>
           <p>{copy.emptyHint}</p>
-          <Button variant="ghost" size="sm" onClick={() => update({ query: "", tags: [] })}>
+          <Button variant="ghost" size="sm" onClick={() => update({ query: "", series: "", tags: [] })}>
             {copy.clearLabel}
           </Button>
         </div>

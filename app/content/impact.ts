@@ -12,54 +12,57 @@ export const impactSection: ImpactSection = {
 
 /**
  * "What your team gets": problem → proof. `projectSlug` must exist in projects.ts
- * (content.test.ts checks). Descriptions only state what the project plan records.
+ * (content.test.ts checks). Every claim comes from the résumé.
  */
 export const impact: ImpactItem[] = [
   {
     id: "search",
     title: "Search that keeps up at scale",
-    eyebrow: "Construction SaaS · Search",
-    metric: "TODO(onkar)", // e.g. query latency or records indexed
-    metricLabel: "TODO(onkar)",
+    eyebrow: "UTEC by UltraTech",
+    metric: "6M+",
+    metricLabel: "users on the platform",
     description:
-      "OpenSearch kept in sync with MySQL and MongoDB by a change-watching Lambda, plus scripts to migrate and re-index.",
+      "UTEC: moved search from MySQL and MongoDB to OpenSearch, added Redis caching and pushed filtering into the database, so queries got faster and the primary databases stopped carrying read load.",
     projectSlug: "utec",
   },
   {
     id: "ai-agents",
-    title: "AI agents in production",
-    eyebrow: "Agentic AI platform",
-    metric: "TODO(onkar)",
-    metricLabel: "TODO(onkar)",
-    description: "An agentic platform re-architected from GPT-4 to GPT-5.1.",
+    title: "AI agents that don't break in production",
+    eyebrow: "EY Risk.ai",
+    metric: "0",
+    metricLabel: "regressions after a model migration",
+    description:
+      "EY Risk.ai: rebuilt the prompt infrastructure and moved the audit agents from GPT-4 to GPT-5.1, protected by structured output contracts and repeatable tests on real audit cases.",
     projectSlug: "risk-ai",
   },
   {
     id: "migrations",
-    title: "Migrations without downtime",
-    eyebrow: "Commerce · Healthcare",
-    metric: "TODO(onkar)",
-    metricLabel: "TODO(onkar)",
-    description: "BigCommerce moved to Shopify GraphQL, and a telemedicine backend moved from EC2 to Lambda.",
+    title: "Migrations without losing a record",
+    eyebrow: "P&G (Olay)",
+    metric: "100%",
+    metricLabel: "data consistency at cutover",
+    description:
+      "P&G (Olay): Azure Functions pipeline from BigCommerce to Shopify with batching, controlled parallelism and a data-mapping layer, verified by post-migration reconciliation.",
     projectSlug: "olay-migration",
   },
   {
-    id: "security",
-    title: "Secure, audited infrastructure",
-    eyebrow: "Construction SaaS · Security",
-    metric: "6M",
-    metricLabel: "users on a VAPT-hardened platform",
-    description: "Infrastructure defined as nested CloudFormation stacks and hardened after a VAPT.",
+    id: "releases",
+    title: "Releases that are fast and safe",
+    eyebrow: "UTEC by UltraTech",
+    metric: "40%",
+    metricLabel: "faster deployments",
+    description:
+      "UTEC: nested CloudFormation, a leaner CI/CD pipeline, smaller Lambda packages and Postman contract tests that catch regressions before release.",
     projectSlug: "utec",
   },
   {
-    id: "delivery",
-    title: "Shipping safely, every time",
-    eyebrow: "CI/CD",
-    metric: "TODO(onkar)",
-    metricLabel: "TODO(onkar)",
+    id: "leadership",
+    title: "Someone who leads, not just codes",
+    eyebrow: "UTEC by UltraTech",
+    metric: "8",
+    metricLabel: "senior engineers led",
     description:
-      "Automated pipelines at Reapmind (CodeCommit, Amplify) and iProgrammer (Postman post-deploy reports).",
-    projectSlug: "cicd",
+      "UTEC: technical direction inside a 110-member programme, scoped work directly with UltraTech stakeholders, ran code reviews and got new joiners to production in their first sprint.",
+    projectSlug: "utec",
   },
 ];

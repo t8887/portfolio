@@ -1,6 +1,7 @@
 // Reads markdown content at build time. Only route loaders call these.
 import frontMatter from "front-matter";
 import type { NoteMeta } from "~/content/types";
+import { isVisible } from "./drafts";
 import { renderMarkdown, renderMarkdownWithHeadings } from "./markdown.server";
 import { readingTime } from "./reading-time";
 
@@ -41,11 +42,11 @@ function parseNote(path: string, raw: string) {
   return { summary, body };
 }
 
-/** All published notes, newest first. Drafts show only in `npm run dev`. */
+/** All visible notes, newest first. Drafts show only in `npm run dev` (see lib/drafts.ts). */
 export function getNotes(): NoteSummary[] {
   return Object.entries(noteFiles)
     .map(([path, raw]) => parseNote(path, raw).summary)
-    .filter((note) => import.meta.env.DEV || !note.draft)
+    .filter((note) => isVisible(note))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -53,7 +54,7 @@ export async function getNote(slug: string) {
   const entry = Object.entries(noteFiles).find(([path]) => slugFromPath(path) === slug);
   if (!entry) return null;
   const { summary, body } = parseNote(...entry);
-  if (summary.draft && !import.meta.env.DEV) return null;
+  if (!isVisible(summary)) return null;
   return { ...summary, ...(await renderMarkdownWithHeadings(body)) };
 }
 

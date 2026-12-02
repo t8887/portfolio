@@ -6,12 +6,12 @@ import "./styles/main.scss";
 import type { ReactNode } from "react";
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import { BackToTop } from "~/components/layout/BackToTop/BackToTop";
-import { Container } from "~/components/layout/Container/Container";
 import { Footer } from "~/components/layout/Footer/Footer";
 import { Navbar } from "~/components/layout/Navbar/Navbar";
 import { ScrollProgress } from "~/components/layout/ScrollProgress/ScrollProgress";
-import { ButtonLink } from "~/components/ui/Button/ButtonLink";
+import { notFoundCopy } from "~/content/not-found";
 import { site } from "~/content/site";
+import { NotFound } from "~/features/not-found/NotFound";
 import type { Route } from "./+types/root";
 
 const built = new Date(__BUILD_DATE__);
@@ -98,16 +98,20 @@ export default function App() {
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const notFound = isRouteErrorResponse(error) && error.status === 404;
+  const copy = notFoundCopy;
 
   return (
     <Shell>
       <main id="main">
-        <Container>
-          <h1>{notFound ? "Lost in the stack." : "Something broke."}</h1>
-          <p>{notFound ? "404 · route not found" : "Please try again."}</p>
-          <ButtonLink href="/">Home</ButtonLink>
+        <NotFound
+          documentTitle={`${notFound ? copy.title : copy.errorTitle} · ${site.name}`}
+          heading={notFound ? copy.heading : copy.errorHeading}
+          code={notFound ? copy.code : copy.errorText}
+          home={{ href: "/", label: copy.homeLabel }}
+          projects={{ href: "/projects", label: copy.projectsLabel }}
+        >
           {import.meta.env.DEV && error instanceof Error && <pre>{error.stack}</pre>}
-        </Container>
+        </NotFound>
       </main>
     </Shell>
   );

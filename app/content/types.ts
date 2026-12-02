@@ -8,7 +8,7 @@ export type Tone = "olive" | "charcoal" | "lime";
 export type Status = "live" | "in-progress" | "next";
 
 /** Icons the navbar can show in a dropdown tile. Mapped to lucide icons inside the Navbar component. */
-export type NavIconName = "layers" | "briefcase" | "heart" | "wrench" | "mail";
+export type NavIconName = "layers" | "briefcase" | "heart" | "wrench" | "graduation" | "mail";
 
 export type SocialKind = "linkedin" | "github" | "email";
 
@@ -110,10 +110,13 @@ export interface Project {
   // Long-form body: app/content/projects/<slug>.md
 }
 
+export type NoteSeries = "Node.js internals" | "Architecture decisions" | "Craft" | "Career & life";
+
 /** Front matter at the top of every app/content/notes/<slug>.md file. */
 export interface NoteMeta {
   title: string;
   date: string; // ISO, e.g. "2026-12-01"
+  series: NoteSeries;
   tags: string[];
   summary: string;
   draft?: boolean;
@@ -148,15 +151,42 @@ export interface ImpactSection {
 
 export interface Role {
   company: string;
+  /** The company's website; the company name links to it. */
+  companyUrl: string;
   title: string;
   /** "YYYY-MM" */
   start: string;
   /** "YYYY-MM" or "present" */
   end: string;
   location: string;
-  /** Three lines at most. */
+  /** A short paragraph. */
   summary: string;
+  /** Slugs of the projects built in this role; shown as links on the card. Must match `Project.slug`. */
+  projects: string[];
   tone: Tone;
+}
+
+/** The education line under the role cards. */
+export interface Education {
+  /** Short form for the work section, e.g. "BCA". */
+  degree: string;
+  /** Full name for the Always learning card. */
+  degreeFull: string;
+  /** e.g. "8.40 / 10" */
+  cgpa: string;
+  institution: string;
+  institutionUrl: string;
+  location: string;
+  /** e.g. "2018 – 2021" */
+  period: string;
+}
+
+/** A certificate with a public verification link. */
+export interface Certification {
+  issuer: string;
+  name: string;
+  /** Public "Verify" URL (https). */
+  href: string;
 }
 
 export interface Skill {
@@ -194,6 +224,7 @@ export interface WorkSection {
   rolesLabel: string;
   /** Link to the resume PDF, shown under the role cards. */
   historyLabel: string;
+  educationLabel: string;
   buildsLabel: string;
   allProjectsLabel: string;
 }
@@ -218,9 +249,33 @@ export interface HowSection {
   usageToggleLabel: string;
   /** Prefix in the tooltip and inline usage, e.g. "Used in". */
   usedInLabel: string;
+  /** Small link under the skills that jumps to the certificates, e.g. "See certifications". */
+  certificationsLinkLabel: string;
+  certificationsHref: string;
 }
 
-/** Section-level copy for "05 Let's talk". */
+/** Section-level copy for "05 Always learning". */
+export interface LearningSection {
+  number: string;
+  title: string;
+  subtitle: string;
+  educationLabel: string;
+  cgpaLabel: string;
+  inProgressLabel: string;
+  completedLabel: string;
+  /** Link text after each certificate, e.g. "Verify". */
+  verifyLabel: string;
+}
+
+/** Something being studied now. */
+export interface LearningItem {
+  text: string;
+  /** Small line under the text, e.g. a target date. */
+  note?: string;
+  status: Status;
+}
+
+/** Section-level copy for "06 Let's talk". */
 export interface ContactSection {
   number: string;
   title: string;
@@ -264,6 +319,10 @@ export interface NotesPageCopy {
   subtitle: string;
   searchLabel: string;
   searchPlaceholder: string;
+  seriesLabel: string;
+  allSeriesLabel: string;
+  /** Series in display order. A series only shows as a filter once a published note uses it. */
+  series: NoteSeries[];
   tagsLabel: string;
   /** Shown when no note is published at all. */
   noneTitle: string;
@@ -282,10 +341,56 @@ export interface NoteDetailCopy {
   newer: string;
   older: string;
   readTime: string;
+  /** Badge on a draft note. Drafts only exist in `npm run dev`. */
+  draftBadge: string;
 }
 
-/** The hero's "At a glance" card: a label and a short list of label/value facts. */
-export interface Glance {
+/** Copy for the 404 and error pages. */
+export interface NotFoundCopy {
+  /** Document title prefix, e.g. "Not found" → "Not found · Onkar Sawant". */
+  title: string;
+  heading: string;
+  code: string;
+  errorTitle: string;
+  errorHeading: string;
+  errorText: string;
+  homeLabel: string;
+  projectsLabel: string;
+}
+
+/** One card in the hero deck. */
+export type DeckCard =
+  | {
+      kind: "facts";
+      id: string;
+      /** Heading beside the pulsing dot, e.g. "At a glance". */
+      title: string;
+      rows: { label: string; value: string }[];
+    }
+  | {
+      kind: "stat";
+      id: string;
+      /** The big number, e.g. "35%". */
+      value: string;
+      title: string;
+      line: string;
+    };
+
+/** The hero's stack of cards, plus the labels for its controls and ARIA text. */
+export interface HeroDeckContent {
+  /** Accessible name of the carousel region. */
   label: string;
-  rows: { label: string; value: string }[];
+  cards: DeckCard[];
+  labels: {
+    previous: string;
+    next: string;
+    pause: string;
+    play: string;
+    /** "Card" in "Card 1 of 5". */
+    card: string;
+    /** "of" in "Card 1 of 5". */
+    of: string;
+    /** Prefix for each dot's name, e.g. "Go to card" → "Go to card 3". */
+    goTo: string;
+  };
 }

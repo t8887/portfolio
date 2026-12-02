@@ -32,8 +32,9 @@ export function NoteDetail({ copy, note, newer, older }: NoteDetailProps) {
       <div className={styles.layout}>
         <article>
           <header className={styles.header}>
+            {note.draft && <p className={styles.draft}>{copy.draftBadge}</p>}
             <MonoLabel>
-              {note.date} · {note.readingMinutes} {copy.readTime}
+              {note.series} · {note.date} · {note.readingMinutes} {copy.readTime}
             </MonoLabel>
             <h1 id="note-title" className={styles.title}>
               {note.title}

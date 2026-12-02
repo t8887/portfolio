@@ -9,4 +9,6 @@ export const howSection: HowSection = {
   skillsLabel: "Skills & tools",
   usageToggleLabel: "See where each skill was used",
   usedInLabel: "Used in",
+  certificationsLinkLabel: "See certifications",
+  certificationsHref: "#learning",
 };
