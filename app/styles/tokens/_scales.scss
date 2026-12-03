@@ -36,6 +36,7 @@
     --text-card-title: #{fluid(24, 32)};
     --text-list-title: #{fluid(24, 33.6)};
     --text-title: #{fluid(28, 33.6)};
+    --text-stat: #{fluid(32, 40)}; // small stat numbers, e.g. the hero's "At a glance" card
     --text-display: #{fluid(44, 68)};
     --text-metric: #{fluid(56, 80)};
     --text-section-number: #{fluid(88, 136)};

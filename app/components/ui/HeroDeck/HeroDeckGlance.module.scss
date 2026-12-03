@@ -1,0 +1,174 @@
+@use "abstracts" as *;
+
+// Fills the slide, so the footer sits on the bottom edge when another card is taller.
+.glance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+// ── Header: serif title + status pill, over a faint dot texture ─────────────
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+
+  // Dots fade in toward the right, under the pill. The fade is the card's own surface colour on top.
+  background-image:
+    linear-gradient(to right, var(--color-surface-raised) 15%, transparent),
+    radial-gradient(var(--grid-dot-color) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    calc(var(--grid-spacing) / 2) calc(var(--grid-spacing) / 2);
+}
+
+.title {
+  @include type(card-title);
+}
+
+.status {
+  @include type(badge);
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-text-soft);
+  white-space: nowrap;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+
+  @include ping;
+}
+
+// ── Stats: three equal columns, also on phones ─────────────────────────────
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: 0 0 var(--space-5);
+  margin: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.stat-value {
+  @include type(display);
+
+  font-size: var(--text-stat);
+  color: var(--color-accent);
+}
+
+.stat-label {
+  @include type(label);
+
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+// ── Detail rows: mono label left, wrapping tags right ──────────────────────
+
+.rows {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+
+  dt {
+    @include type(label);
+
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+// ── Footer: where + resume link ────────────────────────────────────────────
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-4);
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.place {
+  @include type(ui);
+
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--color-text-soft);
+}
+
+.pin {
+  flex: none;
+  color: var(--color-accent);
+}
+
+.resume {
+  @include type(ui);
+  @include hit-target;
+  @include link-underline;
+
+  gap: var(--space-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+// The eye slides right while the link is hovered or focused.
+.icon {
+  flex: none;
+
+  @include motion-safe {
+    transition: translate var(--duration-fast) var(--ease-out);
+  }
+
+  .resume:hover &,
+  .resume:focus-visible & {
+    translate: 3px 0;
+  }
+}

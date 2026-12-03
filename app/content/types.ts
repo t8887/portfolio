@@ -358,22 +358,48 @@ export interface NotFoundCopy {
   projectsLabel: string;
 }
 
+/** One headline number on the hero's "At a glance" card. */
+export interface DeckStat {
+  /** e.g. "6M+" */
+  value: string;
+  /** e.g. "Users served" (shown in mono uppercase) */
+  label: string;
+}
+
 /** One card in the hero deck. */
 export type DeckCard =
   | {
       kind: "facts";
       id: string;
-      /** Heading beside the pulsing dot, e.g. "At a glance". */
+      /** Serif heading, e.g. "At a glance". */
       title: string;
-      rows: { label: string; value: string }[];
+      /** Text of the pill beside the title, e.g. "Open to work". */
+      status: string;
+      /** Exactly three headline numbers. `value` must contain a number to count up, e.g. "6M+". */
+      stats: [DeckStat, DeckStat, DeckStat];
+      /** Mono label on the left, tags on the right, e.g. Focus → Node.js, TypeScript. */
+      rows: { label: string; tags: string[] }[];
+      location: string;
+      availability: string;
+      resume: { href: string; label: string; ariaLabel: string };
     }
   | {
       kind: "stat";
       id: string;
-      /** The big number, e.g. "35%". */
-      value: string;
+      /** Short headline, e.g. "Faster app for 6M+ users". */
       title: string;
-      line: string;
+      /** The big number, e.g. "35%". */
+      metric: string;
+      /** What the number measures, e.g. "faster application performance". */
+      metricLabel: string;
+      /** Exactly three short points on how it was done. */
+      points: [string, string, string];
+      /** "Project · Company", e.g. "UTEC by UltraTech · iProgrammer". */
+      where: string;
+      /** 3–4 technologies or skills. Phones show the first two. */
+      stack: string[];
+      /** Case study at /projects/<projectSlug>. Must match a slug in projects.ts. */
+      projectSlug: string;
     };
 
 /** The hero's stack of cards, plus the labels for its controls and ARIA text. */
@@ -392,5 +418,7 @@ export interface HeroDeckContent {
     of: string;
     /** Prefix for each dot's name, e.g. "Go to card" → "Go to card 3". */
     goTo: string;
+    /** Link text to a result card's case study. */
+    caseStudy: string;
   };
 }

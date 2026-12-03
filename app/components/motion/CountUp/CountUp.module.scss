@@ -1,0 +1,11 @@
+@use "abstracts" as *;
+
+// Fixed-width digits, so the number doesn't jitter sideways while it counts.
+.count {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+.sr {
+  @include visually-hidden;
+}

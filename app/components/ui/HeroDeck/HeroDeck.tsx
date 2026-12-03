@@ -2,10 +2,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { MonoLabel } from "~/components/ui/MonoLabel/MonoLabel";
 import styles from "./HeroDeck.module.scss";
-
-export type HeroDeckCard =
-  | { kind: "facts"; id: string; title: string; rows: { label: string; value: string }[] }
-  | { kind: "stat"; id: string; value: string; title: string; line: string };
+import { HeroDeckCardBody, type HeroDeckCard } from "./HeroDeckCardBody";
 
 export interface HeroDeckProps {
   /** Accessible name of the carousel. */
@@ -19,6 +16,7 @@ export interface HeroDeckProps {
     card: string;
     of: string;
     goTo: string;
+    caseStudy: string;
   };
   /** Milliseconds between automatic advances. */
   interval?: number;
@@ -128,28 +126,7 @@ export function HeroDeck({ label, cards, labels, interval = 6000 }: HeroDeckProp
               style={{ "--position": position } as CSSProperties}
             >
               <div className={styles.content}>
-                {card.kind === "facts" ? (
-                  <>
-                    <p className={styles.heading}>
-                      <span className={styles.dot} aria-hidden />
-                      <MonoLabel>{card.title}</MonoLabel>
-                    </p>
-                    <dl className={styles.rows}>
-                      {card.rows.map((row) => (
-                        <div key={row.label} className={styles.row}>
-                          <dt>{row.label}</dt>
-                          <dd>{row.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </>
-                ) : (
-                  <>
-                    <p className={styles.value}>{card.value}</p>
-                    <h3 className={styles.title}>{card.title}</h3>
-                    <p className={styles.line}>{card.line}</p>
-                  </>
-                )}
+                <HeroDeckCardBody card={card} caseStudyLabel={labels.caseStudy} />
               </div>
             </div>
           );

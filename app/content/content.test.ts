@@ -58,6 +58,24 @@ describe("content integrity", () => {
     expect(heroDeck.cards).toHaveLength(5);
   });
 
+  it("gives the glance card three stats that each contain a number to count up", () => {
+    for (const card of heroDeck.cards) {
+      if (card.kind !== "facts") continue;
+      expect(card.stats).toHaveLength(3);
+      for (const stat of card.stats) expect(stat.value).toMatch(/\d/);
+    }
+  });
+
+  it("gives every hero result card 3 points, 3–4 stack items and a real case study", () => {
+    for (const card of heroDeck.cards) {
+      if (card.kind !== "stat") continue;
+      expect(card.points).toHaveLength(3);
+      expect(card.stack.length).toBeGreaterThanOrEqual(3);
+      expect(card.stack.length).toBeLessThanOrEqual(4);
+      expect(slugs.has(card.projectSlug), card.projectSlug).toBe(true);
+    }
+  });
+
   it("says 5+ years and never shows a phone number", () => {
     const text = JSON.stringify([site, heroDeck]);
     expect(text).toContain("5+");

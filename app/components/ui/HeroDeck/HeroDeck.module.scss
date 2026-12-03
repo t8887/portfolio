@@ -16,6 +16,7 @@
 // Painting order follows `order`, so the front card needs no z-index.
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   isolation: isolate;
   touch-action: pan-y;
 }
@@ -26,6 +27,7 @@
   --slide-y: 0rem;
 
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-area: 1 / 1;
   order: calc(var(--deck-count) - var(--position));
   color: var(--color-text);
@@ -41,6 +43,15 @@
       rotate var(--duration-base) var(--ease-out),
       translate var(--duration-base) var(--ease-out),
       opacity var(--duration-base) var(--ease-out);
+  }
+
+  // The "At a glance" card: a soft accent glow in the top-right corner, faint enough to keep text contrast.
+  &[data-kind="facts"][data-position="0"] {
+    background-image: radial-gradient(
+      circle at 100% 0,
+      color-mix(in srgb, var(--color-accent) 12%, transparent),
+      transparent 55%
+    );
   }
 
   // Cards behind: a slight tilt and offset. Their text is hidden so only the card edge shows.
@@ -72,79 +83,38 @@
 
     opacity: 0;
   }
+
+  // Hover or focus inside the deck: the front card lifts and the cards behind straighten.
+  @include motion-safe {
+    @media (hover: hover) {
+      .stack:hover & {
+        --slide-rotate: 0deg;
+      }
+
+      .stack:hover &[data-position="0"] {
+        --slide-y: calc(var(--space-1) * -1);
+      }
+    }
+
+    .stack:focus-within & {
+      --slide-rotate: 0deg;
+    }
+
+    .stack:focus-within &[data-position="0"] {
+      --slide-y: calc(var(--space-1) * -1);
+    }
+  }
 }
 
+// A grid so the card body stretches to the slide's full height (the tallest card's).
 .content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+  display: grid;
+  min-width: 0;
   padding: var(--space-6);
 
   @include up(md) {
     padding: var(--space-8);
   }
-}
-
-.heading {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-}
-
-.dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  background: var(--color-accent);
-  border-radius: var(--radius-pill);
-
-  @include ping;
-}
-
-.rows {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-}
-
-.row {
-  display: grid;
-  gap: var(--space-1);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--color-border);
-
-  @include up(sm) {
-    grid-template-columns: 6rem 1fr;
-    gap: var(--space-4);
-    align-items: baseline;
-  }
-
-  dt {
-    @include type(label);
-
-    color: var(--color-text-muted);
-  }
-
-  dd {
-    @include type(ui);
-
-    margin: 0;
-    color: var(--color-text);
-  }
-}
-
-// Stat cards: a big number, a title and one line.
-.value {
-  @include type(display);
-
-  color: var(--color-accent);
-}
-
-.title {
-  @include type(card-title);
-}
-
-.line {
-  color: var(--color-text-soft);
 }
 
 .controls {

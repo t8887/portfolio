@@ -1,0 +1,97 @@
+@use "abstracts" as *;
+
+// Fills the slide, so on cards shorter than the tallest the footer sits on the bottom edge.
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.metric-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+}
+
+.metric {
+  @include type(display);
+
+  color: var(--color-accent);
+}
+
+.metric-label {
+  font-size: var(--text-metric-label);
+  color: var(--color-text-soft);
+}
+
+.title {
+  @include type(card-title);
+}
+
+.points {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  margin: 0;
+  color: var(--color-text-soft);
+  overflow-wrap: anywhere;
+
+  li::marker {
+    color: var(--color-accent);
+  }
+}
+
+.footer {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.where {
+  color: var(--color-text-muted);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  // Phones keep the first two tags so the footer stays one row.
+  @include down(sm) {
+    li:nth-child(n + 3) {
+      display: none;
+    }
+  }
+}
+
+.link {
+  @include type(ui);
+  @include hit-target;
+  @include link-underline;
+
+  gap: var(--space-2);
+  justify-self: start;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+// The arrow slides right while the link is hovered or focused.
+.arrow {
+  flex-shrink: 0;
+
+  @include motion-safe {
+    transition: translate var(--duration-fast) var(--ease-out);
+  }
+
+  .link:hover &,
+  .link:focus-visible & {
+    translate: 3px 0;
+  }
+}

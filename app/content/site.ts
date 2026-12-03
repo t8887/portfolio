@@ -24,8 +24,8 @@ export const site: Site = {
   email,
   links,
   hero: {
-    headline: "Hey, I'm Onkar. I design serverless backends that hold up at scale.",
-    credibility: "5+ yrs · Shipped for UltraTech · P&G · EY",
+    headline: "Hey, I'm Onkar. I like making slow, messy systems simple and fast.",
+    credibility: "5+ yrs at LTIMindtree, iProgrammer & more · Clients: UltraTech, P&G, EY",
     story:
       "I started in 2021 shipping a telemedicine app as a MERN developer. Since then I've moved search for a 6M-user construction platform onto OpenSearch, cut its deploys by 40%, and moved EY's audit agents to GPT-5.1 without breaking a single workflow.",
     talkLabel: "Let's talk",

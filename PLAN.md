@@ -155,10 +155,10 @@ Measured: the `motion` library added ~43 KB gzipped to the home page, so motion 
 
 - **Badge** (mono, lime dot): `Open to full-time · Immediate joiner · Pune, India` ← TODO(onkar): add "Remote / Hybrid" if wanted
 - **H1** (pick one or write your own):
-  - A: "Hey, I'm Onkar. I design serverless backends that hold up at scale."
+  - A: "Hey, I'm Onkar. I like making slow, messy systems simple and fast."
   - B: "Hey, I'm Onkar. I build the backend: the APIs, the pipelines, the parts that can't go down."
 - **Role line:** "Senior Software Engineer — Node.js, TypeScript & AWS serverless"
-- **Credibility line** (muted): `5+ yrs · Shipped for UltraTech · P&G · EY`
+- **Credibility line** (muted): `5+ yrs at LTIMindtree, iProgrammer & more · Clients: UltraTech, P&G, EY`
 - **Origin paragraph** (serif lead, 2–3 lines) ← TODO(onkar)
 - **CTAs:** `[Resume (eye icon)]` (primary, opens the resume link in a new tab) · `[Let's talk]` (ghost → `#contact`) · LinkedIn / GitHub / email icons
 - **Bottom strip** (hairline above): left "Hiring? See what your team gets ↓", right `email · Pune, India`

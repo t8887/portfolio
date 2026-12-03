@@ -1,6 +1,7 @@
+import { site } from "./site";
 import type { HeroDeckContent } from "./types";
 
-/** The hero's stack of cards. Card 1 repeats facts stated elsewhere on the site; cards 2–5 are résumé results. */
+/** The hero's stack of cards. Card 1 repeats facts stated elsewhere on the site; cards 2–5 are resume results. */
 export const heroDeck: HeroDeckContent = {
   label: "Highlights",
   cards: [
@@ -8,42 +9,79 @@ export const heroDeck: HeroDeckContent = {
       kind: "facts",
       id: "glance",
       title: "At a glance",
-      rows: [
-        { label: "Experience", value: "5+ years" },
-        { label: "Scale", value: "Platforms serving 6M+ users" },
-        { label: "Led", value: "8 senior engineers" },
-        { label: "Focus", value: "Node.js, TypeScript, AWS serverless" },
-        { label: "Data", value: "MySQL, MongoDB, OpenSearch, Redis" },
-        { label: "Based", value: "Pune · Immediate joiner" },
+      status: site.status.label,
+      stats: [
+        { value: "5+", label: "Years" },
+        { value: "6M+", label: "Users served" },
+        { value: "8", label: "Engineers led" },
       ],
+      rows: [
+        { label: "Focus", tags: ["Node.js", "TypeScript", "AWS serverless"] },
+        { label: "Data", tags: ["MySQL", "MongoDB", "OpenSearch", "Redis"] },
+      ],
+      location: site.location,
+      availability: "Immediate joiner",
+      resume: { href: site.links.resume, label: site.labels.resume, ariaLabel: site.labels.resumeAria },
     },
     {
       kind: "stat",
       id: "faster-app",
-      value: "35%",
-      title: "Faster application",
-      line: "Optimised server performance for a faster, smoother experience for users.",
+      metric: "35%",
+      metricLabel: "faster application performance",
+      title: "Faster app for 6M+ users",
+      points: [
+        "Moved heavy search off MySQL and MongoDB onto OpenSearch",
+        "Added Redis caching for frequently read data",
+        "Pushed filtering into the database instead of application code",
+      ],
+      where: "UTEC by UltraTech · iProgrammer",
+      stack: ["OpenSearch", "Redis", "MySQL", "Node.js"],
+      projectSlug: "utec",
     },
     {
       kind: "stat",
       id: "aws-bill",
-      value: "25%",
+      metric: "25%",
+      metricLabel: "lower AWS bill",
       title: "Lower AWS bill",
-      line: "Cut AWS spend with no loss in performance.",
+      points: [
+        "Trimmed Lambda packages so functions start faster and run for less time",
+        "Took search load off the primary databases with OpenSearch",
+        "Kept infrastructure lean and traceable with nested CloudFormation",
+      ],
+      where: "UTEC by UltraTech · iProgrammer",
+      stack: ["AWS Lambda", "OpenSearch", "CloudFormation"],
+      projectSlug: "utec",
     },
     {
       kind: "stat",
       id: "data-processing",
-      value: "25%",
-      title: "Faster data processing",
-      line: "Redesigned the API architecture behind a data pipeline.",
+      metric: "25%",
+      metricLabel: "faster data processing",
+      title: "Faster catalog processing",
+      points: [
+        "Redesigned the Azure Functions pipeline moving Olay's catalog from BigCommerce to Shopify",
+        "Batched requests and ran them with controlled parallelism",
+        "Cursor-based pagination and a data-mapping layer, with 100% data consistency at cutover",
+      ],
+      where: "P&G (Olay) · LTIMindtree",
+      stack: ["Azure Functions", "Node.js", "Shopify GraphQL"],
+      projectSlug: "olay-migration",
     },
     {
       kind: "stat",
       id: "team",
-      value: "20%",
-      title: "Stronger team",
-      line: "Structured mentoring lifted team skill and productivity over 6 months.",
+      metric: "20%",
+      metricLabel: "team skill and productivity",
+      title: "Stronger engineering team",
+      points: [
+        "Led 8 senior engineers within a 110-member programme",
+        "Structured mentoring over 6 months, plus regular code reviews",
+        "Got new joiners to production in their first sprint",
+      ],
+      where: "UTEC by UltraTech · iProgrammer",
+      stack: ["Mentoring", "Code review", "Onboarding"],
+      projectSlug: "utec",
     },
   ],
   labels: {
@@ -54,5 +92,6 @@ export const heroDeck: HeroDeckContent = {
     card: "Card",
     of: "of",
     goTo: "Go to card",
+    caseStudy: "Read the case study",
   },
 };
