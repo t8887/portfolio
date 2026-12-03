@@ -4,7 +4,7 @@ date: 2026-12-02
 series: Craft
 tags: [craft, process, teamwork]
 summary: Follow one ordinary feature from discovery to operation, and see what the client, product manager, developer, QA, on-call engineer and CEO each need at every stage.
-draft: true
+draft: false
 ---
 
 **TL;DR.** Every feature is seen by more people than the ones who build it. The client sees a promise, the product manager a scope, the developer a design, QA a set of risks, the on-call engineer a new way for things to break, and the CEO a bet. Each of them needs something different at each stage, from discovery to operation. Developers who know what the others need write better tickets, better code and better release notes, and get fewer surprises at the end.

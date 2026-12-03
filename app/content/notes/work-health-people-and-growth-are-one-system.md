@@ -4,7 +4,7 @@ date: 2026-12-02
 series: Career & life
 tags: [career, teamwork, growth]
 summary: An essay on why energy, health, the people you work with and long-term growth are not four separate parts of life, and what that changes about how I work.
-draft: true
+draft: false
 ---
 
 **TL;DR.** It is tempting to treat work, health, relationships and learning as separate accounts, each with its own balance. They are one system. Energy is the shared currency: health produces it, good working relationships save it, and growth spends it in a way that pays back later. When one part is neglected, the others pay for it. This essay is about seeing the connections, and the small, unglamorous habits that keep the whole system running.

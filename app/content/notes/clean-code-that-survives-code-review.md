@@ -4,7 +4,7 @@ date: 2026-12-02
 series: Craft
 tags: [craft, code-review, typescript]
 summary: Naming, small functions and early returns, validation at the boundary with Joi, error handling, SOLID in TypeScript with short examples, and a checklist to review against.
-draft: true
+draft: false
 ---
 
 **TL;DR.** Code survives review when a reader can tell what it does, what it accepts and what happens when it fails, without asking the author. That comes from a few habits: names that say what a thing is, small functions with early returns, validation at the edge of the system, errors that carry context, and the parts of SOLID that keep TypeScript code easy to change. Then review against a short checklist, so feedback is about the code and not about taste.

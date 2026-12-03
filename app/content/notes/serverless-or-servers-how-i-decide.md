@@ -4,7 +4,7 @@ date: 2026-12-02
 series: Architecture decisions
 tags: [aws, serverless, lambda, architecture]
 summary: A decision table for Lambda versus containers versus servers (traffic shape, cold starts, long jobs, concurrency, cost, ops load and team skills), and what moving a telemedicine backend from EC2 to Lambda taught me.
-draft: true
+draft: false
 ---
 
 **TL;DR.** I choose Lambda when traffic is spiky or event-driven, each piece of work is short, and the team wants to spend its time on features rather than on machines. I choose containers on ECS with Fargate when the work is long-running, holds connections open, or runs at a steady load where per-request pricing stops being cheap. I choose plain servers only when I need control the other two do not give me. The decision is made per workload, not per company, and most systems end up with a mix.

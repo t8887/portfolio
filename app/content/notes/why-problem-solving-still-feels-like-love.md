@@ -4,7 +4,7 @@ date: 2026-12-02
 series: Career & life
 tags: [career, craft]
 summary: An essay on the pull of a hard problem, the joy of learning, and why careful craftsmanship is the part of engineering that has never got old for me.
-draft: true
+draft: false
 ---
 
 **TL;DR.** For me, coding and problem solving is love. Not in a sentimental way, but in the plain sense that I keep choosing it, even when it is hard, and that it gives back more than it takes. Three things keep it alive: the pull of a problem that does not give way at first, the constant learning the work demands, and the quiet satisfaction of craftsmanship, of leaving something fast, safe and cheaper to run than you found it.

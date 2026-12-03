@@ -4,7 +4,7 @@ date: 2026-12-02
 series: Architecture decisions
 tags: [databases, performance, mysql, mongodb, redis, opensearch]
 summary: "Measure first, then fix in order: indexes, filtering in the database, N+1 queries, cursor pagination, a cache with a TTL, and finally a search engine for read-heavy search. And how to tell when each step has stopped helping."
-draft: true
+draft: false
 ---
 
 **TL;DR.** Don't guess. Turn on the slow query log, read the query plan, and fix the cheapest thing first: the right index, then filtering inside the database instead of in application code, then N+1 queries and offset pagination. Only then add a cache, with a TTL and a plan for invalidation. If search is what is hurting, move it to a search engine so the primary database stops carrying that read load. Each step has a point where it stops paying off, and knowing that point is half the skill.

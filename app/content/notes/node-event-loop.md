@@ -4,7 +4,7 @@ date: 2026-12-02
 series: Node.js internals
 tags: [nodejs, runtime, event-loop]
 summary: Sync versus async, the six phases and who runs each one, where nextTick and promises fit in, the setTimeout versus setImmediate puzzle, and how to find and fix a blocked loop.
-draft: true
+draft: false
 ---
 
 **TL;DR.** Node runs your JavaScript on one thread. Slow work (sockets, files, DNS, some crypto) is handed to the operating system or to libuv's small thread pool, and the result comes back later as a callback in a queue. The event loop walks six phases in a fixed order and runs those callbacks one at a time. After every callback, Node drains two microtask queues: `process.nextTick` first, then promises. Everything good about Node's concurrency, and everything bad about a blocked server, follows from that picture.

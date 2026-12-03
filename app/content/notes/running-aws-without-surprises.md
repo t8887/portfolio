@@ -4,7 +4,7 @@ date: 2026-12-02
 series: Architecture decisions
 tags: [aws, iac, security, cost, observability]
 summary: The habits that keep an AWS account predictable. Separate environments, infrastructure as code, least-privilege IAM and KMS, config in Parameter Store, budgets and tags, alarms and log retention, small Lambda packages and a deploy pipeline with contract tests.
-draft: true
+draft: false
 ---
 
 **TL;DR.** Most AWS surprises are a bill, a permission or a deploy that nobody expected. You prevent all three the same way: make everything explicit. Keep environments separate, define every resource in code, give each function only the permissions it needs, keep config and secrets out of the code, tag everything and set a budget, add alarms and a log retention policy before launch, keep Lambda packages small, and deploy through a pipeline that runs contract tests. None of it is clever. It just has to be there before the first incident, not after it.
